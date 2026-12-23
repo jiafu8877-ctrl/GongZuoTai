@@ -1,0 +1,9 @@
+.DS_Store
+.github-remote.json
+*.token
+.env
+.env.*
+__pycache__/
+*.pyc
+.idea/
+.vscode/

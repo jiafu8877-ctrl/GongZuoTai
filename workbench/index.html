@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>活画布工厂工作台</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --ink: #1c1914;
+      --muted: #6b6458;
+      --line: #d9d2c5;
+      --paper: #fffcf6;
+      --accent: #9a3412;
+      --ok: #3f6b4b;
+      --warn: #8a5a12;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif; }
+    button, input, select { font: 13px/1.4 "PingFang SC", "Noto Sans SC", sans-serif; }
+    h1, h2, h3 { font-weight: 600; margin: 0; }
+    a { color: var(--accent); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 24px; }
+    header p { margin: 6px 0 0; color: var(--muted); max-width: 46em; }
+    .status { font-family: "PingFang SC", sans-serif; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .status b { color: var(--ok); font-weight: 600; }
+    .status.bad b { color: var(--accent); }
+    .grid { display: grid; grid-template-columns: 340px 1fr; gap: 28px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--paper); border: 1px solid var(--line); padding: 16px; }
+    label { display: block; font-family: "PingFang SC", sans-serif; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+    input { width: 100%; padding: 8px 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    .row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    button { padding: 8px 12px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+    button.ghost { background: transparent; color: var(--ink); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .msg { margin-top: 12px; font-family: "PingFang SC", sans-serif; font-size: 12px; color: var(--muted); min-height: 1.4em; }
+    .msg.err { color: var(--accent); }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 24px; }
+    @media (max-width: 700px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { border-bottom: 2px solid var(--ink); padding: 4px 0 8px; }
+    .kpi span { display: block; font-family: "PingFang SC", sans-serif; font-size: 11px; color: var(--muted); }
+    .kpi strong { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; }
+    table { width: 100%; border-collapse: collapse; font-family: "PingFang SC", sans-serif; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 500; font-size: 11px; letter-spacing: 0.04em; }
+    .tag { display: inline-block; padding: 1px 6px; border: 1px solid var(--line); font-size: 11px; margin-right: 4px; }
+    .tag.orig { border-color: var(--warn); color: var(--warn); }
+    .tag.gen { border-color: var(--ok); color: var(--ok); }
+    h2 { font-size: 16px; margin: 0 0 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-family: "PingFang SC", sans-serif; font-size: 12px; border: 1px solid var(--line); padding: 4px 8px; background: #fff; }
+    .chip.lock { border-color: var(--accent); color: var(--accent); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+    @media (max-width: 700px) { .split { grid-template-columns: 1fr; } }
+    .hint { color: var(--muted); font-size: 12px; font-family: "PingFang SC", sans-serif; margin: 0 0 12px; }
+    #log { white-space: pre-wrap; font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--muted); max-height: 120px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>活画布工厂工作台</h1>
+        <p>台账仓库固定为 <a href="https://github.com/jiafu8877-ctrl/GongZuoTai">jiafu8877-ctrl/GongZuoTai</a>。流水线每生成一套应用就把品类写进去，这里用来看已经做过什么，避免再做成同类型。</p>
+      </div>
+      <div id="connStatus" class="status bad">远程 <b>未连接</b></div>
+    </header>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grid">
+      <aside>
+        <div class="panel">
+          <h2>连接 GitHub</h2>
+          <p class="hint">默认同步公开台账，不用 Token。只有要从浏览器写回仓库时才填 PAT（<code>repo</code> 权限，只存在这台浏览器）。</p>
+          <label for="owner">用户名或组织</label>
+          <input id="owner" autocomplete="username" value="jiafu8877-ctrl" />
+          <label for="repo">仓库名</label>
+          <input id="repo" value="GongZuoTai" />
+          <label for="branch">分支</label>
+          <input id="branch" value="main" />
+          <label for="token">Personal Access Token</label>
+          <input id="token" type="password" autocomplete="off" placeholder="ghp_…" />
+          <div class="row">
+            <button type="button" id="btnConnect">连接并同步</button>
+            <button type="button" class="ghost" id="btnInit">把本机台账推上去</button>
+            <button type="button" class="ghost" id="btnLocal">只用本机台账</button>
+          </div>
+          <div id="msg" class="msg"></div>
+          <div id="log"></div>
+        </div>
+      </aside>
+
+      <main>
+        <h2>已占用（下一套不能再碰）</h2>
+        <p class="hint" id="occHint">先连仓库或加载本机台账。</p>
+        <div class="split">
+          <div>
+            <h3 style="font-size:13px;color:var(--muted);margin-bottom:8px;">品类</h3>
+            <div class="chips" id="catChips"></div>
+          </div>
+          <div>
+            <h3 style="font-size:13px;color:var(--muted);margin-bottom:8px;">几何课</h3>
+            <div class="chips" id="geoChips"></div>
+          </div>
+        </div>
+
+        <h2 style="margin-top:28px;">生成记录</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>状态</th>
+              <th>桌面 / 首页</th>
+              <th>品类</th>
+              <th>几何课</th>
+              <th>IA</th>
+              <th>三工具</th>
+              <th>批次 / 周</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </main>
+    </div>
+  </div>
+  <script>
+    const STORAGE = "canvas-factory-github";
+    const DEFAULT_OWNER = "jiafu8877-ctrl";
+    const DEFAULT_REPO = "GongZuoTai";
+    const FORBIDDEN_GEO = ["scale_compare","cross_section","plan_view","ray_trace","fill_level","time_orbit","drag_compose"];
+    let ledger = { version: 1, apps: [], forbidden_geometry: FORBIDDEN_GEO, updated_at: "" };
+
+    const $ = (id) => document.getElementById(id);
+    const log = (line) => { const el = $("log"); el.textContent = (line + "\n" + el.textContent).slice(0, 2000); };
+
+    function cfg() {
+      return {
+        owner: $("owner").value.trim() || DEFAULT_OWNER,
+        repo: $("repo").value.trim() || DEFAULT_REPO,
+        branch: $("branch").value.trim() || "main",
+        token: $("token").value.trim()
+      };
+    }
+
+    function saveCfg() {
+      const c = cfg();
+      localStorage.setItem(STORAGE, JSON.stringify({ owner: c.owner, repo: c.repo, branch: c.branch, token: c.token }));
+    }
+
+    function loadCfg() {
+      try {
+        const raw = localStorage.getItem(STORAGE);
+        if (!raw) return;
+        const c = JSON.parse(raw);
+        $("owner").value = c.owner || DEFAULT_OWNER;
+        $("repo").value = c.repo || DEFAULT_REPO;
+        $("branch").value = c.branch || "main";
+        $("token").value = c.token || "";
+      } catch (e) {}
+    }
+
+    function setMsg(text, err) {
+      const el = $("msg");
+      el.textContent = text || "";
+      el.className = err ? "msg err" : "msg";
+    }
+
+    function setConnected(on, label) {
+      const el = $("connStatus");
+      el.className = "status" + (on ? "" : " bad");
+      el.innerHTML = "远程 <b>" + (label || (on ? "已连接" : "未连接")) + "</b>";
+    }
+
+    async function gh(c, method, path, body) {
+      const res = await fetch("https://api.github.com" + path, {
+        method,
+        headers: {
+          Accept: "application/vnd.github+json",
+          Authorization: "Bearer " + c.token,
+          "X-GitHub-Api-Version": "2022-11-28",
+          ...(body ? { "Content-Type": "application/json" } : {})
+        },
+        body: body ? JSON.stringify(body) : undefined
+      });
+      const text = await res.text();
+      let data = null;
+      try { data = text ? JSON.parse(text) : null; } catch (e) { data = { message: text }; }
+      if (!res.ok) {
+        const msg = (data && (data.message || data.error)) || ("HTTP " + res.status);
+        throw new Error(msg);
+      }
+      return data;
+    }
+
+    function b64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\n/g, ""));
+      const bytes = Uint8Array.from(bin, (ch) => ch.charCodeAt(0));
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+
+    function utf8ToB64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    function render() {
+      const apps = ledger.apps || [];
+      const cats = [];
+      const geos = Array.from(new Set([...(ledger.forbidden_geometry || []), ...FORBIDDEN_GEO]));
+      apps.forEach((a) => {
+        if (a.category && cats.indexOf(a.category) < 0) cats.push(a.category);
+        if (a.geometry_class && geos.indexOf(a.geometry_class) < 0) geos.push(a.geometry_class);
+      });
+      const generated = apps.filter((a) => a.status !== "original_machine");
+      const orig = apps.filter((a) => a.status === "original_machine");
+      const weeks = Array.from(new Set(apps.map((a) => a.submit_week).filter(Boolean)));
+      $("kpis").innerHTML = [
+        kpi("台账条数", apps.length),
+        kpi("原机占用", orig.length),
+        kpi("流水线新包", generated.length),
+        kpi("已排提交周", weeks.length)
+      ].join("");
+      $("occHint").textContent = ledger.updated_at
+        ? ("更新于 " + ledger.updated_at + " · 新品类不得与下列重复")
+        : "新品类不得与下列重复";
+      $("catChips").innerHTML = cats.map((c) => '<span class="chip lock">' + esc(c) + "</span>").join("") || '<span class="chip">无</span>';
+      $("geoChips").innerHTML = geos.map((g) => {
+        const lock = FORBIDDEN_GEO.indexOf(g) >= 0;
+        return '<span class="chip' + (lock ? " lock" : "") + '">' + esc(g) + (lock ? " · 原机" : "") + "</span>";
+      }).join("");
+      $("rows").innerHTML = apps.slice().reverse().map((a) => {
+        const origTag = a.status === "original_machine";
+        const name = a.desktop_name === a.home_title
+          ? esc(a.desktop_name)
+          : esc(a.desktop_name) + " → " + esc(a.home_title);
+        return "<tr>" +
+          '<td><span class="tag ' + (origTag ? "orig" : "gen") + '">' + (origTag ? "原机" : "新包") + "</span></td>" +
+          "<td>" + name + "</td>" +
+          "<td>" + esc(a.category) + "</td>" +
+          "<td>" + esc(a.geometry_class) + "</td>" +
+          "<td>" + esc(a.ia) + "</td>" +
+          "<td>" + esc((a.tools || []).join(" / ")) + "</td>" +
+          "<td>" + esc(a.batch_id || "") + (a.submit_week ? "<br>" + esc(a.submit_week) : "") + "</td>" +
+          "</tr>";
+      }).join("");
+    }
+
+    function kpi(label, n) {
+      return '<div class="kpi"><span>' + label + "</span><strong>" + n + "</strong></div>";
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    async function loadLocalLedger() {
+      const res = await fetch("../ledger/apps.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("本机台账读取失败");
+      ledger = await res.json();
+      render();
+      setMsg("已加载本机 ledger/apps.json");
+      log("local ledger " + (ledger.apps || []).length + " apps");
+    }
+
+    async function pullPublic() {
+      const c = cfg();
+      const url = "https://raw.githubusercontent.com/" + c.owner + "/" + c.repo + "/" + c.branch + "/ledger/apps.json";
+      const res = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("公开台账还没有 ledger/apps.json（HTTP " + res.status + "）");
+      ledger = await res.json();
+      render();
+      setConnected(true, c.owner + "/" + c.repo);
+      setMsg("已从 GitHub 同步 " + (ledger.apps || []).length + " 条");
+      log("public " + url);
+    }
+
+    async function pullRemote() {
+      const c = cfg();
+      if (!c.owner || !c.repo) throw new Error("请填用户名和仓库");
+      saveCfg();
+      if (!c.token) {
+        await pullPublic();
+        return;
+      }
+      const me = await gh(c, "GET", "/user");
+      const info = await gh(c, "GET", "/repos/" + c.owner + "/" + c.repo + "/contents/ledger/apps.json?ref=" + encodeURIComponent(c.branch));
+      ledger = JSON.parse(b64ToUtf8(info.content));
+      render();
+      setConnected(true, c.owner + "/" + c.repo + " · @" + me.login);
+      setMsg("已从 GitHub 同步 " + (ledger.apps || []).length + " 条");
+      log("pulled sha " + info.sha.slice(0, 7));
+    }
+
+    async function createAndInit() {
+      const c = cfg();
+      if (!c.owner || !c.repo || !c.token) throw new Error("请填用户名、仓库和 Token");
+      saveCfg();
+      const me = await gh(c, "GET", "/user");
+      let repoInfo = null;
+      try {
+        repoInfo = await gh(c, "GET", "/repos/" + c.owner + "/" + c.repo);
+      } catch (e) {
+        repoInfo = await gh(c, "POST", "/user/repos", {
+          name: c.repo,
+          private: true,
+          auto_init: true,
+          description: "Canvas factory type ledger"
+        });
+        log("created " + repoInfo.html_url);
+      }
+      let sha = null;
+      try {
+        const existing = await gh(c, "GET", "/repos/" + c.owner + "/" + c.repo + "/contents/ledger/apps.json?ref=" + encodeURIComponent(c.branch));
+        sha = existing.sha;
+        ledger = JSON.parse(b64ToUtf8(existing.content));
+      } catch (e) {
+        if (!ledger.apps || !ledger.apps.length) await loadLocalLedger();
+        const body = {
+          message: "ledger: initialize type ledger",
+          content: utf8ToB64(JSON.stringify(ledger, null, 2) + "\n"),
+          branch: c.branch
+        };
+        const put = await gh(c, "PUT", "/repos/" + c.owner + "/" + c.repo + "/contents/ledger/apps.json", body);
+        sha = put.content && put.content.sha;
+        log("init " + (sha || "").slice(0, 7));
+      }
+      render();
+      setConnected(true, c.owner + "/" + c.repo + " · @" + me.login);
+      setMsg("仓库就绪：" + (repoInfo.html_url || (c.owner + "/" + c.repo)));
+    }
+
+    $("btnConnect").onclick = async () => {
+      try { setMsg("同步中…"); await pullRemote(); }
+      catch (e) { setMsg(e.message, true); log(e.message); setConnected(false); }
+    };
+    $("btnInit").onclick = async () => {
+      try { setMsg("初始化中…"); await createAndInit(); }
+      catch (e) { setMsg(e.message, true); log(e.message); }
+    };
+    $("btnLocal").onclick = async () => {
+      try { await loadLocalLedger(); setConnected(false, "本机"); }
+      catch (e) { setMsg(e.message, true); }
+    };
+
+    loadCfg();
+    pullPublic().catch(() => loadLocalLedger()).catch(() => {
+      setMsg("GitHub 台账还没推上去时，用本机 python3 -m http.server 打开，或点连接并同步。", true);
+      render();
+    });
+  </script>
+</body>
+</html>
