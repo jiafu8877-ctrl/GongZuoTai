@@ -1,6 +1,7 @@
 # 台账格式
 
-`ledger/apps.json` 是唯一真相。工作台从 GitHub 拉这份文件；流水线每生成一套就追加一条并推回。
+`ledger/apps.json` 是唯一真相。工作台从 GitHub **main** 拉这份文件。  
+每套完毕必须 **push 回 main**：新包 append，换店改同一条。未 push = 没交付完。用来防重复品类，也给下一套当经验。
 
 ## App 记录
 
@@ -19,6 +20,7 @@
 | generated_at | ISO 日期 |
 | submit_week | 提交周，用来错开 |
 | application_id | 包名，可空 |
+| note | 经验：台形态、vivo/小米店名、隐私 URL、踩坑。换店改同一条，不新增品类 |
 
 ## 闸（脚本会挡）
 

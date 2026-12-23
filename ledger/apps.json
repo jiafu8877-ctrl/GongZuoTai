@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T04:44:00+08:00",
+  "updated_at": "2026-12-24T05:34:00+08:00",
   "source": "canvas-factory-ledger",
   "forbidden_geometry": [
     "scale_compare",
@@ -164,8 +164,8 @@
       "id": "2026-w52-test-A",
       "batch_id": "2026-w52-test",
       "slot": "A",
-      "desktop_name": "认彩虹",
-      "home_title": "认彩虹",
+      "desktop_name": "CAST",
+      "home_title": "CAST",
       "category": "彩虹",
       "geometry_class": "mix_ribbon",
       "ia": "blend",
@@ -180,7 +180,7 @@
       "generated_at": "2026-12-24",
       "submit_week": "2026-W01",
       "application_id": "com.VYElBSeacbBpUstpU.shekeyboard",
-      "note": "隐私 https://Lantern8688.github.io/rch.html 工程 /Users/mac/Downloads/彩虹配比台"
+      "note": "品类彩虹已占。blend 配比台（拖缝锁整条）。vivo 认彩虹 rch.html / 小米 CAST cast.html。签名 caihong + caihongmi。工程 /Users/mac/Downloads/彩虹配比台。经验：商店图禁应用名禁状态栏；换店只改身份不重做A；14题不是宇宙模板。"
     }
   ]
 }
