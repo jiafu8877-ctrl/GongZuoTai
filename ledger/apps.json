@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T00:13:00+08:00",
+  "updated_at": "2026-12-24T04:44:00+08:00",
   "source": "canvas-factory-ledger",
   "forbidden_geometry": [
     "scale_compare",
@@ -21,7 +21,11 @@
       "category": "恐龙比例",
       "geometry_class": "scale_compare",
       "ia": "workbench_5",
-      "tools": ["恐龙比例尺", "足迹复原台", "尾椎拼接"],
+      "tools": [
+        "恐龙比例尺",
+        "足迹复原台",
+        "尾椎拼接"
+      ],
       "accent": "金橙",
       "theme": "深墨绿",
       "status": "original_machine",
@@ -39,7 +43,11 @@
       "category": "陶艺器形",
       "geometry_class": "cross_section",
       "ia": "workbench_5",
-      "tools": ["器形设计", "收缩估算", "茶杯容量"],
+      "tools": [
+        "器形设计",
+        "收缩估算",
+        "茶杯容量"
+      ],
       "accent": "金橙",
       "theme": "深墨绿",
       "status": "original_machine",
@@ -56,7 +64,11 @@
       "category": "露营行囊",
       "geometry_class": "plan_view",
       "ia": "workbench_5",
-      "tools": ["帐篷与行囊", "营位平面规划", "营费分摊"],
+      "tools": [
+        "帐篷与行囊",
+        "营位平面规划",
+        "营费分摊"
+      ],
       "accent": "金橙",
       "theme": "深墨绿",
       "status": "original_machine",
@@ -73,7 +85,11 @@
       "category": "中学光学",
       "geometry_class": "ray_trace",
       "ia": "workbench_5",
-      "tools": ["折射与全反射", "凸透镜成像", "偏振滤光"],
+      "tools": [
+        "折射与全反射",
+        "凸透镜成像",
+        "偏振滤光"
+      ],
       "accent": "青",
       "theme": "深墨绿",
       "status": "original_machine",
@@ -90,7 +106,11 @@
       "category": "咖啡配方",
       "geometry_class": "fill_level",
       "ia": "workbench_5",
-      "tools": ["手冲配方秤", "拼配称量", "奶咖调配"],
+      "tools": [
+        "手冲配方秤",
+        "拼配称量",
+        "奶咖调配"
+      ],
       "accent": "橙",
       "theme": "深墨绿",
       "status": "original_machine",
@@ -107,7 +127,11 @@
       "category": "行星轨道",
       "geometry_class": "time_orbit",
       "ia": "workbench_5",
-      "tools": ["行星公转", "双星质心", "椭圆轨道"],
+      "tools": [
+        "行星公转",
+        "双星质心",
+        "椭圆轨道"
+      ],
       "accent": "蓝",
       "theme": "深墨绿",
       "status": "original_machine",
@@ -124,13 +148,39 @@
       "category": "水族造景",
       "geometry_class": "drag_compose",
       "ia": "studio_5",
-      "tools": ["造景台", "图鉴", "养护"],
+      "tools": [
+        "造景台",
+        "图鉴",
+        "养护"
+      ],
       "accent": "叶绿",
       "theme": "深墨绿",
       "status": "original_machine",
       "generated_at": "2026-12-23",
       "submit_week": null,
       "application_id": "com.YDAfqnQEgZfUeNWRpN.app"
+    },
+    {
+      "id": "2026-w52-test-A",
+      "batch_id": "2026-w52-test",
+      "slot": "A",
+      "desktop_name": "认彩虹",
+      "home_title": "认彩虹",
+      "category": "彩虹",
+      "geometry_class": "mix_ribbon",
+      "ia": "blend",
+      "tools": [
+        "主虹",
+        "主副虹",
+        "天光冲淡"
+      ],
+      "accent": "珊瑚红",
+      "theme": "雨后天色",
+      "status": "shipping",
+      "generated_at": "2026-12-24",
+      "submit_week": "2026-W01",
+      "application_id": "com.VYElBSeacbBpUstpU.shekeyboard",
+      "note": "隐私 https://Lantern8688.github.io/rch.html 工程 /Users/mac/Downloads/彩虹配比台"
     }
   ]
 }

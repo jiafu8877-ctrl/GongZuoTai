@@ -13,7 +13,7 @@
 | home_title | 首页标题，必须能对上 desktop_name |
 | category | 品类，全局唯一（禁区也占坑） |
 | geometry_class | 几何课，同批不得重复；原机七课永久占用 |
-| ia | workbench_5 / studio_5 / bench_4 / field_3 |
+| ia | workbench / studio / path / snap / beat / register / blend |
 | tools | 三个 Chip 名 |
 | status | original_machine / generated / shipping |
 | generated_at | ISO 日期 |
