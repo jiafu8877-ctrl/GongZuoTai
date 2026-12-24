@@ -151,7 +151,7 @@ Tool {
 7. **用户明文验收通过**（「验收通过」「可以出商店图」「过了」）之后：按 [store-shots.md](store-shots.md) 出五张 1080×1920 + `store-listing.txt`。执行方禁止 `assembleOtherRelease` / `assembleGoogleRelease` / `bundle*`。五图出完后告诉用户商店包请他自己打 `assembleOtherRelease`（R8）。**不等他打完。** 用户没验收就出五图 = 工作流失败
 8. **台账同步（硬闸）**：`sync_ledger.py pull` → 新包 append / 换店或同品类加厚改同一条（品类、applicationId）→ `git push` 到 GongZuoTai **main**。`note` 写经验。没 push = 没完
 9. 工作台能看到新品类；submit_week 错开
-10. **提其他平台（硬闸）**：第 8 步 push 完，同一条回复必须问：要不要提其他平台？用户说不要才收工。用户说要 → 按 [store-clone.md](store-clone.md) 复制 `xxxx` → `xxxx2`，只删 2 里的签名，第一包禁止动。立刻贴 2 的对照表，只要：包名（不给=第一包）、公司名称、公司地址、应用名称、kGateUrl、kEntryUrl、签名文件名称、icon、launch（icon_logo=icon）。隐私 `xxxx.html` → `xxxx2.html`。齐了只改 2 的身份，走 5–8（审核、等验收、五图、台账改同一条）。禁止重做 A、禁止用第一包 keystore 交差
+10. **提其他平台（硬闸）**：第 8 步 push 完，同一条回复必须问：要不要提其他平台？用户说不要才收工。用户说要 → 按 [store-clone.md](store-clone.md) 复制 `xxxx` → `xxxx2`，只删 2 里的签名，第一包禁止动。立刻贴 2 的对照表，只要：包名（不给=第一包）、公司名称、公司地址、应用名称、kGateUrl、kEntryUrl、签名文件名称、icon、launch（icon_logo=icon）。隐私 `xxxx.html` → `xxxx2.html`。齐了只改 2 的身份，走 5–8（审核、等验收、台账改同一条）。**同样包名且第一包五图已出 → 禁止再拍五图。** 禁止重做 A、禁止用第一包 keystore 交差
 
 换店：同步后问了说「要」/「做小米」→ **先复制成 xxxx2**，不要在第一包目录里改。用户点名已有的 `xxxx2` 才按 [store-port.md](store-port.md) 原地换身份。包名不给就沿用。**换完同样同步台账**（改同一条，不要新增品类）。
 ```

@@ -31,11 +31,11 @@
 1. `patch_legal_assets.py` 打 `assets/index.html` 和 `terms.txt`
 2. 按 [privacy-pages.md](privacy-pages.md) 再发一版 GitHub Pages。应用名变了或该拼音页已被**另一包**占用 → 新文件名（rch2）。同一工程自己的页才覆盖
 3. 更新 `DELIVER/store-listing.txt` 里的名称和公司
-4. icon 会出现在首页，按 [store-shots.md](store-shots.md) **重出五图**（底色仍跟本品类）
+4. listing 改名称和公司。**同样包名做过图就不要再做五图**（沿用第一包 `feature-01`…`05`）。只有用户给了新包名才按 [store-shots.md](store-shots.md) 另出
 
 ## 打包
 
-执行方永远不 assemble。身份改完、隐私页发完：`applicationId` 保持不变并写入 INTAKE 冻结值。先过 [reviewer.md](reviewer.md)（换店可只复测 Consent/我的/名称是否对上）。`REVIEW.md` 通过后 **等用户验收**，验收通过再按 [store-shots.md](store-shots.md) 重出五图 + 一句话 + 详情。五图跑完后告诉用户商店包自己打，不等打包。
+执行方永远不 assemble。身份改完、隐私页发完：`applicationId` 不给新的就保持第一包并写入 INTAKE 冻结值。先过 [reviewer.md](reviewer.md)（换店可只复测 Consent/我的/名称是否对上）。`REVIEW.md` 通过后 **等用户验收**。同包名 → 五图沿用第一包，验收后告诉用户商店包自己打。新包名 → 验收通过再拍五图，拍完再告知打包。
 
 ## 台账
 

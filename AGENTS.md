@@ -11,7 +11,7 @@
 7. **对照表有缺必须提醒。** 只认 `DELIVER/INTAKE.md` 一张。每轮把还标「缺」的项贴出来。不准只写文件不说话。
 8. **主顺序只在** `skills/hobby-workbench-pipeline/SKILL.md` 的 00–10。生名先按 [`naming.md`](skills/hobby-workbench-pipeline/naming.md) 定名前名，用户点头才建工程。其它 md 是细则，不要另写一套步骤。
 9. **开发者 + 审核员同一趟。** 审核员从写第一页就跟着，真机跑完还要按 [`craft.md`](skills/hobby-workbench-pipeline/craft.md) 精益求精：UI/按钮/功能/密度还能优化就继续改。交到用户手里必须没 bug、密度极强、使用感很强。主画布必须像真物件。按 [`thicken.md`](skills/hobby-workbench-pipeline/thicken.md) 自己发明本品类加厚。写完立刻按 [`reviewer.md`](skills/hobby-workbench-pipeline/reviewer.md) 真机测。破相、空卡、画布假、一种台面交差不准用「通过（附建议）」放过。禁止请用户另开窗口。未通过不准交给客户。
-10. **同步后必问提其他平台。** 第一包完成并 push 后问用户要不要提。要 → 按 [`store-clone.md`](skills/hobby-workbench-pipeline/store-clone.md) 复制成 `xxxx2`，只删 2 里签名；只要包名（不给=第一包）、公司、地址、应用名、两个 URL、签名名、icon、launch。隐私 `xxxx.html` → `xxxx2.html`。不要动第一包，不要重做 A。
+10. **同步后必问提其他平台。** 第一包完成并 push 后问用户要不要提。要 → 按 [`store-clone.md`](skills/hobby-workbench-pipeline/store-clone.md) 复制成 `xxxx2`，只删 2 里签名；只要包名（不给=第一包）、公司、地址、应用名、两个 URL、签名名、icon、launch。隐私 `xxxx.html` → `xxxx2.html`。不要动第一包，不要重做 A。**同样的包做过图就不要再做五图。**
 
 开工咒语（用户可贴）：
 

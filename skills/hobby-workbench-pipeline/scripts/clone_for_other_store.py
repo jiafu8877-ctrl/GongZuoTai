@@ -135,6 +135,7 @@ launch        缺
 本目录         {dest}
 默认包名       {app_id or "缺"}
 隐私公开页     将发 https://Lantern8688.github.io/{privacy_slug}.html（不覆盖第一包）
+五图           沿用第一包  同样包名做过图就不要再做
 商店包         用户自打
 ```
 """
