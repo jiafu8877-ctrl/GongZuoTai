@@ -1,0 +1,13 @@
+<resources>
+    <!-- 中文（简体/繁体系统语言均匹配 values-zh）；未翻译的条目回退到 values/strings.xml 中的英文 -->
+
+    <!-- MainActivity：配置加载 -->
+    <string name="loading">正在加载…</string>
+    <string name="config_load_failed">配置加载失败，请检查网络后重试</string>
+    <string name="retry">重试</string>
+
+    <!-- WebViewController：页面加载 -->
+    <string name="page_load_failed">页面加载失败，请检查网络后重试</string>
+    <string name="local_game">本地游戏</string>
+    <string name="reconnect">重新连接</string>
+</resources>

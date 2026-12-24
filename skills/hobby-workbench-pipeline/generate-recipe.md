@@ -22,14 +22,13 @@
 ```
 python3 $SKILL_ROOT/scripts/inject_yjvehicle_b.py \
   --project <PROJECT_ROOT> \
-  --donor <YJVEHICLE_ROOT> \
   --a-namespace <A包名> \
   --app-name <桌面中文名> \
   --application-id <applicationId>
 ```
 
 - 「我的」接 `MineLegal.attach`
-- Consent 正文 + `assets/index.html` / `terms.txt` 按本品类重写（禁止 split_rail）
+- Consent 正文 + `assets/index.html` / `terms.txt` 用 `legal/` 模板 + `patch_legal_assets.py --from-template` 填本品类（禁止 split_rail，禁止观星原文）
 - `./gradlew :app:assembleOtherDebug` 必须过；再真机点通
 - 用户补齐后：`place_brand.py`（icon 同时当 icon_logo）→ `seal_entry_url.py --gate-url … --entry-url …` → `make_keystore.py`（签名在 `app/`，CN=阿伟，C=CN）
 - 商店包 `assembleOtherRelease` + mapping.txt（对照表未齐不准打）

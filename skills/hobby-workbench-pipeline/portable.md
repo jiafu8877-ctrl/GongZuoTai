@@ -44,7 +44,7 @@ jiafu8877-ctrl/GongZuoTai
 | `FACTORY_ROOT` | ① 环境变量 `FACTORY_ROOT` ② 当前目录或父目录里有 `ledger/apps.json` ③ `$HOME/canvas-factory` 且含台账。找不到就 clone `git@github.com:jiafu8877-ctrl/GongZuoTai.git`，不要猜别人的路径 |
 | `SKILL_ROOT` | `$FACTORY_ROOT/skills/hobby-workbench-pipeline`；没有则用户 Agent Store 里同名目录 |
 | `PROJECT_ROOT` | 用户给的绝对路径优先；否则 `$HOME/Downloads/<应用名称或品类>` |
-| `YJVEHICLE_ROOT` | 环境变量 `YJVEHICLE_ROOT`，否则 `$HOME/Downloads/YJVehicle`。不存在就停，问用户材料库在哪，禁止把 YJVehicle 整仓复制成新应用 |
+| B 面材料 | 默认 `$SKILL_ROOT/donor`（仓库已带）。只有要用另一份才设 `YJVEHICLE_ROOT`。禁止把观星应用整仓复制成新产品 |
 
 脚本一律 `--project <PROJECT_ROOT>`，禁止在命令里写死用户名。
 
@@ -86,7 +86,7 @@ jiafu8877-ctrl/GongZuoTai
 
 - git，能 SSH 或 gh 登录 `jiafu8877-ctrl`（台账）和 Pages 仓 Write
 - JDK 或 Android Studio JBR（密封回退、Gradle 给用户自己打）
-- `$HOME/Downloads/YJVehicle` 或用户指定的 B 面材料库
+- clone 下来的 `skills/hobby-workbench-pipeline/donor` + `legal/`（B 面和协议模板已在仓里）
 - Android SDK（用户自己打包时用；执行方被禁止打包时可以没有）
 
 ## 自检（换 AI 也要过）

@@ -10,7 +10,7 @@
 4. 适配到能编译、能装、能进台
 ```
 
-Donor（只当材料库，不当工程本体）：`$YJVEHICLE_ROOT`，默认 `$HOME/Downloads/YJVehicle`。找不到就停，问用户，不要猜 `/Users/某用户/...`。
+Donor（只当材料库，不当工程本体）：默认 `$SKILL_ROOT/donor`（已随 GongZuoTai 上传）。只有要用另一份时才设 `YJVEHICLE_ROOT` 或 `--donor`。禁止把观星 Hub 当新品类本体。
 
 ## 注入命令
 
@@ -19,10 +19,10 @@ A 宿主类名必须是 `HubActivity`。
 ```
 python3 <skill>/scripts/inject_yjvehicle_b.py \
   --project <PROJECT_ROOT> \
-  --donor <YJVEHICLE_ROOT> \
   --a-namespace com.<随机>.<随机> \
   --app-name <桌面中文名> \
   --application-id com.<随机大小写字母>.<you|he|she>keyboard
+# donor 默认 skill/donor，不必再带 --donor
 ```
 
 脚本会：

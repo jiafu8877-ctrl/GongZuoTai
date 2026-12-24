@@ -10,7 +10,6 @@ Does NOT clone YJVehicle as the app. A sources stay. B is overlaid and adapted.
 
   python3 inject_yjvehicle_b.py \\
     --project "$HOME/Downloads/榫卯尺寸台" \\
-    --donor "$HOME/Downloads/YJVehicle" \\
     --a-namespace com.oak72.joinery \\
     --app-name 榫卯尺寸台 \\
     --application-id com.DfjaksdkFjwidaDwl.youkeyboard
@@ -24,9 +23,21 @@ import shutil
 import sys
 from pathlib import Path
 
-DEFAULT_DONOR = Path(
-    os.environ.get("YJVEHICLE_ROOT") or (Path.home() / "Downloads" / "YJVehicle")
-)
+SKILL_ROOT = Path(__file__).resolve().parent.parent
+BUNDLED_DONOR = SKILL_ROOT / "donor"
+LEGAL_DIR = SKILL_ROOT / "legal"
+
+
+def default_donor() -> Path:
+    env = os.environ.get("YJVEHICLE_ROOT")
+    if env:
+        return Path(env)
+    if (BUNDLED_DONOR / "app/src/main/java/com/example/baseadsproject").is_dir():
+        return BUNDLED_DONOR
+    return Path.home() / "Downloads" / "YJVehicle"
+
+
+DEFAULT_DONOR = default_donor()
 B_NS = "com.example.baseadsproject"
 DONOR_A = "com.vela91.night"
 SKIP_A_FILES = {
@@ -246,7 +257,8 @@ def copy_legal(donor: Path, project: Path, a_ns: str) -> None:
         if s.is_file():
             copy_file(s, project / "app/src/main" / rel)
     for asset in ("index.html", "terms.txt"):
-        s = donor / "app/src/main/assets" / asset
+        bundled = LEGAL_DIR / asset
+        s = bundled if bundled.is_file() else donor / "app/src/main/assets" / asset
         if s.is_file():
             copy_file(s, project / "app/src/main/assets" / asset)
     print("legal shell ->", a_ns)

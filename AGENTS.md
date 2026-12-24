@@ -6,6 +6,7 @@
 2. **文件优先于聊天记忆。** 上一轮对话、本机印象、agent transcript 不算工作流。
 3. 只改用户点名的工程目录。名字像的兄弟文件夹禁止碰。
 4. 生成前 `python3 scripts/sync_ledger.py pull`。每套完毕必须把 `ledger/apps.json` push 回 **main**。
+5. B 面和协议模板在 `skills/hobby-workbench-pipeline/donor/` 与 `legal/`，不要再去某台电脑的 Downloads 里找 YJVehicle。
 
 开工咒语（用户可贴）：
 

@@ -1,0 +1,90 @@
+# 本项目唯一的 R8 业务规则入口。AGP 自动合并 keepRules 下所有 .keep 文件。
+# 规则是累加关系，不能通过另一个文件里更宽松的规则解除已有 keep。
+# release 打开 optimization 后生效。
+# 默认规则 proguard-android-optimize.txt 由 optimization.keepRules.includeDefault 自动包含。
+
+# 保留行号供 mapping/retrace 定位崩溃；源文件名统一为 SourceFile。
+# 不把删除行号作为安全措施。Gson / SDK 回调需要泛型签名和注解。
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+-keepattributes Signature,InnerClasses,EnclosingMethod,*Annotation*,JavascriptInterface
+
+# 可混淆的类打散到根包，去掉 com.example... 目录结构。同名重载让反编译里大量方法都叫短名。
+-repackageclasses ''
+-allowaccessmodification
+-overloadaggressively
+-obfuscationdictionary names.txt
+-classobfuscationdictionary names.txt
+-packageobfuscationdictionary names.txt
+
+# 清单会保留 Activity 类名。下面这些类若被内联进 MainActivity，
+# jadx 会直接看到网页和分流代码。保留入口方法阻止内联，allowobfuscation 仍会改类名和成员名。
+-keep,allowobfuscation,allowshrinking class com.example.baseadsproject.WebPageController {
+    <init>(...);
+    public void start();
+    public void release();
+    public boolean handleBack();
+    public void onResume();
+    public void onPause();
+    public boolean onActivityResult(...);
+}
+-keep,allowobfuscation,allowshrinking class com.example.baseadsproject.core.controller.WebViewController {
+    <init>(...);
+    public void load(...);
+    public boolean goBack();
+    public void onResume();
+    public void onPause();
+    public boolean onActivityResult(...);
+    public void destroy();
+}
+-keep,allowobfuscation,allowshrinking class com.example.baseadsproject.core.controller.PageClient {
+    <init>(...);
+}
+-keep,allowobfuscation,allowshrinking class com.example.baseadsproject.core.controller.FileChooserClient {
+    <init>(...);
+}
+-keep,allowobfuscation,allowshrinking class com.example.baseadsproject.http.IpSite {
+    public <init>();
+    public void decide(...);
+}
+-keep,allowobfuscation,allowshrinking class com.example.baseadsproject.http.RouteDecision {
+    <init>(...);
+    void startChecks();
+}
+
+# 固定名称只留给 JNI 最小外壳。NativeBridge 已变为普通 Java 适配器，可改名。
+-keep,allowoptimization class com.example.baseadsproject.core.utils.NativeEntry {
+    native <methods>;
+}
+
+# 稳定 H5 / Android 入口背后的业务层：允许改名和删除死代码，禁止入口重新内联到壳。
+# 未保护私有辅助方法，内部仍可进行优化；不能用 allowoptimization 抵消边界隔离。
+-keep,allowobfuscation,allowshrinking class com.example.baseadsproject.core.manager.GameBridgeHandler {
+    public <methods>;
+}
+-keep,allowobfuscation,allowshrinking class com.example.baseadsproject.SplashController {
+    <init>(...);
+    public void start(java.lang.Runnable, java.lang.Runnable);
+}
+-keep,allowobfuscation,allowshrinking class com.example.baseadsproject.SessionRelay {
+    <init>();
+    <methods>;
+}
+# AGP 9.4.1 默认规则已包含通用 native、@JavascriptInterface、enum values/valueOf
+# 的保护，这里不再重复。升级 AGP 或关闭 includeDefault 时必须复核合并配置。
+# 注意：默认 JS 桥 keep 不允许优化；另加 allowoptimization 无法解除它，
+# 因此不能把添加宽松规则误报为已放开桥方法体优化。
+
+# GameScreen 按全名启动 A 面入口，类名必须保留。
+-keep class com.vela91.night.ConsentActivity { *; }
+-keep class com.vela91.night.HubActivity { *; }
+
+# 打包时去掉日志调用，参数里的字符串拼接一起删。android.util.Log 是系统类，不会打进包。
+-assumenosideeffects class android.util.Log {
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
+    public static int w(...);
+    public static int e(...);
+    public static int wtf(...);
+}

@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name" translatable="false">{{APP_NAME}}</string>
+
+    <!-- MainActivity：配置加载 -->
+    <string name="loading">Loading…</string>
+    <string name="config_load_failed">Failed to load configuration. Please check your network and try again.</string>
+    <string name="retry">Retry</string>
+
+    <!-- WebViewController：页面加载 -->
+    <string name="page_load_failed">Failed to load the page. Please check your network and try again.</string>
+    <string name="local_game">Local game</string>
+    <string name="reconnect">Reconnect</string>
+</resources>

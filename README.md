@@ -48,6 +48,8 @@ Token 放 `.github-remote.json`（已 gitignore），不要提交。
 | 路径 | 作用 |
 |------|------|
 | `skills/hobby-workbench-pipeline/` | 工作流权威副本（任何 AI 先读这里） |
+| `skills/hobby-workbench-pipeline/donor/` | B 面源码（注入用，不必再找本机 YJVehicle） |
+| `skills/hobby-workbench-pipeline/legal/` | 隐私政策 / 用户协议固定模板 |
 | `AGENTS.md` | 冷启动：文件优先、工程锁 |
 | `ledger/apps.json` | 台账（唯一真相） |
 | `workbench/index.html` | 工作台 |

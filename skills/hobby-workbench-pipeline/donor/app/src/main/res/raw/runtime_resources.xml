@@ -1,0 +1,1 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/loading,@string/config_load_failed,@string/retry,@string/page_load_failed,@mipmap/launch"/>

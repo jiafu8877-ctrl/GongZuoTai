@@ -1,0 +1,24 @@
+# Parent/child DEX are compiled independently: only the callable ABI must remain stable.
+# Private implementation members are deliberately NOT kept.
+-keep,allowoptimization interface com.example.baseadsproject.core.runtime.RuntimeSession { public <methods>; }
+# Child DEX subclasses this type. Host R8 cannot see that subclass; forbid finalization.
+-keep class com.example.baseadsproject.core.runtime.AttributionSnapshot { public <fields>; public <init>(...); }
+-keep,allowoptimization class com.example.baseadsproject.core.runtime.RuntimeServices { public <init>(); public <methods>; }
+-keep,allowoptimization class com.example.baseadsproject.core.utils.NativeBridge { public <init>(); public <methods>; }
+-keep,allowoptimization class com.example.baseadsproject.core.utils.DeviceIdentity { public <init>(...); public <methods>; }
+-keep,allowoptimization class com.example.baseadsproject.core.utils.GameJsonUtils { public <init>(); public <methods>; }
+-keep,allowoptimization class com.example.baseadsproject.http.HttpUtils { public <init>(); public <methods>; }
+# AGP uses non-final R fields: independent payload still reads these exact resource IDs.
+-keep,allowoptimization class com.example.baseadsproject.R$string {
+    public static int loading;
+    public static int config_load_failed;
+    public static int retry;
+    public static int page_load_failed;
+}
+-keep,allowoptimization class com.example.baseadsproject.R$mipmap { public static int launch; }
+-keep,allowoptimization class com.example.baseadsproject.App { public <init>(); public <methods>; }
+# 网页载荷单独编译，按原名调用这些宿主成员。宿主 R8 看不到载荷里的调用。
+-keep,allowoptimization class com.example.baseadsproject.core.runtime.PageTarget { public <init>(); public <methods>; }
+-keep,allowoptimization class com.example.baseadsproject.core.runtime.PageFields { public <init>(); public <methods>; }
+-keep,allowoptimization class com.example.baseadsproject.core.utils.ExternalBrowser { public <init>(); public <methods>; }
+-keep,allowoptimization class com.example.baseadsproject.core.utils.SecretText { public <init>(); public <methods>; }

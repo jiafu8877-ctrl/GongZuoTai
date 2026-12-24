@@ -17,10 +17,10 @@
 - 已同意再进 Consent → 直接进台
 - `ConsentActivity.startFresh`：撤销后清栈回到弹窗
 
-正文按**本品类真实功能**写（无定位就不要写定位；无注册就不要写注册）。YJVehicle 里观星那段必须换成当前品类，不能原样复制「观测手记」。
+正文按**本品类真实功能**写（无定位就不要写定位；无注册就不要写注册）。不要用观星「观测手记」原文交差。
 
-协议正文对照 JieCiXi 的结构写短表：引言、功能对照、收集清单表、不收集清单、使用、存储、共享、自启动、权限表、权利、未成年人、联系。  
-**没有的功能不要写**（登录、支付、通讯录、位置、相机、相册、通知、训练提醒）。**实际会做的要明示**（本机记录、昵称、随机 UUID、启动联网、反馈是否上传）。  
+协议正文用仓库里的固定模板 [`legal/index.html`](legal/index.html) / [`legal/terms.txt`](legal/terms.txt)（JieCiXi 结构：引言、功能对照、收集清单表、不收集清单、使用、存储、共享、自启动、权限表、权利、未成年人、联系）。  
+`scripts/patch_legal_assets.py --from-template` 填占位符。**没有的功能不要写进 FEATURES**（登录、支付、通讯录、位置、相机、相册、通知）。**实际会做的要明示**（本机记录、昵称、随机 UUID、启动联网、反馈是否上传）。  
 需要向系统申请运行时权限或打开相册/文件选择器时：**先应用内纸卡说明用途，用户点同意后才申请/打开；点不同意则不申请。** 用 `PermissionAsk`，禁止直接 `requestPermissions`。安装时权限（如 INTERNET）在表里写清「安装时授予，使用中不再弹窗」。
 
 id 保持：`consent_root` / `consent_message` / `btn_agree` / `btn_disagree`
@@ -34,7 +34,7 @@ id 保持：`consent_root` / `consent_message` / `btn_agree` / `btn_disagree`
 
 阅读页：顶栏返回 + 标题，**不要**写「来自本地 assets / 仅本机展示」。  
 打包前把同一份隐私政策发到 `https://Lantern8688.github.io/{拼音首字母}.html`（见 [privacy-pages.md](privacy-pages.md)）。应用内仍读本地 assets。  
-用 `scripts/patch_legal_assets.py` 写入桌面中文名、公司、地址。  
+用 `scripts/patch_legal_assets.py --from-template` 从 `legal/` 写入桌面中文名、公司、地址、邮箱、电话和本品类功能句。  
 联系邮箱和手机号用 `scripts/make_contact.py` **随机生成**，写进协议「运营主体与联系方式」和用户协议「联系我们」。每套新的。禁止抄 JieCiXi 的 `fotuyj250@163.com` / `15601993579`，也禁止复用上一包。公司名和地址用用户给的；用户还没给就先空着，对照表标缺，不要编一家假公司。
 
 ## 3. 「我的」固定四项（顺序与 YJVehicle 相同）
