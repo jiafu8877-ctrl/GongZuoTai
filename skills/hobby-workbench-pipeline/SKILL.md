@@ -136,9 +136,9 @@ Tool {
 3. 跑闸：品类/几何未占用、非原机近义、**无资讯/查询/科普阅读且原槽已换成厚动手页**、同一台代号≤2、三处中文名对齐；B 业务未改
 4. 把 user-intake 对照表写入 `DELIVER/INTAKE.md` **并贴进回复**。表里还有「缺」：每一轮都重贴整表，点名还要用户补哪几项；禁止只写文件不提醒、禁止假装齐。缺的等补齐
 5. 齐了之后：place_brand.py 拷 icon（同时当 icon_logo）和 launch；seal_entry_url.py 只密封 **PROJECT_ROOT** 的 kGateUrl 与 kEntryUrl（无 pycryptodome 走脚本内 Java 回退，禁止 pip 死等）。keystore 用户已给或工程里已有 → 只写 keystore.properties，禁止再 keytool；没有才 make_keystore.py（CN=阿伟，O/L=用户公司名和地址，C=CN，别名和密码=签名名称）
-5b. 用户手动打包之前，把隐私政策发到 GitHub Pages：[privacy-pages.md](privacy-pages.md)。`publish_privacy.py --push` → `https://Lantern8688.github.io/{拼音首字母}.html`。slug 已占用则 rch2/rch3，禁止覆盖。没写权限就停，等用户把 `jiafu8877-ctrl` 加成 Lantern8688.github.io 的 Write
-6. 对照表齐、隐私已发：**冻结**当前 gradle `applicationId` 和 versionName，写入 INTAKE「已生成」，此后禁止改包名（除非用户明文要改并重打）。**停，请用户手动打**。话术必须一次贴死（路径、包名、版本、命令），模板见 [user-intake.md](user-intake.md)「请用户打包」。执行方禁止 `./gradlew assemble*` / `bundle*`
-7. 用户说打完，或工程里出现 `app-other-release.apk` → 先 `aapt dump badging`：APK 的 package / versionName **必须等于冻结值**。对不上 → INTAKE「包名对齐」标待你确认，贴表，停；禁止改 gradle 去凑 APK、禁止用错包名写介绍。对齐后按 [store-shots.md](store-shots.md)：说明要卸的包名再装、uiautomator 点五页、合成 **1080×1920**、写 `store-listing.txt`（一句话 ≤15 字；详情避开广告法；listing 包名 = APK 包名）。没 APK 不准做五图、不准自己打包凑数
+5b. 截图之前把隐私政策发到 GitHub Pages：[privacy-pages.md](privacy-pages.md)。`publish_privacy.py --push` → `https://Lantern8688.github.io/{拼音首字母}.html`。slug 已占用则 rch2/rch3，禁止覆盖。没写权限就停，等用户把 `jiafu8877-ctrl` 加成 Lantern8688.github.io 的 Write
+6. 对照表齐、隐私已发：**冻结** gradle `applicationId` 写入 INTAKE。立刻按 [store-shots.md](store-shots.md) 截图：真机已装本包就拍；没装请用户用 Android Studio Run 装上。**不要**把 `assembleOtherRelease` 当成截图前置闸，不要等用户打商店包。执行方禁止 `./gradlew assemble*` / `bundle*`。uiautomator 点五页 → 合成 **1080×1920** → 写 `store-listing.txt`（一句话 ≤15 字；详情避开广告法；listing 包名 = 冻结 applicationId）
+7. 五图和介绍出完后：告诉用户商店包请他自己打 `assembleOtherRelease`（R8），附工程路径和命令作备忘。**不等他打完、不把打包当流程闸。** 执行方不打
 8. **台账同步（硬闸）**：`sync_ledger.py pull` → 新包 append / 换店或同品类加厚改同一条（品类、applicationId）→ `git push` 到 GongZuoTai **main**。`note` 写经验。没 push = 没完
 9. 工作台能看到新品类；submit_week 错开
 
@@ -183,7 +183,7 @@ N 的建议：一次 **3～4 套**。不要一次 7 套同构五栏——那就�
 - 协议按 JieCiXi 结构写**真实单机功能**；没有的不要写，该明示的写进清单/权限表；运行时权限必须先纸卡说明再申请（[legal-mine.md](legal-mine.md)）
 - 协议里的**邮箱和手机号随机生成**（`scripts/make_contact.py`），每套不同，禁止抄 JieCiXi / 上一包
 - **versionCode=1**，**versionName=1.0.x**（x 随机 1–9）
-- 用户补齐 icon/launch/两个 URL/签名名之前，只写代码；齐了再密封、拷图、keytool、发隐私页，然后等用户手动打包
+- 用户补齐 icon/launch/两个 URL/签名名之前，只写代码；齐了再密封、拷图、keytool、发隐私页、截图。商店包用户自己打，执行方不等打包
 - **applicationId 每套随机，格式锁死**：`com.{大小写字母随机段}.{you|he|she}keyboard`  
   例：`com.DfjaksdkFjwidaDwl.youkeyboard`  
   中间段每次新生成（约 17 位纯字母、大小写混）；末段 `keyboard` 不变，前缀只在 `you` / `he` / `she` 里抽一个。  
@@ -204,7 +204,7 @@ IA / geometry / 三工具 / 画布隐喻
 邮箱 / 电话
 kGateUrl / kEntryUrl：已密封 | 缺
 签名：app/<name>.keystore | 缺
-隐私公开页 / 手动打包 / 包名对齐 / 五图 / 一句话 / 介绍
+隐私公开页 / 冻结包名 / 五图 / 一句话 / 介绍（商店包用户自打，不挡流程）
 条款36门：已勾 | 缺
 submit_week
 ```

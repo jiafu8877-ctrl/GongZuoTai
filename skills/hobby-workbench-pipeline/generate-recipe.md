@@ -29,9 +29,9 @@ python3 $SKILL_ROOT/scripts/inject_yjvehicle_b.py \
 
 - 「我的」接 `MineLegal.attach`
 - Consent 正文 + `assets/index.html` / `terms.txt` 用 `legal/` 模板 + `patch_legal_assets.py --from-template` 填本品类（禁止 split_rail，禁止观星原文）
-- 注入接上即可，**不要**跑 gradle。用户手动打包后再真机点通、自动拍五图
+- 注入接上即可，**不要**跑 gradle。对照表齐后真机点通、自动拍五图；商店包用户自己打
 - 用户补齐后：`place_brand.py`（icon 同时当 icon_logo）→ `seal_entry_url.py --gate-url … --entry-url …` → 已有 keystore 只写 `keystore.properties`，没有才 `make_keystore.py`（签名在 `app/`，CN=阿伟，C=CN）
-- 商店包由用户手动 `assembleOtherRelease` + R8。对照表未齐不要请他打。请打时冻结 `applicationId`，话术见 [user-intake.md](user-intake.md)。APK 先 `aapt` 再拍五图。顺序只跟 [SKILL.md](SKILL.md) 0–9。
+- 商店包由用户手动 `assembleOtherRelease` + R8，**截图跑完后再告知**，不挡五图。对照表未齐不要拍商店图。顺序只跟 [SKILL.md](SKILL.md) 0–9。
 
 ## 1. 只复用的壳（可以相同思路，必须换皮）
 
@@ -112,7 +112,7 @@ data class Tool(
 
 按 [user-intake.md](user-intake.md) 把用户项勾成「已给 / 缺」，**只写入** `DELIVER/INTAKE.md`（不要第二张进度表）。  
 写完代码的那一轮，以及之后**每一轮只要还有缺**：必须把整张表贴给用户，并列出还要补的字段。禁止只改文件不提醒。  
-缺任何一项：到此停下等用户补，不要 seal、不要 keytool、不要请用户打包、不要拍商店图。
+缺任何一项：到此停下等用户补，不要 seal、不要 keytool、不要拍商店图。
 
 ## 5. 法律页
 
@@ -139,7 +139,7 @@ data class Tool(
 
 ```
 python3 $FACTORY_ROOT/scripts/sync_ledger.py pull
-# …编码、用户手动打包、执行方自动五图…
+# …编码、对照表齐后自动五图、商店包用户自打…
 python3 $FACTORY_ROOT/scripts/sync_ledger.py append --json '{
   "batch_id": "...", "slot": "A",
   "desktop_name": "...", "home_title": "...",
@@ -156,5 +156,5 @@ python3 $FACTORY_ROOT/scripts/sync_ledger.py append --json '{
 ## 8. 一批并行时的隔离
 
 - 每个 slot 独立工程目录，禁止在同一 module 里靠 flavor 再产 7 个同壳（原机就是这样被看成一家人）
-- 图标、五图、mapping 分目录。用户打完后按 store-shots.md **自动**出 1080×1920 商店图；一句话须说明这是什么工具（≤15 字）；详细介绍避开广告法违规词
-- 打完包在 `batch-spec.yaml` 的 `submit_week` 提醒用户，执行方不得自行同周交齐
+- 图标、五图、mapping 分目录。对照表齐后按 store-shots.md **自动**出 1080×1920 商店图；一句话须说明这是什么工具（≤15 字）；详细介绍避开广告法违规词
+- `batch-spec.yaml` 的 `submit_week` 提醒用户错开提交，执行方不得自行同周交齐

@@ -16,7 +16,7 @@
 - 内容 = 本包 `app/src/main/assets/index.html` 的正文，套 wuai2 那套 CSS（可读、手机能看）
 - 文件名冲突（这个缩写已有页）：`rch2.html`、`rch3.html`，和 `wuai2` 同规则。**禁止覆盖**已占用的 `rch.html`（即使应用名同为认彩虹、两包主体相同）
 - 应用内协议仍读本地 assets，这条链接给商店/随时外开
-- 用户**手动打包之前**必须已经 push 成功，回执里写上公开 URL。执行方不打包，但仍要先 push 隐私页
+- **截图之前**必须已经 push 成功，回执里写上公开 URL。执行方不打包，但仍要先 push 隐私页
 - HTTPS clone/push 要用户名失败 → 改 SSH：`git@github.com:Lantern8688/Lantern8688.github.io.git`
 
 ```

@@ -33,7 +33,7 @@
 
 ## 打包
 
-执行方永远不 assemble。身份改完、隐私页发完：`applicationId` 保持不变并写入 INTAKE 冻结值，用 [user-intake.md](user-intake.md) 固定话术请用户手动打。APK 出现后 `aapt` 对冻结包名，再按 [store-shots.md](store-shots.md) **自动**重出五图 + 一句话 + 详情。
+执行方永远不 assemble。身份改完、隐私页发完：`applicationId` 保持不变并写入 INTAKE 冻结值，立刻按 [store-shots.md](store-shots.md) **自动**重出五图 + 一句话 + 详情。五图跑完后告诉用户商店包自己打，不等打包。
 
 ## 台账
 

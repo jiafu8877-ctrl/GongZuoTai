@@ -11,10 +11,10 @@
 
 1. **每一轮回复都要贴出整张表**，不准只写在文件里、聊天里假装齐
 2. 开头用一两句点名：**还要你补什么**（字段名 + 缺哪一项），不要让用户自己翻工程找
-3. 禁止用「先做别的」跳过提醒；缺项未补齐不准进入密封 / 拷图 / 签名 / 发隐私页 / 请用户打包 / 商店图
+3. 禁止用「先做别的」跳过提醒；缺项未补齐不准进入密封 / 拷图 / 签名 / 发隐私页 / 商店图
 4. 用户补了一项就立刻改表：该项改「已给」，剩下的缺项继续贴出来
 
-齐了才进入「请用户打包」。请打包时必须用下面固定话术，把路径、冻结包名、版本、命令一次贴死。
+齐了立刻截图。商店包等五图跑完再让用户自己打，不要把打包当成截图前置闸。
 
 ## 用户给（缺了就在对照表里标「缺」）
 
@@ -59,55 +59,37 @@ kEntryUrl     缺
 签名文件名称  缺     齐了才 keytool，文件放 app/
 
 已生成（无需你补）
-冻结包名       com.XXXX.shekeyboard   ← 等于 gradle，请打包后禁止改
+冻结包名       com.XXXX.shekeyboard   ← 等于 gradle applicationId
 versionName    1.0.7    versionCode 1
 邮箱           xxxxx@163.com
 电话           1xxxxxxxxxx
 ```
 
-用户补齐后：拷图 → 密封两个 URL（只改本工程）→ 签名（已有文件就用，没有才 keytool）→ **发布隐私政策到 Lantern8688.github.io/{拼音首字母}.html**（占用则 2/3）→ **冻结包名，请用户手动打包**。  
-用户说打完或 APK 出现 → 先对包名，再按 [store-shots.md](store-shots.md) 出五图和介绍。禁止执行方 `./gradlew assemble*`。
+用户补齐后：拷图 → 密封两个 URL（只改本工程）→ 签名（已有文件就用，没有才 keytool）→ **发布隐私政策到 Lantern8688.github.io/{拼音首字母}.html**（占用则 2/3）→ **立刻截图**（按 [store-shots.md](store-shots.md)）。禁止执行方 `./gradlew assemble*`。  
+五图和介绍出完后，告诉用户商店包请他自己打，**不等打包、不把打包当闸**。
 
 对照表还要勾进度（缺了同样每轮提醒）。**只此一张**，不要另写交付回执跟它对打：
 
 ```
 隐私公开页    已发 | 缺
-冻结包名      已写 | 缺     等于当前 gradle applicationId，请打包后禁止改
-手动打包      已打 | 缺
-包名对齐      已给 | 待你确认 | 缺   aapt 的 package 必须等于冻结包名
-五图          已出 | 缺     对齐后执行方自动做
-一句话/介绍   已写 | 缺     listing 包名 = APK 包名
+冻结包名      已写 | 缺     等于当前 gradle applicationId；listing 抄这个
+五图          已出 | 缺     对照表齐后立刻拍，不等商店包
+一句话/介绍   已写 | 缺
 条款36门      已勾 | 缺     细则可在 ANTI-36-GATE.md，状态仍写这里
+商店包        用户自打      截图跑完后告知即可，不挡流程
 ```
 
-## 请用户打包（话术锁死）
+## 截图跑完后（备忘，不挡流程）
 
-对照表齐、隐私已发之后，回复里必须原样结构贴出（把尖括号换成本包值），不要只说「请打包」：
+五图和介绍已经交给用户之后，再附一句商店包他自己打。不要停下来等「打完」，不要在截图前贴这段。
 
 ```
-对照表已齐。请只在这个工程里打商店包（不要打 debug，不要打兄弟文件夹）。
-
-工程：<PROJECT_ROOT 绝对路径>
-包名：<冻结的 applicationId>
-版本：<versionName>  （versionCode 1）
-命令：
+商店包请你自己打（我这边不打）：
   cd <PROJECT_ROOT>
   ./gradlew :app:assembleOtherRelease
-产物：app/build/outputs/apk/other/release/ 或 other/release/app-other-release.apk
-还要有：app/build/outputs/mapping/otherRelease/mapping.txt
-
-打完把 APK 路径发我，或说「打完」。
+包名：<冻结的 applicationId>
+要有 mapping.txt。不要打 debug。
 ```
-
-冻结之后禁止改 `applicationId` / versionName。用户明文要换包名 → 先改 INTAKE 冻结值，再请他**重打**，旧 APK 作废。
-
-APK 出现后立刻：
-
-```
-aapt dump badging <apk> | head
-```
-
-package、versionName 不等于冻结值 →「包名对齐」标待你确认，贴表，停。禁止改 gradle 去迁就这份 APK，禁止用 APK 包名和工程包名各写各的介绍。
 
 ## icon / launch
 

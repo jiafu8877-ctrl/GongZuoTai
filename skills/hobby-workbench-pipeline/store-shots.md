@@ -1,30 +1,19 @@
-# 商店五图 + 介绍（用户打完包之后，执行方自动做）
+# 商店五图 + 介绍（对照表齐之后立刻做）
 
 **执行方禁止打包。** 不要跑 `./gradlew assemble*` / `bundle*`。  
-对照表齐、隐私页已发、包名已冻结 → 请用户手动 `assembleOtherRelease`（R8），话术见 [user-intake.md](user-intake.md)。  
-用户说打完，或工程里出现 `**/app-other-release.apk` → 先对包名，对齐后再截图、合成五张、写介绍。不要再问「要不要拍」。
+对照表齐、隐私页已发、包名已冻结 → **立刻**截图、合成五张、写介绍。不要等用户打商店包，不要再问「要不要拍」。
 
 顺序只跟 [SKILL.md](SKILL.md) 第 6–7 步，本页是细则。
 
-## 先对包名（硬）
+## 真机从哪来（硬）
 
-```
-aapt dump badging <apk>
-```
+listing 包名 = INTAKE 冻结的 `applicationId`（当前 gradle）。
 
-| 必须相等 | 来源 |
-|----------|------|
-| package | INTAKE 冻结的 applicationId = 当前 gradle `defaultConfig.applicationId` |
-| versionName | INTAKE / gradle `versionName` |
+1. `adb shell pm path <冻结包名>`：已装本包 → 直接开拍
+2. 没装：请用户用 **Android Studio Run** 把本工程装到这台真机（debug 即可）。不要把 `assembleOtherRelease` 当成截图前置闸
+3. 真机已有**同包名但不是本工程**（旧 CAST / 签名冲突）：先告诉用户「要卸的就是这个包：…」，再 `adb uninstall <这个包名>`，请他 Run 重装。禁止静默乱卸、禁止卸兄弟应用
 
-对不上：INTAKE「包名对齐」→ 待你确认，整表贴给用户，**停**。禁止改 gradle 迁就 APK，禁止 listing 写一套、工程另一套。  
-对齐后 listing 的包名 = **这份 APK 的 package**。
-
-## 装包（硬）
-
-1. `adb shell pm path <冻结包名>`：真机已有同包名 → **先告诉用户**「要卸的就是这个包：…」，再 `adb uninstall <这个包名>`。禁止静默乱卸、禁止卸兄弟应用。
-2. 签名冲突（`INSTALL_FAILED_UPDATE_INCOMPATIBLE`）同样：说明是同包名旧签名，问过或已声明后只卸这一包再装。
-3. `adb install` 刚对过包名的那份 APK。
+五图跑完后，再按 [user-intake.md](user-intake.md)「截图跑完后」告诉用户商店包自己打。
 
 ## 点五页（硬）
 
@@ -43,7 +32,7 @@ aapt dump badging <apk>
 - 另写 `DELIVER/store-listing.txt`：
   - **一句话介绍**：短且精炼，不超过 **15 个字**。只说清**这是什么东西**（品类 + 工具形态），例如「彩虹条带配比工具」。禁止口号、卖点句。
   - **详细介绍**：商店正常篇幅即可（大约三四段，把主功能和各页点到）。不要三五行空话，也不要写成操作说明书。只写点得出来的；须过广告法用词闸，见下。
-  - 包名、版本、公司以 **APK + 已对齐的 INTAKE** 为准
+  - 包名、版本、公司以 **冻结 applicationId + INTAKE** 为准
 
 ## 广告法用词（详细介绍强制避开）
 
@@ -69,11 +58,10 @@ aapt dump badging <apk>
 
 ## 自动怎么做
 
-1. 找到用户打的 `app-other-release.apk`（`other/release/` 或 `app/build/outputs/apk/other/release/`）
-2. `aapt dump badging` 对冻结包名；不过就停
-3. 声明包名后按需卸载再 `adb install`
-4. 同意 → uiautomator 点通五页 → `adb exec-out screencap -p` 落到 `DELIVER/store-screenshots/`
-5. `python3 $SKILL_ROOT/scripts/compose_store_shots.py --out DELIVER --motif <本品类>`（认彩虹用 `rainbow`）。禁止默认深蓝
-6. 写 `DELIVER/store-listing.txt`：一句话 ≤15 字 + 详细介绍，包名抄 APK，把两段原文给用户贴商店
+1. 确认真机已装冻结包名；没有就请用户 Studio Run，不要等商店包
+2. 同意 → uiautomator 点通五页 → `adb exec-out screencap -p` 落到 `DELIVER/store-screenshots/`
+3. `python3 $SKILL_ROOT/scripts/compose_store_shots.py --out DELIVER --motif <本品类>`（认彩虹用 `rainbow`）。禁止默认深蓝
+4. 写 `DELIVER/store-listing.txt`：一句话 ≤15 字 + 详细介绍，包名抄冻结 applicationId，把两段原文给用户贴商店
+5. 回执末尾告知用户自行 `assembleOtherRelease`，不等打完
 
 脚本在 [scripts/compose_store_shots.py](scripts/compose_store_shots.py)。
