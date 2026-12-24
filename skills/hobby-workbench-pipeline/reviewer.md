@@ -18,7 +18,7 @@
 1. 读本页 → [portable.md](portable.md) 工程锁 → 只打开用户点名的 `PROJECT_ROOT`
 2. 读 `DELIVER/INTAKE.md`、`DELIVER/review-path.txt`、`DELIVER/stance.txt`（没有就记一笔缺）
 3. 读 [quality-gate.md](quality-gate.md) · [closed-loops.md](closed-loops.md) · [legal-mine.md](legal-mine.md)（court_sheet）
-4. 真机：已装冻结包名就测；没装请用户 Android Studio Run 装上（这是装应用，不是开审核窗口）。**禁止** `./gradlew assemble*`
+4. 装包：`python3 $SKILL_ROOT/scripts/install_for_qa.py --project PROJECT_ROOT`。有 adb 真机就装真机；没有就用已有模拟器。禁止请用户 Studio Run。**禁止** `assembleOtherRelease` / `bundle*`（商店包仍是用户打）
 5. 按下面清单点。点选必须肉眼变。崩溃、双窗、按钮无保存、选项无预览 = P0
 6. **先**写入 `DELIVER/REVIEW.md`（覆盖旧结论），INTAKE「审核」一行改成 `返工` / `待复测` / `通过`
 7. 结论返工：同一趟立刻切回开发者改产物（同类 bug 一起修），把 REVIEW 改成 `待复测`，再从第 4 步复测。不要把单子甩给用户去开另一个窗口

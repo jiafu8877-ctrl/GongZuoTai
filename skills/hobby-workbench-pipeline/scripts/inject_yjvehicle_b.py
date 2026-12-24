@@ -312,6 +312,7 @@ def copy_b(donor: Path, project: Path) -> None:
         "res/raw/runtime_resources.xml",
         "res/values/themes.xml",
         "res/values-night/themes.xml",
+        "res/values/colors.xml",
         "res/values-zh/strings.xml",
     ]:
         s = donor / "app/src/main" / rel
@@ -334,25 +335,35 @@ def require_hub(project: Path, a_ns: str) -> None:
         )
 
 
-def overlay_app_name(project: Path, app_name: str) -> None:
+def overlay_app_name(project: Path, app_name: str, donor: Path | None = None) -> None:
     strings = project / "app/src/main/res/values/strings.xml"
-    if strings.is_file():
-        text = strings.read_text(encoding="utf-8")
-        text2, n = re.subn(
-            r'(<string name="app_name">)[^<]+',
-            rf"\1{app_name}",
-            text,
-            count=1,
+    needed = ("loading", "config_load_failed", "retry", "page_load_failed", "local_game", "reconnect")
+    text = strings.read_text(encoding="utf-8") if strings.is_file() else ""
+    missing = [k for k in needed if f'name="{k}"' not in text]
+    if missing and donor is not None:
+        src = donor / "app/src/main/res/values/strings.xml"
+        if src.is_file():
+            text = src.read_text(encoding="utf-8").replace("{{APP_NAME}}", app_name)
+    if not text:
+        text = (
+            '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+            f'    <string name="app_name" translatable="false">{app_name}</string>\n'
+            '    <string name="loading">Loading…</string>\n'
+            '    <string name="config_load_failed">Failed to load configuration. Please check your network and try again.</string>\n'
+            '    <string name="retry">Retry</string>\n'
+            '    <string name="page_load_failed">Failed to load the page. Please check your network and try again.</string>\n'
+            '    <string name="local_game">Local game</string>\n'
+            '    <string name="reconnect">Reconnect</string>\n'
+            "</resources>\n"
         )
-        if n:
-            strings.write_text(text2, encoding="utf-8")
-            return
-    strings.parent.mkdir(parents=True, exist_ok=True)
-    strings.write_text(
-        '<?xml version="1.0" encoding="utf-8"?>\n'
-        f'<resources>\n    <string name="app_name">{app_name}</string>\n</resources>\n',
-        encoding="utf-8",
+    text2, n = re.subn(
+        r'(<string name="app_name"[^>]*>)[^<]+',
+        rf"\1{app_name}",
+        text,
+        count=1,
     )
+    strings.parent.mkdir(parents=True, exist_ok=True)
+    strings.write_text(text2 if n else text, encoding="utf-8")
 
 
 def main() -> None:
@@ -382,7 +393,7 @@ def main() -> None:
     ensure_gradle_from_donor(project, donor, args.application_id)
     merge_manifest(project, donor, a_ns, args.app_name)
     patch_gamescreen(project, a_ns)
-    overlay_app_name(project, args.app_name)
+    overlay_app_name(project, args.app_name, donor)
     n = rewrite_a_r_imports(project, a_ns)
     print(f"rewrote R imports: {n}")
 

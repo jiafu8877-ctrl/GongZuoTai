@@ -68,7 +68,7 @@ versionName    1.0.7    versionCode 1
 电话           1xxxxxxxxxx
 ```
 
-用户补齐后：拷图 → 密封两个 URL（只改本工程）→ 签名（已有文件就用，没有才 keytool）→ **发布隐私政策** → **本对话自动审核**（[reviewer.md](reviewer.md)）。禁止执行方 `./gradlew assemble*`。禁止请用户另开审核窗口。  
+用户补齐后：拷图 → 密封两个 URL（只改本工程）→ 签名（已有文件就用，没有才 keytool）→ **发布隐私政策** → `install_for_qa.py` 自己装（有真机装真机，没有用模拟器）→ **本对话自动审核**（[reviewer.md](reviewer.md)）。禁止 `assembleOtherRelease` / `bundle*`。禁止请用户 Studio Run 或另开审核窗口。  
 审核通过后才按 [store-shots.md](store-shots.md) 出五图。五图出完后告诉用户商店包请他自己打，**不等打包、不把打包当闸**。
 
 对照表还要勾进度（缺了同样每轮提醒）。**只此一张**，不要另写交付回执跟它对打：

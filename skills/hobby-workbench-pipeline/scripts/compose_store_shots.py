@@ -244,6 +244,8 @@ def resolve_motif(name: str) -> str:
         return "water"
     if any(k in n for k in ("wood", "木", "榫", "craft", "桌")):
         return "wood"
+    if any(k in n for k in ("pitch", "court", "grass", "球", "场", "走位", "体育", "宫")):
+        return "pitch"
     return "paper"
 
 
@@ -481,6 +483,47 @@ def scene_wood(index: int) -> tuple[Image.Image, dict]:
     return rgb, {"title": (255, 236, 214), "sub": (232, 176, 120), "shadow": (0, 0, 0, 90)}
 
 
+def scene_pitch(index: int) -> tuple[Image.Image, dict]:
+    """Five hours on a grass pitch: dawn, noon, overcast, dusk, night flood."""
+    skies = [
+        [(0.0, (255, 176, 110)), (0.42, (255, 214, 170)), (1.0, (186, 210, 140))],
+        [(0.0, (98, 168, 220)), (0.38, (186, 222, 255)), (1.0, (120, 168, 88))],
+        [(0.0, (148, 168, 176)), (0.4, (176, 188, 180)), (1.0, (90, 124, 78))],
+        [(0.0, (255, 120, 64)), (0.35, (255, 168, 90)), (0.7, (48, 92, 54))],
+        [(0.0, (18, 28, 48)), (0.45, (28, 48, 40)), (1.0, (16, 36, 24))],
+    ]
+    sky = vgrad(skies[index - 1]).convert("RGBA")
+    d = ImageDraw.Draw(sky)
+    if index in (1, 4):
+        d.ellipse((820, 70, 980, 230), fill=(255, 210, 120, 70))
+    if index == 5:
+        d.ellipse((860, 60, 940, 140), fill=(230, 230, 210, 40))
+        for x in (80, 1000):
+            d.polygon([(x, 420), (x + 18, 420), (x + 10, 900)], fill=(240, 230, 180, 28))
+    grass = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grass)
+    y0 = 780
+    gd.polygon([( -40, H), (W + 40, H), (W - 80, y0), (120, y0)], fill=(46, 122, 62, 235))
+    for i in range(8):
+        yy = y0 + i * 140
+        col = (56, 140, 72, 80) if i % 2 == 0 else (36, 100, 52, 70)
+        gd.rectangle((0, yy, W, yy + 140), fill=col)
+    gd.ellipse((W // 2 - 90, 1180, W // 2 + 90, 1360), outline=(244, 247, 238, 160), width=4)
+    gd.line((80, 980, W - 80, 980), fill=(244, 247, 238, 140), width=3)
+    gd.rectangle((W // 2 - 160, 860, W // 2 + 160, 980), outline=(244, 247, 238, 150), width=3)
+    grass = grass.filter(ImageFilter.GaussianBlur(1))
+    sky = Image.alpha_composite(sky, grass)
+    rgb = grain(sky.convert("RGB"), 14, 0.05)
+    inks = [
+        {"title": (32, 42, 28), "sub": (196, 92, 24), "shadow": (40, 30, 20, 50)},
+        {"title": (24, 40, 28), "sub": (196, 92, 24), "shadow": (20, 40, 20, 50)},
+        {"title": (28, 36, 32), "sub": (180, 80, 28), "shadow": (20, 20, 20, 50)},
+        {"title": (255, 236, 214), "sub": (255, 186, 120), "shadow": (20, 10, 0, 80)},
+        {"title": (236, 244, 220), "sub": (232, 176, 90), "shadow": (0, 0, 0, 90)},
+    ]
+    return rgb, inks[index - 1]
+
+
 def scene_paper(index: int) -> tuple[Image.Image, dict]:
     papers = [
         [(0.0, (246, 238, 220)), (1.0, (228, 214, 186))],
@@ -515,6 +558,8 @@ def world(motif: str, index: int) -> tuple[Image.Image, dict]:
         return scene_water(index)
     if kind == "wood":
         return scene_wood(index)
+    if kind == "pitch":
+        return scene_pitch(index)
     return scene_paper(index)
 
 

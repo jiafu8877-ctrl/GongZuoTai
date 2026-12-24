@@ -128,7 +128,7 @@ Tool {
 
 ```
 用户开工项见 [user-intake.md](user-intake.md)：品类、应用名称、公司名称、公司地址、icon、launch、kGateUrl、kEntryUrl、签名文件名称。
-给的是生名而不是已定「应用名称+品类」→ 先 00 起名。三工具/颜色/台不要问。名称确认后缺公司/图/URL 才先写代码再对照表；表未齐不准密封 URL、拷图、签名。**执行方永远不跑 gradle 打包。**
+给的是生名而不是已定「应用名称+品类」→ 先 00 起名。三工具/颜色/台不要问。名称确认后缺公司/图/URL 才先写代码再对照表；表未齐不准密封 URL、拷图、签名。**商店包永远由用户打。** 审核/截图由执行方 `install_for_qa.py` 自己装（有真机装真机，没有用模拟器）。
 开工先读 [portable.md](portable.md)：文件优先于聊天记忆；只改用户点名的 PROJECT_ROOT；兄弟目录禁止碰。
 00. **起名闸（硬）**。生名按 [naming.md](naming.md) 出主推+备选（前名含前半每个字、可换序、不直白不牵强；后缀=后半+应用提示；附品类/台/30秒/主控件）。用户没点「用哪条」：禁止新建、禁止脚手架、禁止写 A。不满意按他这句再取。已同时写死应用名称和品类 → 跳过 00。换店/改已有目录不走 00。
 0. pull GongZuoTai 台账。新品类才在 $HOME/Downloads/<确认的前名>/ **新建**工程（不要复制 YJVehicle）。先跑 `detect_android_env.py`：Studio 用这台电脑已装的最新一份；SDK/NDK/compileSdk 用这台 Studio **现成**的（最高已装完整包），用户没点名不要改、不要另下。再 `scaffold_a_project.py` 落 Hub 空壳。用户说改已有目录 X → 只打开 X，不新建、不改兄弟工程。资讯/查询/科普阅读不要做；**原槽换成厚动手页**，不许留空
@@ -143,8 +143,8 @@ Tool {
 4. 把 user-intake 对照表写入 `DELIVER/INTAKE.md` **并贴进回复**。表里还有「缺」：每一轮都重贴整表，点名还要用户补哪几项；禁止只写文件不提醒、禁止假装齐。缺的等补齐
 5. 齐了之后：place_brand.py 拷 icon（同时当 icon_logo）和 launch；seal_entry_url.py 只密封 **PROJECT_ROOT** 的 kGateUrl 与 kEntryUrl（无 pycryptodome 走脚本内 Java 回退，禁止 pip 死等）。keystore 用户已给或工程里已有 → 只写 keystore.properties，禁止再 keytool；没有才 make_keystore.py（CN=阿伟，O/L=用户公司名和地址，C=CN，别名和密码=签名名称）
 5b. 审核之前把隐私政策发到 GitHub Pages：[privacy-pages.md](privacy-pages.md)。`publish_privacy.py --push` → `https://Lantern8688.github.io/{拼音首字母}.html`。slug 已占用则 rch2/rch3，禁止覆盖。没写权限就停，等用户把 `jiafu8877-ctrl` 加成 Lantern8688.github.io 的 Write
-5c. **审核闸（硬）**：对照表齐后**本对话立刻**按 [reviewer.md](reviewer.md) 切成审核员真机测，写入 `DELIVER/REVIEW.md`。禁止请用户另开窗口或贴审核咒语。P0/P1（及应改 P2）→ 结论「返工」，同一趟切回开发者改产物，标「待复测」再测，直到通过。没有写完实测证据不准标通过。INTAKE「审核」不是通过 → **不准截图、不准向客户说做完**
-6. 审核结论「通过」之后：**冻结** gradle `applicationId` 写入 INTAKE。立刻按 [store-shots.md](store-shots.md) 截图：真机已装本包就拍；没装请用户用 Android Studio Run 装上。**不要**把 `assembleOtherRelease` 当成截图前置闸。执行方禁止 `./gradlew assemble*` / `bundle*`。uiautomator 点五页 → 合成 **1080×1920** → 写 `store-listing.txt`（一句话 ≤15 字；详情避开广告法；listing 包名 = 冻结 applicationId）
+5c. **审核闸（硬）**：对照表齐后**本对话立刻**按 [reviewer.md](reviewer.md) 切成审核员测。先 `python3 $SKILL_ROOT/scripts/install_for_qa.py --project PROJECT_ROOT`：adb 已连真机就装真机；没有真机就启动本机已有 AVD。禁止请用户 Studio Run、禁止另开窗口。写入 `DELIVER/REVIEW.md`。P0/P1（及应改 P2）→ 结论「返工」，同一趟切回开发者改产物，标「待复测」再测，直到通过。没有写完实测证据不准标通过。INTAKE「审核」不是通过 → **不准截图、不准向客户说做完**
+6. 审核结论「通过」之后：**冻结** gradle `applicationId` 写入 INTAKE。立刻按 [store-shots.md](store-shots.md) 截图：本包已由 `install_for_qa.py` 装上。**不要**把 `assembleOtherRelease` 当成截图前置闸。执行方禁止 `assembleOtherRelease` / `assembleGoogleRelease` / `bundle*`。uiautomator 点五页 → 合成 **1080×1920** → 写 `store-listing.txt`（一句话 ≤15 字；详情避开广告法；listing 包名 = 冻结 applicationId）
 7. 五图和介绍出完后：告诉用户商店包请他自己打 `assembleOtherRelease`（R8），附工程路径和命令作备忘。**不等他打完、不把打包当流程闸。** 执行方不打
 8. **台账同步（硬闸）**：`sync_ledger.py pull` → 新包 append / 换店或同品类加厚改同一条（品类、applicationId）→ `git push` 到 GongZuoTai **main**。`note` 写经验。没 push = 没完
 9. 工作台能看到新品类；submit_week 错开
