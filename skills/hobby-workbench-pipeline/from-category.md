@@ -38,6 +38,8 @@ python3 $FACTORY_ROOT/scripts/sync_ledger.py pull
 
 自检：审核员切三个 Chip，三张画必须不像同一张换数字。第三把若能说成「还是那个比例」，推倒重写。
 
+**不要等用户开口的加厚**：按 [thicken.md](thicken.md) 五句自己扩散。写进首页 Chip，点了立刻换图。用户能想到你却等他说 = 工作流失败。禁止把上一套的变体清单当宇宙模板。
+
 每把工具：
 
 - Chip 名 2～6 字
