@@ -149,7 +149,26 @@ keyPassword=<name>
 
 `dname`：姓名固定 **阿伟**；公司名称和地址用用户给的；国家 **CN**。
 
-## 换商店（vivo 提完 → 小米）
+## 提其他平台（第一包完成并同步之后）
 
-用户说「我要做小米」时，**不要当新包重做**。他会给：应用名称、公司/公司名称、kGateUrl、kEntryUrl、icon、launch、签名名称（地址这次给了就换，没给沿用旧的）。  
-只改这些。签名：**已有 `.keystore` 或他说已经有了 → 禁止再 keytool**；没文件才按签名名称新生成一份（vivo 旧文件留着别删）。不要改 `applicationId`。流程见 [store-port.md](store-port.md)。
+台账 push 完必须问用户要不要提其他平台。说要 → 按 [store-clone.md](store-clone.md) 复制成 `xxxx2`，**只删 2 里的签名**，A 面不改，第一包不动。
+
+2 的对照表只要这些（缺了每轮贴）：
+
+```
+项            状态   备注
+包名          缺     不提供则沿用第一包 applicationId
+公司名称      缺
+公司地址      缺
+应用名称      缺
+kGateUrl      缺
+kEntryUrl     缺
+签名文件名称  缺     不要用第一包那份 keystore
+icon          缺     icon_logo 同一张
+launch        缺
+隐私公开页    将发   第一包 xxxx.html → 本包 xxxx2.html
+```
+
+齐了只改 **xxxx2** 身份。签名：用户给了现成文件或说已经有了 → 禁止再 keytool；没有才按名称在 2 里新生成。包名他不给就冻结第一包那个。
+
+用户点名已有的 `xxxx2` 才按 [store-port.md](store-port.md) 原地换。

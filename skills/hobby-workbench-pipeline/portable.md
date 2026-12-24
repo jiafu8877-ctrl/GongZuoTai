@@ -61,13 +61,14 @@ jiafu8877-ctrl/GongZuoTai
 - 密封 URL / 拷 icon / keytool / 改 strings / 注入 B：路径必须落在 `PROJECT_ROOT` 内。写到兄弟目录 = 事故。
 - 改完用 `grep` 确认未点名的工程 `native-lib.cpp` / `strings.xml` / `app_name` 没有被这轮改到。
 
-## 三种开工，不要混
+## 怎么开工，不要混
 
 | 用户怎么说 | 做什么 | 台账 |
 |------------|--------|------|
 | 生名（乐鱼体育） | 先 [naming.md](naming.md)，点头后才 `$HOME/Downloads/<前名>/` **新建** | 点头后 **append** 确认品类 |
 | 已定应用名称+品类 / 新做一套 | `$HOME/Downloads/<名>` **新建**（不要复制 YJVehicle 当本体） | **append** 新品类 |
-| 「我要做小米」（或换店） | **当前已点名工程**只改名称/公司/URL/icon/launch/签名。禁止重做 A | **改同一条**，禁止再插相同品类 |
+| 「我要做小米」（或换店）且点名已有目录 | **只改点名的那一目录**的名称/公司/URL/icon/launch/签名。禁止重做 A | **改同一条**，禁止再插相同品类 |
+| 第一包已同步，用户说「要提其他平台」 | 按 [store-clone.md](store-clone.md) 复制 `xxxx` → `xxxx2`，只删 2 的签名；第一包禁止动。A 面不改 | **改同一条**，note 写 2 路径和 `xxxx2.html` |
 | 「用新工作流改 X」且 X 目录已在 | 只打开 X，按市场闸加厚 A；不新建、不改兄弟目录 | 品类已占 → **不 append**，只更新 `note` |
 
 ## 已有产物不覆盖（硬）
@@ -90,6 +91,7 @@ jiafu8877-ctrl/GongZuoTai
 | `place_brand.py` | 只写入 `--project` 的 mipmap。拷失败不要改 gradle 去指另一台机器的绝对路径 |
 | `detect_android_env.py` / `scaffold_a_project.py` | 读这台电脑已装 Studio/SDK/NDK。用户没指定就不要改版本、不要下载 |
 | `compose_store_shots.py` | 用本机中文字体。没有中文字体就停，不要写死 `/System/Library/Fonts/PingFang.ttc` |
+| `clone_for_other_store.py` | 第一包完成后复制成 xxxx2 并删 2 的签名。禁止改第一包 |
 
 ## 新机器清单（缺了就停，写给用户，不要假装齐）
 
@@ -109,6 +111,7 @@ jiafu8877-ctrl/GongZuoTai
 - [ ] 对照表齐后已自动审核（没让用户另开窗口）；REVIEW.md 通过后等用户验收，验收通过才出五图
 - [ ] 没有实测证据就标 REVIEW 通过
 - [ ] listing 包名 = 冻结 applicationId
+- [ ] 五图跑完、台账 push 后问了要不要提其他平台；说要才复制 xxxx2 并删 2 的签名
 - [ ] 五图跑完后才告知用户自行 assembleOtherRelease
 - [ ] 隐私 slug 冲突走了 2/3，没覆盖旧页
 - [ ] 进度只写在 `DELIVER/INTAKE.md` 一张表

@@ -149,7 +149,7 @@ data class Tool(
 ## 7. GitHub 台账（固定仓库）
 
 远程：<https://github.com/jiafu8877-ctrl/GongZuoTai>  
-未 pull 不准立项；未 **push 到 GongZuoTai main** 不准说交付完。换店改同一条，禁止重复品类。`note` 写经验。
+未 pull 不准立项；未 **push 到 GongZuoTai main** 不准说交付完。push 完必须问要不要提其他平台；要则复制 `xxxx2`（[store-clone.md](store-clone.md)）。换店改同一条，禁止重复品类。`note` 写经验。
 
 ```
 python3 $FACTORY_ROOT/scripts/sync_ledger.py pull

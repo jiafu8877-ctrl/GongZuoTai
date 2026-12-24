@@ -150,6 +150,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--project", required=True)
     ap.add_argument("--app-name", required=True)
+    ap.add_argument(
+        "--slug",
+        help="强制文件名（不含 .html）。提其他平台时第一包 xxxx.html → 这里传 xxxx2。",
+    )
     ap.add_argument("--push", action="store_true", help="clone Pages 仓并提交")
     args = ap.parse_args()
 
@@ -159,7 +163,16 @@ def main() -> None:
         raise SystemExit(f"missing {src}")
 
     abbrev = pinyin_abbrev(args.app_name)
-    slug = pick_slug(abbrev)
+    if args.slug:
+        slug = args.slug.strip()
+        if slug.lower().endswith(".html"):
+            slug = slug[: -len(".html")]
+        if url_exists(f"{PAGES_BASE}/{slug}.html"):
+            raise SystemExit(
+                f"{PAGES_BASE}/{slug}.html 已占用，禁止覆盖。换 {slug} 的下一个序号。"
+            )
+    else:
+        slug = pick_slug(abbrev)
     html = wrap_page(extract_body(open(src, encoding="utf-8").read()))
 
     out_dir = os.path.join(root, "DELIVER")

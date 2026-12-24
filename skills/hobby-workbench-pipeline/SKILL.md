@@ -28,7 +28,7 @@ disable-model-invocation: true
 只有用户同时指定「品类 + 台」才用指定的台。  
 细则：[from-category.md](from-category.md) · [stations.md](stations.md) · [developer-stance.md](developer-stance.md)
 
-**换商店**：用户说「我要做小米」（vivo 已提完）→ 只改名称/公司/两个 URL/icon/launch。签名以 [store-port.md](store-port.md) 为准：已有 `.keystore` 禁止再 keytool，没有才按新名称生成；vivo 旧文件不删。禁止重做 A 面，禁止改 `applicationId`（除非用户明文要改）。
+**换商店**：第一包完成并同步后**必须问**要不要提其他平台。用户说要 → 按 [store-clone.md](store-clone.md) 把 `xxxx` 整份复制成 `xxxx2`，只在 2 里删第一包签名，A 面不改。用户点名已有的 `xxxx2` 才按 [store-port.md](store-port.md) 在那一目录换身份。包名不给就沿用第一包；隐私第一包 `xxxx.html` → 第二包 `xxxx2.html`。禁止重做 A。
 
 **市场闸（硬）**：商店暂不收录单一资讯、知识查询、科普阅读，所以应用里**不要加这三种元素**。原先它们占的槽**必须替换成同等密度的动手模块**，禁止删空、禁止少一个 Tab、禁止三行字凑数。见 [category-bank.md](category-bank.md) 替换表。
 
@@ -44,6 +44,7 @@ disable-model-invocation: true
 台切换：[stations.md](stations.md)（工作台/造景台锁死，另 5 个新台可切）  
 B 面 + 法律壳：[b-side.md](b-side.md) · [legal-mine.md](legal-mine.md)（从 YJVehicle 接入）  
 开工表：[user-intake.md](user-intake.md) · [naming.md](naming.md) · [batch-spec.yaml](batch-spec.yaml) · [input-template.md](input-template.md) · [category-bank.md](category-bank.md)  
+提其他平台：[store-clone.md](store-clone.md) · [store-port.md](store-port.md)  
 可移植冷启动：[portable.md](portable.md)  
 编码：[generate-recipe.md](generate-recipe.md) · [improve-backlog.md](improve-backlog.md)  
 闭环 / 功能密度 / 开发者自测：[closed-loops.md](closed-loops.md)（**不等用户挑**；上一套的断环是下一套地板）  
@@ -126,7 +127,7 @@ Tool {
 
 ## 一批怎么跑（唯一主顺序）
 
-**主轴只在下面 00–9。** 其它 md 是细则，禁止另写一套步骤跟这里打架。对照表只承认工程里的 `DELIVER/INTAKE.md` 一张。
+**主轴只在下面 00–10。** 其它 md 是细则，禁止另写一套步骤跟这里打架。对照表只承认工程里的 `DELIVER/INTAKE.md` 一张。
 
 ```
 用户开工项见 [user-intake.md](user-intake.md)：品类、应用名称、公司名称、公司地址、icon、launch、kGateUrl、kEntryUrl、签名文件名称。
@@ -150,8 +151,9 @@ Tool {
 7. **用户明文验收通过**（「验收通过」「可以出商店图」「过了」）之后：按 [store-shots.md](store-shots.md) 出五张 1080×1920 + `store-listing.txt`。执行方禁止 `assembleOtherRelease` / `assembleGoogleRelease` / `bundle*`。五图出完后告诉用户商店包请他自己打 `assembleOtherRelease`（R8）。**不等他打完。** 用户没验收就出五图 = 工作流失败
 8. **台账同步（硬闸）**：`sync_ledger.py pull` → 新包 append / 换店或同品类加厚改同一条（品类、applicationId）→ `git push` 到 GongZuoTai **main**。`note` 写经验。没 push = 没完
 9. 工作台能看到新品类；submit_week 错开
+10. **提其他平台（硬闸）**：第 8 步 push 完，同一条回复必须问：要不要提其他平台？用户说不要才收工。用户说要 → 按 [store-clone.md](store-clone.md) 复制 `xxxx` → `xxxx2`，只删 2 里的签名，第一包禁止动。立刻贴 2 的对照表，只要：包名（不给=第一包）、公司名称、公司地址、应用名称、kGateUrl、kEntryUrl、签名文件名称、icon、launch（icon_logo=icon）。隐私 `xxxx.html` → `xxxx2.html`。齐了只改 2 的身份，走 5–8（审核、等验收、五图、台账改同一条）。禁止重做 A、禁止用第一包 keystore 交差
 
-换店（用户说「我要做小米」）：不要走 0–5c 重做 A。按 [store-port.md](store-port.md) 只换名称/公司/URL/品牌图/签名（已有 keystore 禁止再 keytool）。不要改 applicationId。身份改完仍要过审核，**再等用户验收**才重出五图。**换完同样同步台账**（改同一条，不要新增品类）。
+换店：同步后问了说「要」/「做小米」→ **先复制成 xxxx2**，不要在第一包目录里改。用户点名已有的 `xxxx2` 才按 [store-port.md](store-port.md) 原地换身份。包名不给就沿用。**换完同样同步台账**（改同一条，不要新增品类）。
 ```
 
 ## GitHub 工作台
