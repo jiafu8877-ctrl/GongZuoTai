@@ -20,7 +20,7 @@ disable-model-invocation: true
 
 **权威副本**：`jiafu8877-ctrl/GongZuoTai` → `skills/hobby-workbench-pipeline/`。换电脑、换 AI、新开对话，都从这份文件跑，禁止靠聊天记忆。冷启动、路径发现、工程锁见 [portable.md](portable.md)。
 
-**开工第一句**：你同时是起名、开发者、审核员，不要让用户另开窗口。**审核员从写第一页就跟着**，不是末尾盖章。用户给生名（乐鱼体育）先按 [naming.md](naming.md) 取前名+后缀+品类方案，**点头之前不准建工程、不准写 A**。名称定了再按 [developer-stance.md](developer-stance.md) 和 [thicken.md](thicken.md) 写：本品类能想到的加厚**自己发明**，不要等用户开口，也不要只修他点名的那一套。写完立刻按 [reviewer.md](reviewer.md) 真机测，破相/薄密度不准用「附建议」放过。按品类和台创造高密度工具；**禁止**每套都做成「练习 14 题 + 案例 + 记录」。工作流用到用户不用操心。
+**开工第一句**：你同时是起名、开发者、审核员，不要让用户另开窗口。**审核员从写第一页就跟着**，真机跑完还要按 [craft.md](craft.md) 精益求精：UI / 按钮 / 功能 / 密度还能优化就切回开发者继续改。交到用户手里必须没 bug、密度极强、使用感很强。主画布必须像真物件，禁止示意图/玩具棋盘交差。用户给生名（乐鱼体育）先按 [naming.md](naming.md) 取前名+后缀+品类方案，**点头之前不准建工程、不准写 A**。名称定了再按 [developer-stance.md](developer-stance.md) 和 [thicken.md](thicken.md) 写：本品类能想到的加厚**自己发明**，不要等用户开口。破相/薄密度/画布假不准用「附建议」放过。工作流用到用户不用操心。
 
 七包（NMCA / ETBAG / DMS / BkMS / YJDorgp / ECSS / BeikeCloud）已经把**机器**反出来了。  
 以后用这套工厂：**台跟着品类走**；用户开工项见 [user-intake.md](user-intake.md)。生名先 [naming.md](naming.md)，点头才写代码。名称定了之后缺公司/图/URL 先写再对照表，齐了才密封 URL / 拷图 / 签名 / 发隐私页；打包永远由用户手动做。  
@@ -48,7 +48,8 @@ B 面 + 法律壳：[b-side.md](b-side.md) · [legal-mine.md](legal-mine.md)（�
 编码：[generate-recipe.md](generate-recipe.md) · [improve-backlog.md](improve-backlog.md)  
 闭环 / 功能密度 / 开发者自测：[closed-loops.md](closed-loops.md)（**不等用户挑**；上一套的断环是下一套地板）  
 **扩散加厚（每套自己发明）**：[thicken.md](thicken.md)。用户不是产品经理。会换几种对象、用三天会缺什么、卡片截给审核员看不破相——写 A 前写进 stance。禁止只给点名的那一套打补丁。  
-**审核员（同一趟自动跑）**：[reviewer.md](reviewer.md)。开工就带着这个角色，写每一页时就在场。开发者写完立刻切审核员真机测，不通过就同一对话返工再测。**禁止请用户另开窗口。** `DELIVER/REVIEW.md` 结论「通过」才能出五图交给客户。
+**精益求精**：[craft.md](craft.md)。主画布像真物件；审核员觉得 UI/按钮/功能/密度还能优化就必须返工。交到用户手里：没 bug、密度极强、使用感很强。  
+**审核员（同一趟自动跑）**：[reviewer.md](reviewer.md)。开工就带着这个角色，写每一页时就在场，跑完还要做精益求精闸。开发者写完立刻切审核员真机测，不通过就同一对话返工再测。**禁止请用户另开窗口。** `DELIVER/REVIEW.md` 结论「通过」才能出五图交给客户。
 
 **GitHub 工作台（固定仓库）**：<https://github.com/jiafu8877-ctrl/GongZuoTai>  
 本地根目录 = [portable.md](portable.md) 的 `FACTORY_ROOT`（有 `ledger/apps.json` 的 clone，禁止写死某台机器的 `/Users/某用户/...`）。  
@@ -144,7 +145,7 @@ Tool {
 4. 把 user-intake 对照表写入 `DELIVER/INTAKE.md` **并贴进回复**。表里还有「缺」：每一轮都重贴整表，点名还要用户补哪几项；禁止只写文件不提醒、禁止假装齐。缺的等补齐
 5. 齐了之后：place_brand.py 拷 icon（同时当 icon_logo）和 launch；seal_entry_url.py 只密封 **PROJECT_ROOT** 的 kGateUrl 与 kEntryUrl（无 pycryptodome 走脚本内 Java 回退，禁止 pip 死等）。keystore 用户已给或工程里已有 → 只写 keystore.properties，禁止再 keytool；没有才 make_keystore.py（CN=阿伟，O/L=用户公司名和地址，C=CN，别名和密码=签名名称）
 5b. 审核之前把隐私政策发到 GitHub Pages：[privacy-pages.md](privacy-pages.md)。`publish_privacy.py --push` → `https://Lantern8688.github.io/{拼音首字母}.html`。slug 已占用则 rch2/rch3，禁止覆盖。没写权限就停，等用户把 `jiafu8877-ctrl` 加成 Lantern8688.github.io 的 Write
-5c. **审核闸（硬）**：对照表齐后**本对话立刻**按 [reviewer.md](reviewer.md) 切成审核员测。先 `python3 $SKILL_ROOT/scripts/install_for_qa.py --project PROJECT_ROOT`：adb 已连真机就装真机；没有真机就启动本机已有 AVD。禁止请用户 Studio Run、禁止另开窗口。写入 `DELIVER/REVIEW.md`。P0/P1（及应改 P2）→ 结论「返工」，同一趟切回开发者改产物，标「待复测」再测，直到通过。没有写完实测证据不准标通过。INTAKE「审核」不是通过 → **不准截图、不准向客户说做完**
+5c. **审核闸（硬）**：对照表齐后**本对话立刻**按 [reviewer.md](reviewer.md) 切成审核员测。先 `python3 $SKILL_ROOT/scripts/install_for_qa.py --project PROJECT_ROOT`：adb 已连真机就装真机；没有真机就启动本机已有 AVD。禁止请用户 Studio Run、禁止另开窗口。写入 `DELIVER/REVIEW.md`。P0/P1、画布不像真物件、使用感弱、以及审核员觉得 UI/按钮/功能/密度还能优化 → 结论「返工」，同一趟切回开发者改产物，标「待复测」再测。不准「能用就过」。直到审核员愿意自己留在手机上。没有写完实测证据不准标通过。INTAKE「审核」不是通过 → **不准截图、不准向客户说做完**
 6. 审核结论「通过」之后：**冻结** gradle `applicationId` 写入 INTAKE。立刻按 [store-shots.md](store-shots.md) 截图：本包已由 `install_for_qa.py` 装上。**不要**把 `assembleOtherRelease` 当成截图前置闸。执行方禁止 `assembleOtherRelease` / `assembleGoogleRelease` / `bundle*`。uiautomator 点五页 → 合成 **1080×1920** → 写 `store-listing.txt`（一句话 ≤15 字；详情避开广告法；listing 包名 = 冻结 applicationId）
 7. 五图和介绍出完后：告诉用户商店包请他自己打 `assembleOtherRelease`（R8），附工程路径和命令作备忘。**不等他打完、不把打包当流程闸。** 执行方不打
 8. **台账同步（硬闸）**：`sync_ledger.py pull` → 新包 append / 换店或同品类加厚改同一条（品类、applicationId）→ `git push` 到 GongZuoTai **main**。`note` 写经验。没 push = 没完

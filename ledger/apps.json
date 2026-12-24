@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25T03:20:00+08:00",
+  "updated_at": "2026-12-25T03:30:00+08:00",
   "source": "canvas-factory-ledger",
   "forbidden_geometry": [
     "scale_compare",
@@ -202,7 +202,7 @@
       "generated_at": "2026-12-25",
       "submit_week": "2026-W02",
       "application_id": "com.CurbvfGfrSlocIZiB.hekeyboard",
-      "note": "工程 /Users/mac/Downloads/游九宫。走线台九格球场。隐私 https://Lantern8688.github.io/yjg.html 签名 app/youjiu.keystore。Studio 第一次 Run 失败是缺 colors.xml 和 strings（loading/local_game），scaffold 只写了 app_name；inject 已改为拷 colors+补齐 B 面字符串。审核截图用 install_for_qa.py 真机自装，禁止等 Studio Run。踩坑：空消息卡+红条拉满还标通过（附建议）= 工作流失败；走位只有一种球场等用户开口才加=失败。已写入 skills/hobby-workbench-pipeline/thicken.md：每套按五句自己扩散，禁止只给点名那一套打补丁。本包复测：消息卡标题+摘要+小圆点；十一人/五人/篮球/排球可切。五图仍是上一版球场海报。商店包用户 assembleOtherRelease。"
+      "note": "工程 /Users/mac/Downloads/游九宫。走线台九格球场。隐私 https://Lantern8688.github.io/yjg.html 签名 app/youjiu.keystore。踩坑：空消息卡标通过、一种球场等开口、球场画成玩具九宫格=失败。工作流已加 craft.md 精益求精闸：主画布必须像真物件；审核员觉得 UI/按钮/密度还能优化必须返工；交到用户手里没 bug、密度极强、使用感很强。install_for_qa 禁止先卸载（小米 USB 会 USER_RESTRICTED）。本包球场：草纹/禁区/点球/球门、五人黄线弧、篮球木纹三分、排球网柱；九宫格淡虚线。五图仍是旧示意图，提审前要重出。商店包用户 assembleOtherRelease。"
     }
   ]
 }

@@ -160,8 +160,8 @@ def main() -> None:
         m = re.search(r'applicationId\s*=\s*"([^"]+)"', gradle.read_text(encoding="utf-8"))
         if m:
             pkg = m.group(1)
-    if pkg:
-        run([adb, "-s", serial, "uninstall", pkg])
+    # 不要先卸载。小米 USB 安装在卸载后再装会弹窗并 INSTALL_FAILED_USER_RESTRICTED。
+    # install*Debug 本身是覆盖装（-r）。
 
     jhome = java_home(detected)
     envp = os.environ.copy()
