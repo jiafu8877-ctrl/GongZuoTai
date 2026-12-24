@@ -46,7 +46,7 @@ python3 $SKILL_ROOT/scripts/clone_for_other_store.py --src <第一包 PROJECT_RO
 
 对照表写在 **xxxx2** 的 `DELIVER/INTAKE.md`，有缺每轮贴整表。齐了才：拷图 → 密封 URL → 签名 → 发隐私页 → 装 2 审核 → 等验收。商店包用户自己打 2 的 `assembleOtherRelease`。
 
-**同样的包名做过图就不要再做。** 包名沿用第一包、且第一包 `DELIVER/feature-01.png`…`05` 已出 → 2 **禁止**再跑 `compose_store_shots.py`、禁止重截、禁止重合成。INTAKE「五图」写成「沿用第一包」。listing 只改公司/应用名/隐私 URL。只有用户明文给了**新包名**才按 [store-shots.md](store-shots.md) 另出一套。
+**同一套应用做过图就不要再做。** xxxx2 是复制出来的、A 面没改 → **禁止**再跑 `compose_store_shots.py`、禁止重截、禁止重合成。换包名、换应用名、换 icon、换公司都不另拍。INTAKE「五图」写成「沿用第一包」。listing 只改公司/应用名/隐私 URL。只有新品类、新写的 A 面才按 [store-shots.md](store-shots.md) 出五图。
 
 ## 隐私页
 
@@ -72,7 +72,7 @@ python3 $SKILL_ROOT/scripts/publish_privacy.py \
 5. 2 里新签名（已有文件优先，没有才 keytool；CN=阿伟）
 6. 发 `xxxx2.html`
 7. `install_for_qa.py --project xxxx2`；换店复测 Consent / 我的 / 名称 / 包名。A 面功能不重做
-8. `REVIEW.md` 通过 → **等用户验收**。同包名且第一包五图已出 → **不要再出五图**。只有新包名才验收后再拍
+8. `REVIEW.md` 通过 → **等用户验收**。xxxx2 是同一套应用 → **不要再出五图**。验收后告诉用户商店包自己打
 9. 台账 **改同一条**（禁止再 append 同品类）：`note` 写清第一包路径、2 路径、两份签名、两个隐私 URL、五图是否沿用。push main
 
 ## 禁止
@@ -81,7 +81,7 @@ python3 $SKILL_ROOT/scripts/publish_privacy.py \
 - 把 2 当新品类重写 A / 重起名 / 重走 00–1c
 - 把第一包 keystore 留在 2 里交差
 - 覆盖第一包隐私 html
-- 同包名还重做商店五图；2 未验收就交差；执行方打商店包
+- 同一套应用（只换身份）还重做商店五图；2 未验收就交差；执行方打商店包
 
 ## 看见这句话就开干
 
