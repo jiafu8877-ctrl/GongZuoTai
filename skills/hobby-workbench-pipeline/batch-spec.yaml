@@ -1,0 +1,84 @@
+# 复制本文件到工程外或本批目录，填完再开工。
+# 机器可复用；品类、几何课、IA、主色、图标必须互斥。
+# N 建议 3～4。N≥3 必须 ≥2 种台。同一台代号全批 ≤2。
+
+batch_id: ""          # 例 2026-w52-canvas
+n: 3
+account: ""           # 商店账号，用来排期错开，不要同周交齐
+notes: "同机器不同品类，禁止七包近义"
+
+slots:
+  - id: A
+    desktop_name: ""          # 中文品类名，禁止 NMCA 式缩写
+    store_name: ""            # 必须能对上 desktop_name
+    home_title: ""
+    category: ""              # 对照 category-bank，不在禁区
+    geometry_class: ""        # 同批不重复，不占原机七课
+    ia: workbench             # workbench | studio | path | snap | beat | register | blend
+    accent: ""                # 例 #C45C26
+    theme: 浅                 # 浅 | 纸 | 深色块 | 其他；禁止全家深墨绿
+    icon_geometry: ""         # 一句话，同批不重复
+    tagline: ""
+    tools: ["", "", ""]       # Chip 名
+    canvas_metaphor: ""       # 打开 3 秒能看懂
+    contact_email: ""         # 空则 make_contact.py
+    contact_phone: ""         # 空则 make_contact.py
+    company: ""               # 用户给
+    address: ""               # 用户给
+    k_gate_url: ""            # 用户给，齐了才密封
+    k_entry_url: ""
+    keystore_name: ""         # 用户给；别名和密码相同
+    icon: ""                  # 用户给的图路径；同时当 icon_logo
+    launch: ""
+    submit_week: ""           # 例 2026-W01；同账号错开
+    application_id: ""        # 空则 make_app_id.py → com.XxYy.{you|he|she}keyboard
+    a_namespace: ""           # 空则生成随机，禁止 com.ironpulse
+
+  - id: B
+    desktop_name: ""
+    store_name: ""
+    home_title: ""
+    category: ""
+    geometry_class: ""
+    ia: studio
+    accent: ""
+    theme: 纸
+    icon_geometry: ""
+    tagline: ""
+    tools: ["", "", ""]
+    canvas_metaphor: ""
+    contact_email: ""
+    submit_week: ""
+    application_id: ""
+    a_namespace: ""
+
+  - id: C
+    desktop_name: ""
+    store_name: ""
+    home_title: ""
+    category: ""
+    geometry_class: ""
+    ia: snap
+    accent: ""
+    theme: 色块
+    icon_geometry: ""
+    tagline: ""
+    tools: ["", "", ""]
+    canvas_metaphor: ""
+    contact_email: ""
+    submit_week: ""
+    application_id: ""
+    a_namespace: ""
+
+# 开工前把下面改成 true。有一条 false 就停。
+gates:
+  categories_unique: false
+  none_in_forbidden_seven: false
+  geometry_classes_unique: false
+  same_station_count_le_2: false
+  two_station_types_if_n_ge_3: false
+  desktop_names_are_zh_category: false
+  emails_unique: false
+  submit_weeks_staggered: false
+  icons_distinct: false
+  intake_complete: false      # 公司/地址/icon/launch/两 URL/签名名都齐才能 seal+keytool+release

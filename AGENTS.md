@@ -1,0 +1,16 @@
+# 活画布工厂 · 给任何 AI 的第一页
+
+你正在 `jiafu8877-ctrl/GongZuoTai`。这不是普通 Android 仓库。
+
+1. **立刻读** [`skills/hobby-workbench-pipeline/SKILL.md`](skills/hobby-workbench-pipeline/SKILL.md) 和 [`skills/hobby-workbench-pipeline/portable.md`](skills/hobby-workbench-pipeline/portable.md)。
+2. **文件优先于聊天记忆。** 上一轮对话、本机印象、agent transcript 不算工作流。
+3. 只改用户点名的工程目录。名字像的兄弟文件夹禁止碰。
+4. 生成前 `python3 scripts/sync_ledger.py pull`。每套完毕必须把 `ledger/apps.json` push 回 **main**。
+
+开工咒语（用户可贴）：
+
+```
+按 GongZuoTai 仓库 skills/hobby-workbench-pipeline 跑。
+先读 SKILL.md 和 portable.md。文件优先于任何聊天记忆。
+只改我点名的工程目录。
+```

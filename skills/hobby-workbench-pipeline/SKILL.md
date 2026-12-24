@@ -1,0 +1,219 @@
+---
+name: hobby-workbench-pipeline
+description: >-
+  Batch-generate live-canvas Android tools from the NMCA-class factory.
+  Portable: files in GongZuoTai beat chat memory; same gates on any machine
+  or AI. User may give 品类, 应用名称, 公司, 地址, icon, launch, kGateUrl, kEntryUrl,
+  and signing name; missing items get a gap table after code is written.
+  Station follows the category unless named. New Android project each run;
+  write A-side first, then inject YJVehicle B-side + court_sheet consent
+  + Mine legal four. Never clone YJVehicle as the app. Not thin shells.
+  Use for 品类, 指定台, 批量生成, 工作流, 活画布工厂, 纳总下最新的工作流, 换商店.
+disable-model-invocation: true
+---
+
+# 活画布工厂（同机器 · 不同品类 · 可批量）
+
+**权威副本**：`jiafu8877-ctrl/GongZuoTai` → `skills/hobby-workbench-pipeline/`。换电脑、换 AI、新开对话，都从这份文件跑，禁止靠聊天记忆。冷启动、路径发现、工程锁见 [portable.md](portable.md)。
+
+**开工第一句**：你是顶级软件开发者，有自主判断，不是填表机器。见 [developer-stance.md](developer-stance.md)。按品类和台创造高密度工具；**禁止**每套都做成「练习 14 题 + 案例 + 记录」。周围页跟这品类真正会用的事走，但必须深度密度、零薄壳。
+
+七包（NMCA / ETBAG / DMS / BkMS / YJDorgp / ECSS / BeikeCloud）已经把**机器**反出来了。  
+以后用这套工厂：**台跟着品类走**；用户开工项见 [user-intake.md](user-intake.md)。缺的先写代码再对照表，齐了才密封 URL / 拷图 / 签名 / release。  
+只有用户同时指定「品类 + 台」才用指定的台。  
+细则：[from-category.md](from-category.md) · [stations.md](stations.md) · [developer-stance.md](developer-stance.md)
+
+**换商店**：用户说「我要做小米」（vivo 已提完）→ 只改名称/公司/两个 URL/icon/launch，并按新签名名称再 keytool 一份。见 [store-port.md](store-port.md)。禁止重做 A 面。
+
+**市场闸（硬）**：商店暂不收录单一资讯、知识查询、科普阅读，所以应用里**不要加这三种元素**。原先它们占的槽**必须替换成同等密度的动手模块**，禁止删空、禁止少一个 Tab、禁止三行字凑数。见 [category-bank.md](category-bank.md) 替换表。
+
+**批量复用的是机器，不是品类。** 禁止再做恐龙 / 陶艺 / 露营 / 光学 / 咖啡 / 轨道 / 水族，禁止再做「换个兴趣、同一套五栏滑条墙」。  
+**生成的应用不允许是薄壳。** 色块画布、emoji 底栏、无缩略图案例库、练习三行按钮、我的纯 TextView 堆叠、首页联动做成设置行（三行字+›）= 没做完，不许交差。首页联动必须带本品类缩略图、差多少、进度点。
+
+**强制的是高密度，不是同一套壳。** 对不同品类以及台要有自己的见解、创新或升级；**不是**偷工减料以次充好。  
+原机造景台地板就和工作台不一样（灵感大图 / 拖缸 / 用料清单），那是对的。新台也必须做出**自己的高密度形态**，不许把工作台滑条墙套过去，也不许做成薄列表。  
+你是多品类软件开发者：不同情况做出不同的高密度软件。薄壳、换皮、一屏空 = 以次充好，整套作废。
+
+对照原机：[flavor-matrix.md](flavor-matrix.md) · [page-tree.md](page-tree.md)  
+**禁止薄壳**：[quality-gate.md](quality-gate.md)（密度要厚、看起来认真做；风格跟品类走，禁止套七包深色实验台）  
+台切换：[stations.md](stations.md)（工作台/造景台锁死，另 5 个新台可切）  
+B 面 + 法律壳：[b-side.md](b-side.md) · [legal-mine.md](legal-mine.md)（从 YJVehicle 接入）  
+开工表：[user-intake.md](user-intake.md) · [batch-spec.yaml](batch-spec.yaml) · [input-template.md](input-template.md) · [category-bank.md](category-bank.md)  
+可移植冷启动：[portable.md](portable.md)  
+编码：[generate-recipe.md](generate-recipe.md) · [improve-backlog.md](improve-backlog.md)  
+闭环 / 功能密度 / 开发者自测：[closed-loops.md](closed-loops.md)（**不等用户挑**；上一套的断环是下一套地板）
+
+**GitHub 工作台（固定仓库）**：<https://github.com/jiafu8877-ctrl/GongZuoTai>  
+本地根目录 = [portable.md](portable.md) 的 `FACTORY_ROOT`（有 `ledger/apps.json` 的 clone，禁止写死某台机器的 `/Users/某用户/...`）。  
+生成前 `python3 $FACTORY_ROOT/scripts/sync_ledger.py pull`。  
+**每套完毕（含换店、工作流加厚）必须立刻把台账写回 GitHub 并 push。** 新包 `append`；换店或同品类加厚 **改同一条**（品类已占坑，禁止再插一条彩虹）。`note` 写清：台形态、商店身份、隐私 URL、踩过的坑。未 push 到 `jiafu8877-ctrl/GongZuoTai` = 没交付完。台账既是防重复闸，也是下一套的经验。
+
+## 机器是什么（可复用的是「高密度活画布」，不是同一套页）
+
+不是 CRUD 列表壳。每套必须是看得见、立刻能动手的本品类工具。  
+工作台那六套的页（Chip / 四格 / 14 题 / 记录）是**工作台的密法**；造景台是另一套密法（灵感 / 拖缸 / 图鉴 / 养护）。新台再自拟。复用的是「一屏很满、手势跟品类」，不是复印其中一种 IA。
+
+工作台形态（A 树）**只适用于工作台**：Chip / 四格 / 14 题 / 记录。造景用造景那套。其它台**不要默认抄 14 题**。强制的是：首页本品类主控件、打开就能动手、周围页跟品类一样厚、功能全闭环。页叫什么、练什么，开发者按品类自己定。
+
+造景形态（B 树）见 [page-tree.md](page-tree.md) B：轮播、四入口、拖放、用料清单、图鉴、养护。不要把工作台 1–6 套到造景或新台上。
+
+原机数据核（jadx `cn.spdme.vapp.content.c`）：
+
+```
+Tool {
+  id, title, tagline, accentArgb, toolChip, collectionName,
+  controls[] { label, min, max, unit, format? },
+  scenes[]  { title, summary, detail, values[] },
+  result(values) -> 四格 metrics,
+  advice(values) -> 一句说明,
+  draw(canvas, values)          // 每套手写，禁止复用上一套路径
+}
+```
+
+画布控件：`Illustration` 把画布缩到 340×200 逻辑坐标，再调 `draw`。新包可改逻辑尺寸，但必须是 **Canvas 重绘**，禁止 ImageView 死图 + 只改数字。
+
+## 批量时什么必须换（不能复用）
+
+| 维 | 原七包踩的坑 | 新一批硬闸 |
+|----|--------------|------------|
+| 品类 | 七个都是「兴趣参数台」 | 本批每套品类互斥；且不在 [category-bank.md](category-bank.md) 禁区；应用内**不加**资讯 / 知识查询 / 科普阅读元素 |
+| 画布几何 | 六套都是滑条墙 + 示意图 | 每套选不同 **geometry class**，同批不得重复 |
+| 底栏 IA | 六套同一五栏 | 同批同一台代号 ≤2；N≥3 必须 ≥2 种台 |
+| 桌面名 | NMCA ≠ 恐龙世界 | 桌面名 = 店详名 = 首页大标题（中文品类，禁止无意义缩写） |
+| 主色/图标 | 六套深墨绿 + 圆角方抽象标 | 同批主色、图标几何、Consent/Mine 变体全部错开 |
+| 法律/邮箱 | 七包同一 `aent.html` + 同一邮箱 | 每套按真实功能重写；联系邮箱不同 |
+| 提交 | 同账号连交 | **不得同周批量交同构壳**；排期写进 batch-spec |
+
+## 台（首页主控件 · 从原机两种衍生）
+
+**台跟着品类走。** 只给品类 → 按手势选台；品类和台都指定了才用指定的。  
+工作台、造景台原机布局锁死。目录见 [stations.md](stations.md)。
+
+| 代号 | 台 | 首页主角 |
+|------|----|----------|
+| `workbench` | 工作台 | 滑条 + 画布 + 四格 |
+| `studio` | 造景台 | 拖素材 + 用料清单 |
+| `path` | 走线台 | 拉线 / 拖节点 |
+| `snap` | 拼装台 | 零件吸附，接缝出间隙 |
+| `beat` | 节拍台 | 时间轴 scrub，画布跟帧 |
+| `register` | 对位台 | 两层叠合，拨偏移 |
+| `blend` | 配比台 | 可拖宽的条带，总和 100% |
+
+同批同一代号 ≤2；N≥3 必须 ≥2 种台。  
+禁止用少两个 Tab 冒充新台。禁止只换底栏名、手还在滑同一排条。
+
+## 几何课（每套只选一类，同批不重复）
+
+原机七课已经占用，新包禁止再占：
+
+- ~~`scale_compare`~~ 恐龙 vs 小人
+- ~~`cross_section`~~ 器形剖面
+- ~~`plan_view`~~ 营地平面
+- ~~`ray_trace`~~ 光路
+- ~~`fill_level`~~ 手冲水位
+- ~~`time_orbit`~~ 行星轨迹
+- ~~`drag_compose`~~ 缸体拖素材
+
+新课从 [category-bank.md](category-bank.md) 的 **geometry 池** 抽，或自拟但必须 3 秒能看懂在画什么。
+
+## 一批怎么跑（执行方按这个顺序）
+
+```
+用户开工项见 [user-intake.md](user-intake.md)：品类、应用名称、公司名称、公司地址、icon、launch、kGateUrl、kEntryUrl、签名文件名称。
+三工具/颜色/台不要问。缺项也先写代码，然后发对照表；表未齐不准密封 URL、拷图、签名、assembleOtherRelease。
+开工先读 [portable.md](portable.md)：文件优先于聊天记忆；只改用户点名的 PROJECT_ROOT；兄弟目录禁止碰。
+0. pull GongZuoTai 台账。新品类才在 $HOME/Downloads/<应用名称或品类>/ **新建**工程（不要复制 YJVehicle）。用户说改已有目录 X → 只打开 X，不新建、不改兄弟工程。资讯/查询/科普阅读不要做；**原槽换成厚动手页**，不许留空
+0b. 当顶级开发者先想（写入 DELIVER/stance.txt）：这品类人 30 秒干什么；这一台主控件为什么不是上一套；周围页为什么是这几个而不是默认练习题；资讯/查询/科普阅读的原槽换成了哪几个厚动手页。形状跟台走，密度不许薄
+1. 按 from-category.md + 该台需要的页写齐 A 面。工作台才用工作台密法；造景用造景密法；新台自拟同等密度。禁止把工作台「14 题练习」当宇宙模板。禁止薄壳。
+1b. 对照 quality-gate.md：薄壳、空页、或「换了台还是上一套壳」就重做，不许注入 B 蒙混
+1c. 对照 closed-loops.md 当经验丰富、追求完美的开发者自测：每个可点入口有下一站，动作能在别的页看见。消息/计数/改备注/空态/会话续上 缺一条 = 没做完。禁止等用户说一点补一点
+2. inject_yjvehicle_b.py 注入 B + Consent + 我的四项，适配到 assembleOtherDebug 能跑
+2b. 协议邮箱和手机号用 make_contact.py 随机生成（禁止抄上一包）
+2c. versionCode=1，versionName=1.0.x（x 随机 1–9）
+3. 跑闸：品类/几何未占用、非原机近义、**无资讯/查询/科普阅读且原槽已换成厚动手页**、同一台代号≤2、三处中文名对齐；B 业务未改
+4. 把 user-intake 对照表发给用户。缺的等补齐
+5. 齐了之后：place_brand.py 拷 icon（同时当 icon_logo）和 launch；seal_entry_url.py 只密封 **PROJECT_ROOT** 的 kGateUrl 与 kEntryUrl（无 pycryptodome 走脚本内 Java 回退，禁止 pip 死等）。keystore 用户已给或工程里已有 → 只写 keystore.properties，禁止再 keytool；没有才 make_keystore.py（CN=阿伟，O/L=用户公司名和地址，C=CN，别名和密码=签名名称）
+5b. **打包前**把隐私政策发到 GitHub Pages：[privacy-pages.md](privacy-pages.md)。`publish_privacy.py --push` → `https://Lantern8688.github.io/{拼音首字母}.html`。slug 已占用则 rch2/rch3，禁止覆盖。没写权限就停，等用户把 `jiafu8877-ctrl` 加成 Lantern8688.github.io 的 Write
+6. 真机 page-tree.md（含同意弹窗和我的四项）
+7. 上架包：用户说「不用你打 / 包我自己打了」或已经有 `assembleOtherRelease` → **禁止 assemble**，直接用现成 APK。没打且用户没禁止才 `assembleOtherRelease` + mapping.txt。接着按 [store-shots.md](store-shots.md) 出 **1080×1920 商店五图**（每张上方该页主标题+副文 + 真机框）和 `DELIVER/store-listing.txt`（一句话短且精炼 ≤15 字、说明这是什么工具；详细介绍用商店正常篇幅，只写已实现，避开广告法违规词）。没 APK 就不要出五图
+8. **台账同步（硬闸）**：`sync_ledger.py pull` → 新包 append / 换店或同品类加厚改同一条（品类、applicationId）→ `git push` 到 GongZuoTai **main**。`note` 写经验。没 push = 没完
+9. 工作台能看到新品类；submit_week 错开
+
+换店（用户说「我要做小米」）：不要走 0–6 重做。按 [store-port.md](store-port.md) 只换名称/公司/URL/品牌图/新签名。**换完同样同步台账**（改同一条，不要新增品类）。
+```
+
+## GitHub 工作台
+
+固定远程：`jiafu8877-ctrl/GongZuoTai`（不要换仓）。
+
+```
+cd $FACTORY_ROOT    # 含 ledger/apps.json 的 clone
+python3 -m http.server 8765
+# http://127.0.0.1:8765/workbench/
+python3 scripts/sync_ledger.py connect --owner jiafu8877-ctrl --repo GongZuoTai --token ghp_xxx
+python3 scripts/sync_ledger.py pull
+```
+
+N 的建议：一次 **3～4 套**。不要一次 7 套同构五栏——那就是原机被拒的姿势。
+
+## 点选即所见 / 关联（批量也不能丢）
+
+```
+工作台.保存 ──► 记录（可载入、改备注、删除）
+工作台.对比 ──► 双画布；换参照 ──► 案例场景
+案例库.套用 ──► 工作台参数+画布
+案例库.收藏 ──► 我的.收藏数
+练习题.values 来自案例场景
+记录.载入 ──► Chip+滑条+画布恢复
+我的.记录数 = 记录 Tab 条数
+```
+
+`bench_4` / `field_3` 没有独立「记录」Tab 时：载入/删除必须出现在台面或档案里，禁止把关联做丢。
+
+## B 面 / 法律 / 上架
+
+- **A 面** = 每次新建工程后生成
+- **B 面 + 法律壳** = A 写完再注入 YJVehicle，适配到能跑（[b-side.md](b-side.md)）
+- **隐私弹窗 + 我的四项** = YJVehicle 类型（[legal-mine.md](legal-mine.md)）：court_sheet；用户协议、隐私政策、撤销已同意的协议、意见反馈
+- **消息常驻「我的」**：不清缓存、不隐藏；首次一条未读欢迎「欢迎使用本应用 / 这里是信息提示框」；未读红点；页内全部已读 / 只看未读 / 选中删除 / 全部删除
+- **首页标题左边**放应用 `icon`
+- 协议按 JieCiXi 结构写**真实单机功能**；没有的不要写，该明示的写进清单/权限表；运行时权限必须先纸卡说明再申请（[legal-mine.md](legal-mine.md)）
+- 协议里的**邮箱和手机号随机生成**（`scripts/make_contact.py`），每套不同，禁止抄 JieCiXi / 上一包
+- **versionCode=1**，**versionName=1.0.x**（x 随机 1–9）
+- 用户补齐 icon/launch/两个 URL/签名名之前，只写代码和 debug 包；齐了再密封、拷图、keytool、release
+- **applicationId 每套随机，格式锁死**：`com.{大小写字母随机段}.{you|he|she}keyboard`  
+  例：`com.DfjaksdkFjwidaDwl.youkeyboard`  
+  中间段每次新生成（约 17 位纯字母、大小写混）；末段 `keyboard` 不变，前缀只在 `you` / `he` / `she` 里抽一个。  
+  用 `scripts/make_app_id.py` 生成，回执里写给用户看。禁止再用 `.app` 结尾。  
+- A namespace 仍是小写随机 Java 包（给 Hub/Consent 用），**不是**商店包名；上架 `assembleOtherRelease` + R8 + `mapping.txt`
+- 商店五图 = **本包真机** 1080×1920；图上禁止应用名称、禁止状态栏电量/信号；背景跟品类，禁止单调空底。见 [store-shots.md](store-shots.md)
+
+## 交付回执（每套一张，一批附总表）
+
+```
+批次：
+slot：
+工程路径：
+桌面名 / 首页标题：（必须能对上）
+applicationId / A namespace：
+IA / geometry class：
+三工具：
+画布隐喻：
+密度对照（工作台对 W-home / 造景对 insp+studio / 新台自述密在哪）：已勾
+本品类见解：（一句，禁止写「换了颜色」）
+本台形态：（一句，写出和另外几套哪里不同，禁止写「少了一个 Tab」）
+mi.com 借鉴 ≥3：
+眼前一亮 ≥3：
+真机 page-tree：已勾
+versionName / versionCode：1.0.x / 1
+邮箱 / 电话：（随机生成的）
+kGateUrl / kEntryUrl：已密封 | 缺
+签名：app/<name>.keystore | 缺
+assembleRelease + mapping.txt：
+五图：本包 1080×1920 带界面介绍
+一句话（≤15字，须说明这是什么工具）：
+介绍：
+submit_week：
+```
+
+未过闸不准说「可提审」。不承诺商店一定过，只承诺按这套机器和错开规则做到位。

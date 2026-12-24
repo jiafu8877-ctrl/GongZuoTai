@@ -2,12 +2,14 @@
 
 仓库：<https://github.com/jiafu8877-ctrl/GongZuoTai>
 
+流水线权威文件在 [`skills/hobby-workbench-pipeline/`](skills/hobby-workbench-pipeline/)。换电脑、换 AI，都从这份 skill 跑，不要靠某台机器上的聊天记忆。冷启动见 [`skills/hobby-workbench-pipeline/portable.md`](skills/hobby-workbench-pipeline/portable.md) 和根目录 [`AGENTS.md`](AGENTS.md)。
+
 流水线每生成一套应用，就把**品类 / 几何课 / 底栏 IA** 写进 `ledger/apps.json`。工作台连上这份台账，用来看已经做过什么，下一套不再做成同类型。
 
 ## 打开工作台
 
 ```bash
-cd /Users/mac/canvas-factory
+cd "$FACTORY_ROOT"   # 本仓库 clone，目录里有 ledger/apps.json
 python3 -m http.server 8765
 ```
 
@@ -45,6 +47,8 @@ Token 放 `.github-remote.json`（已 gitignore），不要提交。
 
 | 路径 | 作用 |
 |------|------|
+| `skills/hobby-workbench-pipeline/` | 工作流权威副本（任何 AI 先读这里） |
+| `AGENTS.md` | 冷启动：文件优先、工程锁 |
 | `ledger/apps.json` | 台账（唯一真相） |
 | `workbench/index.html` | 工作台 |
 | `scripts/sync_ledger.py` | pull / push / append |
