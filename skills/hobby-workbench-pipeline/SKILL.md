@@ -24,7 +24,7 @@ disable-model-invocation: true
 只有用户同时指定「品类 + 台」才用指定的台。  
 细则：[from-category.md](from-category.md) · [stations.md](stations.md) · [developer-stance.md](developer-stance.md)
 
-**换商店**：用户说「我要做小米」（vivo 已提完）→ 只改名称/公司/两个 URL/icon/launch，并按新签名名称再 keytool 一份。见 [store-port.md](store-port.md)。禁止重做 A 面。
+**换商店**：用户说「我要做小米」（vivo 已提完）→ 只改名称/公司/两个 URL/icon/launch。签名以 [store-port.md](store-port.md) 为准：已有 `.keystore` 禁止再 keytool，没有才按新名称生成；vivo 旧文件不删。禁止重做 A 面，禁止改 `applicationId`（除非用户明文要改）。
 
 **市场闸（硬）**：商店暂不收录单一资讯、知识查询、科普阅读，所以应用里**不要加这三种元素**。原先它们占的槽**必须替换成同等密度的动手模块**，禁止删空、禁止少一个 Tab、禁止三行字凑数。见 [category-bank.md](category-bank.md) 替换表。
 
@@ -117,7 +117,9 @@ Tool {
 
 新课从 [category-bank.md](category-bank.md) 的 **geometry 池** 抽，或自拟但必须 3 秒能看懂在画什么。
 
-## 一批怎么跑（执行方按这个顺序）
+## 一批怎么跑（唯一主顺序）
+
+**主轴只在下面 0–9。** 其它 md 是细则，禁止另写一套步骤跟这里打架。对照表只承认工程里的 `DELIVER/INTAKE.md` 一张。
 
 ```
 用户开工项见 [user-intake.md](user-intake.md)：品类、应用名称、公司名称、公司地址、icon、launch、kGateUrl、kEntryUrl、签名文件名称。
@@ -135,12 +137,12 @@ Tool {
 4. 把 user-intake 对照表写入 `DELIVER/INTAKE.md` **并贴进回复**。表里还有「缺」：每一轮都重贴整表，点名还要用户补哪几项；禁止只写文件不提醒、禁止假装齐。缺的等补齐
 5. 齐了之后：place_brand.py 拷 icon（同时当 icon_logo）和 launch；seal_entry_url.py 只密封 **PROJECT_ROOT** 的 kGateUrl 与 kEntryUrl（无 pycryptodome 走脚本内 Java 回退，禁止 pip 死等）。keystore 用户已给或工程里已有 → 只写 keystore.properties，禁止再 keytool；没有才 make_keystore.py（CN=阿伟，O/L=用户公司名和地址，C=CN，别名和密码=签名名称）
 5b. 用户手动打包之前，把隐私政策发到 GitHub Pages：[privacy-pages.md](privacy-pages.md)。`publish_privacy.py --push` → `https://Lantern8688.github.io/{拼音首字母}.html`。slug 已占用则 rch2/rch3，禁止覆盖。没写权限就停，等用户把 `jiafu8877-ctrl` 加成 Lantern8688.github.io 的 Write
-6. 对照表齐、隐私已发：**停，请用户手动 `assembleOtherRelease`（R8）**。执行方禁止 `./gradlew assemble*` / `bundle*`
-7. 用户说打完，或工程里出现 `app-other-release.apk` → **立刻自动**按 [store-shots.md](store-shots.md)：装包 → 同意并点通五页 → `adb screencap` → 合成 **1080×1920** 的 `DELIVER/feature-01…05.png` → 写 `DELIVER/store-listing.txt`（一句话 ≤15 字，说明这是什么工具；详细介绍商店正常篇幅，只写已实现，避开广告法）。没 APK 不准做五图、不准自己打包凑数
+6. 对照表齐、隐私已发：**冻结**当前 gradle `applicationId` 和 versionName，写入 INTAKE「已生成」，此后禁止改包名（除非用户明文要改并重打）。**停，请用户手动打**。话术必须一次贴死（路径、包名、版本、命令），模板见 [user-intake.md](user-intake.md)「请用户打包」。执行方禁止 `./gradlew assemble*` / `bundle*`
+7. 用户说打完，或工程里出现 `app-other-release.apk` → 先 `aapt dump badging`：APK 的 package / versionName **必须等于冻结值**。对不上 → INTAKE「包名对齐」标待你确认，贴表，停；禁止改 gradle 去凑 APK、禁止用错包名写介绍。对齐后按 [store-shots.md](store-shots.md)：说明要卸的包名再装、uiautomator 点五页、合成 **1080×1920**、写 `store-listing.txt`（一句话 ≤15 字；详情避开广告法；listing 包名 = APK 包名）。没 APK 不准做五图、不准自己打包凑数
 8. **台账同步（硬闸）**：`sync_ledger.py pull` → 新包 append / 换店或同品类加厚改同一条（品类、applicationId）→ `git push` 到 GongZuoTai **main**。`note` 写经验。没 push = 没完
 9. 工作台能看到新品类；submit_week 错开
 
-换店（用户说「我要做小米」）：不要走 0–6 重做。按 [store-port.md](store-port.md) 只换名称/公司/URL/品牌图/新签名。**换完同样同步台账**（改同一条，不要新增品类）。
+换店（用户说「我要做小米」）：不要走 0–6 重做。按 [store-port.md](store-port.md) 只换名称/公司/URL/品牌图/签名（已有 keystore 禁止再 keytool）。不要改 applicationId。**换完同样同步台账**（改同一条，不要新增品类）。
 ```
 
 ## GitHub 工作台
@@ -189,32 +191,22 @@ N 的建议：一次 **3～4 套**。不要一次 7 套同构五栏——那就�
 - A namespace 仍是小写随机 Java 包（给 Hub/Consent 用），**不是**商店包名。上架包由**用户手动** `assembleOtherRelease` + R8 + `mapping.txt`；执行方不打
 - 商店五图 = **本包真机** 1080×1920；图上禁止应用名称、禁止状态栏电量/信号；背景跟品类，禁止单调空底。见 [store-shots.md](store-shots.md)
 
-## 交付回执（每套一张，一批附总表）
+## 交付回执（从 INTAKE 抄，不另建勾选）
+
+进度只认 `DELIVER/INTAKE.md`。下面这些写进同一张表的「已生成 / 进度」区，禁止再开第二份对照表跟它打架（`ANTI-36-GATE.md`、`review-path.txt` 是细则附件，状态仍要回到 INTAKE 一行）。
 
 ```
-批次：
-slot：
-工程路径：
-桌面名 / 首页标题：（必须能对上）
-applicationId / A namespace：
-IA / geometry class：
-三工具：
-画布隐喻：
-密度对照（工作台对 W-home / 造景对 insp+studio / 新台自述密在哪）：已勾
-本品类见解：（一句，禁止写「换了颜色」）
-本台形态：（一句，写出和另外几套哪里不同，禁止写「少了一个 Tab」）
-mi.com 借鉴 ≥3：
-眼前一亮 ≥3：
-真机 page-tree：已勾
-versionName / versionCode：1.0.x / 1
-邮箱 / 电话：（随机生成的）
+批次 / slot / 工程路径
+桌面名 = 首页标题 = 店详名
+冻结 applicationId / A namespace / versionName / versionCode
+IA / geometry / 三工具 / 画布隐喻
+密度对照 / 本品类见解 / 本台形态
+邮箱 / 电话
 kGateUrl / kEntryUrl：已密封 | 缺
 签名：app/<name>.keystore | 缺
-用户手动打包：已打 | 未打
-五图：本包 1080×1920 带界面介绍（打完后自动出）
-一句话（≤15字，须说明这是什么工具）：
-介绍：
-submit_week：
+隐私公开页 / 手动打包 / 包名对齐 / 五图 / 一句话 / 介绍
+条款36门：已勾 | 缺
+submit_week
 ```
 
 未过闸不准说「可提审」。不承诺商店一定过，只承诺按这套机器和错开规则做到位。

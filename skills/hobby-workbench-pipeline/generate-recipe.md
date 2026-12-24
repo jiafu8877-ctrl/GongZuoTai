@@ -30,8 +30,8 @@ python3 $SKILL_ROOT/scripts/inject_yjvehicle_b.py \
 - 「我的」接 `MineLegal.attach`
 - Consent 正文 + `assets/index.html` / `terms.txt` 用 `legal/` 模板 + `patch_legal_assets.py --from-template` 填本品类（禁止 split_rail，禁止观星原文）
 - 注入接上即可，**不要**跑 gradle。用户手动打包后再真机点通、自动拍五图
-- 用户补齐后：`place_brand.py`（icon 同时当 icon_logo）→ `seal_entry_url.py --gate-url … --entry-url …` → `make_keystore.py`（签名在 `app/`，CN=阿伟，C=CN）
-- 商店包由用户手动 `assembleOtherRelease` + R8；对照表未齐不要请他打
+- 用户补齐后：`place_brand.py`（icon 同时当 icon_logo）→ `seal_entry_url.py --gate-url … --entry-url …` → 已有 keystore 只写 `keystore.properties`，没有才 `make_keystore.py`（签名在 `app/`，CN=阿伟，C=CN）
+- 商店包由用户手动 `assembleOtherRelease` + R8。对照表未齐不要请他打。请打时冻结 `applicationId`，话术见 [user-intake.md](user-intake.md)。APK 先 `aapt` 再拍五图。顺序只跟 [SKILL.md](SKILL.md) 0–9。
 
 ## 1. 只复用的壳（可以相同思路，必须换皮）
 
@@ -110,7 +110,7 @@ data class Tool(
 
 ## 4b. 对照表（写完代码必须发，缺了每轮都要提醒）
 
-按 [user-intake.md](user-intake.md) 把用户项勾成「已给 / 缺」，写入 `DELIVER/INTAKE.md`。  
+按 [user-intake.md](user-intake.md) 把用户项勾成「已给 / 缺」，**只写入** `DELIVER/INTAKE.md`（不要第二张进度表）。  
 写完代码的那一轮，以及之后**每一轮只要还有缺**：必须把整张表贴给用户，并列出还要补的字段。禁止只改文件不提醒。  
 缺任何一项：到此停下等用户补，不要 seal、不要 keytool、不要请用户打包、不要拍商店图。
 

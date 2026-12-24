@@ -68,8 +68,9 @@ jiafu8877-ctrl/GongZuoTai
 ## 已有产物不覆盖（硬）
 
 - **keystore 已在工程里**，或用户给了 `.keystore` 路径 / 说「签名已经有了」→ 禁止 `keytool -genkey`。拷进 `app/`（若还在外面），写 `keystore.properties`。别名和密码默认 = 文件名去掉 `.keystore`，用户另说则用用户的。
-- **永远禁止** `./gradlew assemble*` / `bundle*`。对照表齐了请用户手动打 `assembleOtherRelease`。APK 出现后立刻按 [store-shots.md](store-shots.md) 自动截图、合成五张 1080×1920、写一句话和详情。没有 APK 不准做五图。
-- **对照表有缺必须提醒。** `DELIVER/INTAKE.md` 里只要还有「缺」，每一轮都把整表贴给用户，点名还要补哪几项。禁止只写文件、聊天里当齐了。见 [user-intake.md](user-intake.md)。
+- **永远禁止** `./gradlew assemble*` / `bundle*`。对照表齐了：冻结 `applicationId`，用 [user-intake.md](user-intake.md) 的固定话术请用户打 `assembleOtherRelease`（话术含绝对路径、包名、版本、命令）。APK 出现后先 `aapt` 对冻结包名，对齐再按 [store-shots.md](store-shots.md) 截图。没有 APK 不准做五图。对不上不准改 gradle 迁就。
+- **对照表只有一张。** 只认 `DELIVER/INTAKE.md`。有缺必须每轮贴整表。`ANTI-36-GATE.md` / 交付回执不是第二套进度。
+- **装包只动声明过的包名。** 真机已有同包或签名冲突：先写出要 `uninstall` 的 package，再卸再装。点页用 uiautomator bounds，禁止猜 Y。
 - 隐私页拼音已占用（HTTP 非 404）→ `rch2.html` / `rch3.html`。禁止覆盖别人的 `rch.html`。
 - 品类在台账已有 → 禁止 append 第二条彩虹。
 
@@ -97,5 +98,8 @@ jiafu8877-ctrl/GongZuoTai
 - [ ] 没靠聊天记忆填公司名 / URL / 包名
 - [ ] 现成签名没被重新 keytool
 - [ ] 没有跑 assemble / bundle
-- [ ] 用户打完后已自动出五图 + 一句话 + 详情
+- [ ] 请打包话术含路径 / 冻结包名 / 版本 / gradle 命令
+- [ ] APK `aapt` 包名等于冻结值；listing 包名抄 APK
+- [ ] 用户打完且包名对齐后已自动出五图 + 一句话 + 详情
 - [ ] 隐私 slug 冲突走了 2/3，没覆盖旧页
+- [ ] 进度只写在 `DELIVER/INTAKE.md` 一张表
