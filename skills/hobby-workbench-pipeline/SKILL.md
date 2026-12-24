@@ -20,6 +20,7 @@ disable-model-invocation: true
 
 七包（NMCA / ETBAG / DMS / BkMS / YJDorgp / ECSS / BeikeCloud）已经把**机器**反出来了。  
 以后用这套工厂：**台跟着品类走**；用户开工项见 [user-intake.md](user-intake.md)。缺的先写代码再对照表，齐了才密封 URL / 拷图 / 签名 / 发隐私页；打包永远由用户手动做。  
+**对照表有缺 = 每轮必须提醒。** 把整张表贴出来，写清还要用户补什么。不准只放进 `DELIVER/INTAKE.md` 却不在对话里说。见 [user-intake.md](user-intake.md)「缺了必须提醒」。  
 只有用户同时指定「品类 + 台」才用指定的台。  
 细则：[from-category.md](from-category.md) · [stations.md](stations.md) · [developer-stance.md](developer-stance.md)
 
@@ -131,7 +132,7 @@ Tool {
 2b. 协议邮箱和手机号用 make_contact.py 随机生成（禁止抄上一包）
 2c. versionCode=1，versionName=1.0.x（x 随机 1–9）
 3. 跑闸：品类/几何未占用、非原机近义、**无资讯/查询/科普阅读且原槽已换成厚动手页**、同一台代号≤2、三处中文名对齐；B 业务未改
-4. 把 user-intake 对照表发给用户。缺的等补齐
+4. 把 user-intake 对照表写入 `DELIVER/INTAKE.md` **并贴进回复**。表里还有「缺」：每一轮都重贴整表，点名还要用户补哪几项；禁止只写文件不提醒、禁止假装齐。缺的等补齐
 5. 齐了之后：place_brand.py 拷 icon（同时当 icon_logo）和 launch；seal_entry_url.py 只密封 **PROJECT_ROOT** 的 kGateUrl 与 kEntryUrl（无 pycryptodome 走脚本内 Java 回退，禁止 pip 死等）。keystore 用户已给或工程里已有 → 只写 keystore.properties，禁止再 keytool；没有才 make_keystore.py（CN=阿伟，O/L=用户公司名和地址，C=CN，别名和密码=签名名称）
 5b. 用户手动打包之前，把隐私政策发到 GitHub Pages：[privacy-pages.md](privacy-pages.md)。`publish_privacy.py --push` → `https://Lantern8688.github.io/{拼音首字母}.html`。slug 已占用则 rch2/rch3，禁止覆盖。没写权限就停，等用户把 `jiafu8877-ctrl` 加成 Lantern8688.github.io 的 Write
 6. 对照表齐、隐私已发：**停，请用户手动 `assembleOtherRelease`（R8）**。执行方禁止 `./gradlew assemble*` / `bundle*`

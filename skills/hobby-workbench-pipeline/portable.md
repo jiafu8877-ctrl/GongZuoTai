@@ -69,6 +69,7 @@ jiafu8877-ctrl/GongZuoTai
 
 - **keystore 已在工程里**，或用户给了 `.keystore` 路径 / 说「签名已经有了」→ 禁止 `keytool -genkey`。拷进 `app/`（若还在外面），写 `keystore.properties`。别名和密码默认 = 文件名去掉 `.keystore`，用户另说则用用户的。
 - **永远禁止** `./gradlew assemble*` / `bundle*`。对照表齐了请用户手动打 `assembleOtherRelease`。APK 出现后立刻按 [store-shots.md](store-shots.md) 自动截图、合成五张 1080×1920、写一句话和详情。没有 APK 不准做五图。
+- **对照表有缺必须提醒。** `DELIVER/INTAKE.md` 里只要还有「缺」，每一轮都把整表贴给用户，点名还要补哪几项。禁止只写文件、聊天里当齐了。见 [user-intake.md](user-intake.md)。
 - 隐私页拼音已占用（HTTP 非 404）→ `rch2.html` / `rch3.html`。禁止覆盖别人的 `rch.html`。
 - 品类在台账已有 → 禁止 append 第二条彩虹。
 

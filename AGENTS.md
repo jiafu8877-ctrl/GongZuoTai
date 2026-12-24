@@ -8,6 +8,7 @@
 4. 生成前 `python3 scripts/sync_ledger.py pull`。每套完毕必须把 `ledger/apps.json` push 回 **main**。
 5. B 面和协议模板在 `skills/hobby-workbench-pipeline/donor/` 与 `legal/`，不要再去某台电脑的 Downloads 里找 YJVehicle。
 6. **不要打包。** 对照表齐了请用户手动 assembleOtherRelease。APK 出现后自动截图、出五张 1080×1920 商店图、写一句话（≤15 字）和详情介绍。
+7. **对照表有缺必须提醒。** 每轮把 `DELIVER/INTAKE.md` 里还标「缺」的项贴出来，写清使用者要补什么。不准只写文件不说话。
 
 开工咒语（用户可贴）：
 
