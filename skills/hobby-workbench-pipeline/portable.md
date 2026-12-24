@@ -4,30 +4,17 @@
 
 换机器、换 AI、新开对话，只要 clone 了 GongZuoTai 并读本目录，就必须跑出同一套闸、同一套顺序、同一套禁止项。
 
-## 两个窗口（不要一个人既写又过）
+## 开工咒语（用户可贴给任何 AI）
 
-| 窗口 | 咒语 |
-|------|------|
-| 开发者 | 按 `SKILL.md` 跑。写应用。`REVIEW.md` 未通过不准出五图交给客户。 |
-| 审核员 | 按 [reviewer.md](reviewer.md) 跑。真机测、写返工单。不改产品代码。 |
-
-开发者咒语：
+本对话从第一句起就同时有开发者和审核员。写完自动测，不要让用户另开窗口。
 
 ```
 按 GongZuoTai 仓库 skills/hobby-workbench-pipeline 跑。
 先读 SKILL.md 和 portable.md。文件优先于任何聊天记忆。
-你是开发者，不是审核员。只改我点名的工程目录。
-写完后等审核窗口 DELIVER/REVIEW.md 写「通过」再出五图交给我。
+只改我点名的工程目录。
 ```
 
-审核员咒语（另开窗口）：
-
-```
-按 GongZuoTai 仓库 skills/hobby-workbench-pipeline/reviewer.md 跑。
-你是审核员，不是开发者。不要改产品功能代码。
-只测我点名的工程。真机点完写入 DELIVER/REVIEW.md。
-有问题打回开发者返工。只有「通过」才能交给客户。
-```
+审核员细则：[reviewer.md](reviewer.md)。`REVIEW.md` 未通过不准出五图交给客户。禁止请用户去开审核窗口。
 
 ## 文件优先（硬）
 
@@ -115,8 +102,8 @@ jiafu8877-ctrl/GongZuoTai
 - [ ] 没靠聊天记忆填公司名 / URL / 包名
 - [ ] 现成签名没被重新 keytool
 - [ ] 没有跑 assemble / bundle
-- [ ] 对照表齐后已送审核窗口；REVIEW.md 通过后才出五图
-- [ ] 开发者没有自批 REVIEW 通过
+- [ ] 对照表齐后已自动审核（没让用户另开窗口）；REVIEW.md 通过后才出五图
+- [ ] 没有实测证据就标 REVIEW 通过
 - [ ] listing 包名 = 冻结 applicationId
 - [ ] 五图跑完后才告知用户自行 assembleOtherRelease
 - [ ] 隐私 slug 冲突走了 2/3，没覆盖旧页
