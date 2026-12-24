@@ -1,10 +1,17 @@
-# 商店五图 + 介绍（对照表齐之后立刻做）
+# 商店五图 + 介绍（用户验收通过之后才做）
 
-**执行方禁止打商店包。** 不要跑 `assembleOtherRelease` / `assembleGoogleRelease` / `bundle*`。审核和截图用 `install_for_qa.py` 装 debug。  
-`DELIVER/REVIEW.md` 结论必须是「通过」（或「通过（附建议）」）。审核未过不准拍。  
-审核通过、对照表齐、隐私页已发、包名已冻结 → **立刻**截图、合成五张、写介绍。不要等用户打商店包，不要再问「要不要拍」。
+**执行方禁止打商店包。** 不要跑 `assembleOtherRelease` / `assembleGoogleRelease` / `bundle*`。审核用 `install_for_qa.py` 装 debug。  
 
-顺序只跟 [SKILL.md](SKILL.md) 第 6–7 步，本页是细则。
+闸（三道都过才能拍）：
+
+1. `DELIVER/REVIEW.md` 结论「通过」（或「通过（附建议）」）
+2. 对照表齐、隐私页已发、包名已冻结
+3. **用户本句明文验收通过**（「验收通过」「可以出商店图」「过了」）
+
+本对话审核过了 ≠ 可以出五图。用户没点头就拍 = 工作流失败。  
+INTAKE「五图」不是「已出」时，工程里旧的 `feature-*.png` 不算商店图，不准拿去交差。
+
+顺序只跟 [SKILL.md](SKILL.md) 第 7 步，本页是细则。
 
 ## 真机从哪来（硬）
 

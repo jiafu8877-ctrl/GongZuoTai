@@ -33,7 +33,7 @@
 
 ## 打包
 
-执行方永远不 assemble。身份改完、隐私页发完：`applicationId` 保持不变并写入 INTAKE 冻结值。先过 [reviewer.md](reviewer.md)（换店可只复测 Consent/我的/名称是否对上）。`REVIEW.md` 通过后再按 [store-shots.md](store-shots.md) **自动**重出五图 + 一句话 + 详情。五图跑完后告诉用户商店包自己打，不等打包。
+执行方永远不 assemble。身份改完、隐私页发完：`applicationId` 保持不变并写入 INTAKE 冻结值。先过 [reviewer.md](reviewer.md)（换店可只复测 Consent/我的/名称是否对上）。`REVIEW.md` 通过后 **等用户验收**，验收通过再按 [store-shots.md](store-shots.md) 重出五图 + 一句话 + 详情。五图跑完后告诉用户商店包自己打，不等打包。
 
 ## 台账
 
