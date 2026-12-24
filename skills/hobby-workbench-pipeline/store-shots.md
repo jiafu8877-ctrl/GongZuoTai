@@ -1,6 +1,8 @@
-# 商店五图 + 介绍（打包后必做）
+# 商店五图 + 介绍（用户打完包之后，执行方自动做）
 
-用户已经打好包就不要重打，直接用现成 APK 拍图。没打才 `assembleOtherRelease`。
+**执行方禁止打包。** 不要跑 `./gradlew assemble*` / `bundle*`。  
+对照表齐、隐私页已发 → 请用户手动 `assembleOtherRelease`（R8）。  
+用户说打完，或工程里出现 `**/app-other-release.apk` → **立刻自动**截图、合成五张、写介绍。不要再问「要不要拍」。
 
 ## 规格（锁死）
 
@@ -38,11 +40,11 @@
 
 每张标题必须对得上图里的界面。禁止空喊「专业」「智能」。禁止把应用名称写进标题。
 
-## 怎么做
+## 自动怎么做
 
-1. 装上架包（用户自打则用他的 APK）
-2. 同意 → 点通主路径 → `adb exec-out screencap -p` 五页
-3. `python3 scripts/compose_store_shots.py --out DELIVER --motif rainbow`（认彩虹）或 `--bg-top/--bg-bottom` 跟本包主色。禁止默认深蓝。
-4. 把 `store-listing.txt` 里的一句话、详细介绍给用户贴商店
+1. 找到用户打的 `app-other-release.apk`（常见 `app/build/outputs/apk/other/release/`），`adb install -r`
+2. 同意 → 点通主路径 → `adb exec-out screencap -p` 五页，落到 `DELIVER/store-screenshots/`
+3. `python3 $SKILL_ROOT/scripts/compose_store_shots.py --out DELIVER --motif <本品类>`（认彩虹用 `rainbow`）。禁止默认深蓝
+4. 写 `DELIVER/store-listing.txt`：一句话 ≤15 字 + 详细介绍，把两段原文给用户贴商店
 
 脚本在 [scripts/compose_store_shots.py](scripts/compose_store_shots.py)。

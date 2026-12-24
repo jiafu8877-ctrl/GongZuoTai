@@ -4,7 +4,7 @@
 Order (factory):
   1. Create a NEW Android project and write all A-side station code.
   2. Run this script so B / Consent / 我的四项 are copied in and wired.
-  3. Compile (assembleOtherDebug) and fix until it runs.
+  3. Wire until the user can pack it; do not run gradle.
 
 Does NOT clone YJVehicle as the app. A sources stay. B is overlaid and adapted.
 
@@ -375,14 +375,12 @@ Gradle namespace 锁死为 {B_NS}（JNI / R）。
 GameScreen → {a_ns}.ConsentActivity / {a_ns}.HubActivity。
 「我的」必须调用 {a_ns}.MineLegal.attach(this, menu)。
 
-下一步：
-  cd {project}
-  ./gradlew :app:assembleOtherDebug
+下一步：接上即可，不要 gradle 打包。用户手动 assembleOtherRelease 之后再截商店五图。
 """,
         encoding="utf-8",
     )
     print("OK wrote", note)
-    print("next: ./gradlew :app:assembleOtherDebug")
+    print("next: user packs manually; then store shots")
 
 
 if __name__ == "__main__":

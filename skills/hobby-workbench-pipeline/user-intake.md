@@ -2,7 +2,7 @@
 
 用户写软件前应给下面这些。**三工具、颜色、台、场景不要问用户**（执行方自己按品类想）。  
 **缺几项也先写 A 面代码并注入 B**，然后把对照表发给用户。  
-**表里还有「缺」时，不准：密封 URL、拷 icon/launch、生成签名、assembleOtherRelease。** 齐了才能做下一步。
+**表里还有「缺」时，不准：密封 URL、拷 icon/launch、生成签名、发隐私页、拍商店图。** 齐了才能做下一步。执行方**永远不打包**。
 
 ## 用户给（缺了就在对照表里标「缺」）
 
@@ -53,9 +53,8 @@ versionName    1.0.7    versionCode 1
 电话           1xxxxxxxxxx
 ```
 
-用户补齐后：拷图 → 密封两个 URL（只改本工程）→ 签名（已有文件就用，没有才 keytool）→ **发布隐私政策到 Lantern8688.github.io/{拼音首字母}.html**（占用则 2/3）→ 再 `assembleOtherRelease`。  
-用户说「打包不用你打 / 包我自己打了」→ **禁止 assemble**，等他打完再拍五图。  
-打完立刻按 [store-shots.md](store-shots.md) 出 **1080×1920 商店五图**（每张该页标题+副文+真机框）和 `DELIVER/store-listing.txt`（一句话短且精炼 ≤15 字；详细介绍商店正常篇幅，避开广告法违规词）。
+用户补齐后：拷图 → 密封两个 URL（只改本工程）→ 签名（已有文件就用，没有才 keytool）→ **发布隐私政策到 Lantern8688.github.io/{拼音首字母}.html**（占用则 2/3）→ **停，请用户手动打包**。  
+用户说打完或 APK 出现 → **立刻自动**按 [store-shots.md](store-shots.md) 截图，出 **1080×1920 商店五图**，并写 `DELIVER/store-listing.txt`（一句话 ≤15 字；详细介绍商店正常篇幅，避开广告法违规词）。禁止执行方 `./gradlew assemble*`。
 
 ## icon / launch
 

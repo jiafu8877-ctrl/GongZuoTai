@@ -29,9 +29,9 @@ python3 $SKILL_ROOT/scripts/inject_yjvehicle_b.py \
 
 - 「我的」接 `MineLegal.attach`
 - Consent 正文 + `assets/index.html` / `terms.txt` 用 `legal/` 模板 + `patch_legal_assets.py --from-template` 填本品类（禁止 split_rail，禁止观星原文）
-- `./gradlew :app:assembleOtherDebug` 必须过；再真机点通
+- 注入接上即可，**不要**跑 gradle。用户手动打包后再真机点通、自动拍五图
 - 用户补齐后：`place_brand.py`（icon 同时当 icon_logo）→ `seal_entry_url.py --gate-url … --entry-url …` → `make_keystore.py`（签名在 `app/`，CN=阿伟，C=CN）
-- 商店包 `assembleOtherRelease` + mapping.txt（对照表未齐不准打）
+- 商店包由用户手动 `assembleOtherRelease` + R8；对照表未齐不要请他打
 
 ## 1. 只复用的壳（可以相同思路，必须换皮）
 
@@ -137,7 +137,7 @@ data class Tool(
 
 ```
 python3 $FACTORY_ROOT/scripts/sync_ledger.py pull
-# …编码、真机、assembleRelease（用户禁止打包则跳过）…
+# …编码、用户手动打包、执行方自动五图…
 python3 $FACTORY_ROOT/scripts/sync_ledger.py append --json '{
   "batch_id": "...", "slot": "A",
   "desktop_name": "...", "home_title": "...",
@@ -154,5 +154,5 @@ python3 $FACTORY_ROOT/scripts/sync_ledger.py append --json '{
 ## 8. 一批并行时的隔离
 
 - 每个 slot 独立工程目录，禁止在同一 module 里靠 flavor 再产 7 个同壳（原机就是这样被看成一家人）
-- 图标、五图、mapping 分目录。打包后按 store-shots.md 出 1080×1920 商店图；一句话须说明这是什么工具（≤15 字）；详细介绍避开广告法违规词
+- 图标、五图、mapping 分目录。用户打完后按 store-shots.md **自动**出 1080×1920 商店图；一句话须说明这是什么工具（≤15 字）；详细介绍避开广告法违规词
 - 打完包在 `batch-spec.yaml` 的 `submit_week` 提醒用户，执行方不得自行同周交齐

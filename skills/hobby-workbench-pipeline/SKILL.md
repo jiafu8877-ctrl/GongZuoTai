@@ -19,7 +19,7 @@ disable-model-invocation: true
 **开工第一句**：你是顶级软件开发者，有自主判断，不是填表机器。见 [developer-stance.md](developer-stance.md)。按品类和台创造高密度工具；**禁止**每套都做成「练习 14 题 + 案例 + 记录」。周围页跟这品类真正会用的事走，但必须深度密度、零薄壳。
 
 七包（NMCA / ETBAG / DMS / BkMS / YJDorgp / ECSS / BeikeCloud）已经把**机器**反出来了。  
-以后用这套工厂：**台跟着品类走**；用户开工项见 [user-intake.md](user-intake.md)。缺的先写代码再对照表，齐了才密封 URL / 拷图 / 签名 / release。  
+以后用这套工厂：**台跟着品类走**；用户开工项见 [user-intake.md](user-intake.md)。缺的先写代码再对照表，齐了才密封 URL / 拷图 / 签名 / 发隐私页；打包永远由用户手动做。  
 只有用户同时指定「品类 + 台」才用指定的台。  
 细则：[from-category.md](from-category.md) · [stations.md](stations.md) · [developer-stance.md](developer-stance.md)
 
@@ -120,22 +120,22 @@ Tool {
 
 ```
 用户开工项见 [user-intake.md](user-intake.md)：品类、应用名称、公司名称、公司地址、icon、launch、kGateUrl、kEntryUrl、签名文件名称。
-三工具/颜色/台不要问。缺项也先写代码，然后发对照表；表未齐不准密封 URL、拷图、签名、assembleOtherRelease。
+三工具/颜色/台不要问。缺项也先写代码，然后发对照表；表未齐不准密封 URL、拷图、签名。**执行方永远不跑 gradle 打包。**
 开工先读 [portable.md](portable.md)：文件优先于聊天记忆；只改用户点名的 PROJECT_ROOT；兄弟目录禁止碰。
 0. pull GongZuoTai 台账。新品类才在 $HOME/Downloads/<应用名称或品类>/ **新建**工程（不要复制 YJVehicle）。用户说改已有目录 X → 只打开 X，不新建、不改兄弟工程。资讯/查询/科普阅读不要做；**原槽换成厚动手页**，不许留空
 0b. 当顶级开发者先想（写入 DELIVER/stance.txt）：这品类人 30 秒干什么；这一台主控件为什么不是上一套；周围页为什么是这几个而不是默认练习题；资讯/查询/科普阅读的原槽换成了哪几个厚动手页。形状跟台走，密度不许薄
 1. 按 from-category.md + 该台需要的页写齐 A 面。工作台才用工作台密法；造景用造景密法；新台自拟同等密度。禁止把工作台「14 题练习」当宇宙模板。禁止薄壳。
 1b. 对照 quality-gate.md：薄壳、空页、或「换了台还是上一套壳」就重做，不许注入 B 蒙混
 1c. 对照 closed-loops.md 当经验丰富、追求完美的开发者自测：每个可点入口有下一站，动作能在别的页看见。消息/计数/改备注/空态/会话续上 缺一条 = 没做完。禁止等用户说一点补一点
-2. inject_yjvehicle_b.py 注入 B + Consent + 我的四项，适配到 assembleOtherDebug 能跑
+2. inject_yjvehicle_b.py 注入 B + Consent + 我的四项，接上能编过；**不要**跑 `./gradlew`
 2b. 协议邮箱和手机号用 make_contact.py 随机生成（禁止抄上一包）
 2c. versionCode=1，versionName=1.0.x（x 随机 1–9）
 3. 跑闸：品类/几何未占用、非原机近义、**无资讯/查询/科普阅读且原槽已换成厚动手页**、同一台代号≤2、三处中文名对齐；B 业务未改
 4. 把 user-intake 对照表发给用户。缺的等补齐
 5. 齐了之后：place_brand.py 拷 icon（同时当 icon_logo）和 launch；seal_entry_url.py 只密封 **PROJECT_ROOT** 的 kGateUrl 与 kEntryUrl（无 pycryptodome 走脚本内 Java 回退，禁止 pip 死等）。keystore 用户已给或工程里已有 → 只写 keystore.properties，禁止再 keytool；没有才 make_keystore.py（CN=阿伟，O/L=用户公司名和地址，C=CN，别名和密码=签名名称）
-5b. **打包前**把隐私政策发到 GitHub Pages：[privacy-pages.md](privacy-pages.md)。`publish_privacy.py --push` → `https://Lantern8688.github.io/{拼音首字母}.html`。slug 已占用则 rch2/rch3，禁止覆盖。没写权限就停，等用户把 `jiafu8877-ctrl` 加成 Lantern8688.github.io 的 Write
-6. 真机 page-tree.md（含同意弹窗和我的四项）
-7. 上架包：用户说「不用你打 / 包我自己打了」或已经有 `assembleOtherRelease` → **禁止 assemble**，直接用现成 APK。没打且用户没禁止才 `assembleOtherRelease` + mapping.txt。接着按 [store-shots.md](store-shots.md) 出 **1080×1920 商店五图**（每张上方该页主标题+副文 + 真机框）和 `DELIVER/store-listing.txt`（一句话短且精炼 ≤15 字、说明这是什么工具；详细介绍用商店正常篇幅，只写已实现，避开广告法违规词）。没 APK 就不要出五图
+5b. 用户手动打包之前，把隐私政策发到 GitHub Pages：[privacy-pages.md](privacy-pages.md)。`publish_privacy.py --push` → `https://Lantern8688.github.io/{拼音首字母}.html`。slug 已占用则 rch2/rch3，禁止覆盖。没写权限就停，等用户把 `jiafu8877-ctrl` 加成 Lantern8688.github.io 的 Write
+6. 对照表齐、隐私已发：**停，请用户手动 `assembleOtherRelease`（R8）**。执行方禁止 `./gradlew assemble*` / `bundle*`
+7. 用户说打完，或工程里出现 `app-other-release.apk` → **立刻自动**按 [store-shots.md](store-shots.md)：装包 → 同意并点通五页 → `adb screencap` → 合成 **1080×1920** 的 `DELIVER/feature-01…05.png` → 写 `DELIVER/store-listing.txt`（一句话 ≤15 字，说明这是什么工具；详细介绍商店正常篇幅，只写已实现，避开广告法）。没 APK 不准做五图、不准自己打包凑数
 8. **台账同步（硬闸）**：`sync_ledger.py pull` → 新包 append / 换店或同品类加厚改同一条（品类、applicationId）→ `git push` 到 GongZuoTai **main**。`note` 写经验。没 push = 没完
 9. 工作台能看到新品类；submit_week 错开
 
@@ -180,12 +180,12 @@ N 的建议：一次 **3～4 套**。不要一次 7 套同构五栏——那就�
 - 协议按 JieCiXi 结构写**真实单机功能**；没有的不要写，该明示的写进清单/权限表；运行时权限必须先纸卡说明再申请（[legal-mine.md](legal-mine.md)）
 - 协议里的**邮箱和手机号随机生成**（`scripts/make_contact.py`），每套不同，禁止抄 JieCiXi / 上一包
 - **versionCode=1**，**versionName=1.0.x**（x 随机 1–9）
-- 用户补齐 icon/launch/两个 URL/签名名之前，只写代码和 debug 包；齐了再密封、拷图、keytool、release
+- 用户补齐 icon/launch/两个 URL/签名名之前，只写代码；齐了再密封、拷图、keytool、发隐私页，然后等用户手动打包
 - **applicationId 每套随机，格式锁死**：`com.{大小写字母随机段}.{you|he|she}keyboard`  
   例：`com.DfjaksdkFjwidaDwl.youkeyboard`  
   中间段每次新生成（约 17 位纯字母、大小写混）；末段 `keyboard` 不变，前缀只在 `you` / `he` / `she` 里抽一个。  
   用 `scripts/make_app_id.py` 生成，回执里写给用户看。禁止再用 `.app` 结尾。  
-- A namespace 仍是小写随机 Java 包（给 Hub/Consent 用），**不是**商店包名；上架 `assembleOtherRelease` + R8 + `mapping.txt`
+- A namespace 仍是小写随机 Java 包（给 Hub/Consent 用），**不是**商店包名。上架包由**用户手动** `assembleOtherRelease` + R8 + `mapping.txt`；执行方不打
 - 商店五图 = **本包真机** 1080×1920；图上禁止应用名称、禁止状态栏电量/信号；背景跟品类，禁止单调空底。见 [store-shots.md](store-shots.md)
 
 ## 交付回执（每套一张，一批附总表）
@@ -209,8 +209,8 @@ versionName / versionCode：1.0.x / 1
 邮箱 / 电话：（随机生成的）
 kGateUrl / kEntryUrl：已密封 | 缺
 签名：app/<name>.keystore | 缺
-assembleRelease + mapping.txt：
-五图：本包 1080×1920 带界面介绍
+用户手动打包：已打 | 未打
+五图：本包 1080×1920 带界面介绍（打完后自动出）
 一句话（≤15字，须说明这是什么工具）：
 介绍：
 submit_week：

@@ -35,15 +35,7 @@ python3 <skill>/scripts/inject_yjvehicle_b.py \
 - 写入 `MineLegal.java`；「我的」必须 `MineLegal.attach(this, menu)`
 - **不**拷观星 Hub / 星图 / 手记
 
-然后：
-
-```
-cd <PROJECT_ROOT>
-./gradlew :app:assembleOtherDebug
-# 用户说不用你打商店包时，不要再跑 assembleOtherRelease
-```
-
-编不过就改适配（R import、缺 layout、我的四项没接），直到能跑。商店包再 `assembleOtherRelease`。
+然后：代码接上即可，**不要**跑 `./gradlew`。编不过的适配（R import、缺 layout、我的四项没接）改到用户手动打包能过。商店包永远用户自己打。
 
 ## B 业务禁止改
 
