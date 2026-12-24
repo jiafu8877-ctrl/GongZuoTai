@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T05:34:00+08:00",
+  "updated_at": "2026-12-24T20:55:00+08:00",
   "source": "canvas-factory-ledger",
   "forbidden_geometry": [
     "scale_compare",
@@ -180,7 +180,7 @@
       "generated_at": "2026-12-24",
       "submit_week": "2026-W01",
       "application_id": "com.VYElBSeacbBpUstpU.shekeyboard",
-      "note": "品类彩虹已占。blend 配比台（拖缝锁整条）。vivo 认彩虹 rch.html / 小米 CAST cast.html。签名 caihong + caihongmi。工程 /Users/mac/Downloads/彩虹配比台。经验：商店图禁应用名禁状态栏；换店只改身份不重做A；14题不是宇宙模板。"
+      "note": "品类彩虹已占。CAST 原包 /Users/mac/Downloads/彩虹配比台（不要改）。彩虹配比台2 /Users/mac/Downloads/彩虹配比台2 是工作流加厚包 applicationId com.ZNoDtcdUMbJQHHkSp.youkeyboard。替换：资讯→方案墙，查询→配方套用库，14题科普→对照台拖缝。经验：商店图禁应用名禁状态栏；换店只改身份不重做A；14题不是宇宙模板。"
     }
   ]
 }
