@@ -5,6 +5,8 @@ description: >-
   Portable: files in GongZuoTai beat chat memory; same gates on any machine
   or AI. User may give 品类, 应用名称, 公司, 地址, icon, launch, kGateUrl, kEntryUrl,
   and signing name; missing items get a gap table after code is written.
+  A second AI window is the reviewer: it tests the developer build, writes
+  DELIVER/REVIEW.md, and sends bugs back; only a pass may go to the customer.
   Station follows the category unless named. New Android project each run;
   write A-side first, then inject YJVehicle B-side + court_sheet consent
   + Mine legal four. Never clone YJVehicle as the app. Not thin shells.
@@ -42,7 +44,8 @@ B 面 + 法律壳：[b-side.md](b-side.md) · [legal-mine.md](legal-mine.md)（�
 开工表：[user-intake.md](user-intake.md) · [batch-spec.yaml](batch-spec.yaml) · [input-template.md](input-template.md) · [category-bank.md](category-bank.md)  
 可移植冷启动：[portable.md](portable.md)  
 编码：[generate-recipe.md](generate-recipe.md) · [improve-backlog.md](improve-backlog.md)  
-闭环 / 功能密度 / 开发者自测：[closed-loops.md](closed-loops.md)（**不等用户挑**；上一套的断环是下一套地板）
+闭环 / 功能密度 / 开发者自测：[closed-loops.md](closed-loops.md)（**不等用户挑**；上一套的断环是下一套地板）  
+**审核员（另一窗口）**：[reviewer.md](reviewer.md)。开发者写完 ≠ 交给客户。必须审核真机排查，不通过打回返工；`DELIVER/REVIEW.md` 结论「通过」才能出五图交给客户。
 
 **GitHub 工作台（固定仓库）**：<https://github.com/jiafu8877-ctrl/GongZuoTai>  
 本地根目录 = [portable.md](portable.md) 的 `FACTORY_ROOT`（有 `ledger/apps.json` 的 clone，禁止写死某台机器的 `/Users/某用户/...`）。  
@@ -136,13 +139,14 @@ Tool {
 3. 跑闸：品类/几何未占用、非原机近义、**无资讯/查询/科普阅读且原槽已换成厚动手页**、同一台代号≤2、三处中文名对齐；B 业务未改
 4. 把 user-intake 对照表写入 `DELIVER/INTAKE.md` **并贴进回复**。表里还有「缺」：每一轮都重贴整表，点名还要用户补哪几项；禁止只写文件不提醒、禁止假装齐。缺的等补齐
 5. 齐了之后：place_brand.py 拷 icon（同时当 icon_logo）和 launch；seal_entry_url.py 只密封 **PROJECT_ROOT** 的 kGateUrl 与 kEntryUrl（无 pycryptodome 走脚本内 Java 回退，禁止 pip 死等）。keystore 用户已给或工程里已有 → 只写 keystore.properties，禁止再 keytool；没有才 make_keystore.py（CN=阿伟，O/L=用户公司名和地址，C=CN，别名和密码=签名名称）
-5b. 截图之前把隐私政策发到 GitHub Pages：[privacy-pages.md](privacy-pages.md)。`publish_privacy.py --push` → `https://Lantern8688.github.io/{拼音首字母}.html`。slug 已占用则 rch2/rch3，禁止覆盖。没写权限就停，等用户把 `jiafu8877-ctrl` 加成 Lantern8688.github.io 的 Write
-6. 对照表齐、隐私已发：**冻结** gradle `applicationId` 写入 INTAKE。立刻按 [store-shots.md](store-shots.md) 截图：真机已装本包就拍；没装请用户用 Android Studio Run 装上。**不要**把 `assembleOtherRelease` 当成截图前置闸，不要等用户打商店包。执行方禁止 `./gradlew assemble*` / `bundle*`。uiautomator 点五页 → 合成 **1080×1920** → 写 `store-listing.txt`（一句话 ≤15 字；详情避开广告法；listing 包名 = 冻结 applicationId）
+5b. 审核之前把隐私政策发到 GitHub Pages：[privacy-pages.md](privacy-pages.md)。`publish_privacy.py --push` → `https://Lantern8688.github.io/{拼音首字母}.html`。slug 已占用则 rch2/rch3，禁止覆盖。没写权限就停，等用户把 `jiafu8877-ctrl` 加成 Lantern8688.github.io 的 Write
+5c. **审核闸（硬）**：开发者到此停下，请用户**另开一个 AI 窗口**贴 [reviewer.md](reviewer.md) 里的审核咒语，工程路径写死。审核员真机点测，写入 `DELIVER/REVIEW.md`。P0/P1（及应改 P2）→ 结论「返工」，开发者改产物后标「待复测」再测。开发者不准自己把 REVIEW 改成通过。INTAKE「审核」不是通过 → **不准截图、不准向客户说做完**
+6. 审核结论「通过」之后：**冻结** gradle `applicationId` 写入 INTAKE。立刻按 [store-shots.md](store-shots.md) 截图：真机已装本包就拍；没装请用户用 Android Studio Run 装上。**不要**把 `assembleOtherRelease` 当成截图前置闸。执行方禁止 `./gradlew assemble*` / `bundle*`。uiautomator 点五页 → 合成 **1080×1920** → 写 `store-listing.txt`（一句话 ≤15 字；详情避开广告法；listing 包名 = 冻结 applicationId）
 7. 五图和介绍出完后：告诉用户商店包请他自己打 `assembleOtherRelease`（R8），附工程路径和命令作备忘。**不等他打完、不把打包当流程闸。** 执行方不打
 8. **台账同步（硬闸）**：`sync_ledger.py pull` → 新包 append / 换店或同品类加厚改同一条（品类、applicationId）→ `git push` 到 GongZuoTai **main**。`note` 写经验。没 push = 没完
 9. 工作台能看到新品类；submit_week 错开
 
-换店（用户说「我要做小米」）：不要走 0–6 重做。按 [store-port.md](store-port.md) 只换名称/公司/URL/品牌图/签名（已有 keystore 禁止再 keytool）。不要改 applicationId。**换完同样同步台账**（改同一条，不要新增品类）。
+换店（用户说「我要做小米」）：不要走 0–5c 重做 A。按 [store-port.md](store-port.md) 只换名称/公司/URL/品牌图/签名（已有 keystore 禁止再 keytool）。不要改 applicationId。身份改完仍要过审核再出五图。**换完同样同步台账**（改同一条，不要新增品类）。
 ```
 
 ## GitHub 工作台
@@ -204,7 +208,7 @@ IA / geometry / 三工具 / 画布隐喻
 邮箱 / 电话
 kGateUrl / kEntryUrl：已密封 | 缺
 签名：app/<name>.keystore | 缺
-隐私公开页 / 冻结包名 / 五图 / 一句话 / 介绍（商店包用户自打，不挡流程）
+隐私公开页 / 冻结包名 / 审核（REVIEW.md 通过） / 五图 / 一句话 / 介绍（商店包用户自打，不挡流程）
 条款36门：已勾 | 缺
 submit_week
 ```

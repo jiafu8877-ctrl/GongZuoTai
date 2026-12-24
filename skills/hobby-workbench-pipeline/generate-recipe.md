@@ -29,7 +29,7 @@ python3 $SKILL_ROOT/scripts/inject_yjvehicle_b.py \
 
 - 「我的」接 `MineLegal.attach`
 - Consent 正文 + `assets/index.html` / `terms.txt` 用 `legal/` 模板 + `patch_legal_assets.py --from-template` 填本品类（禁止 split_rail，禁止观星原文）
-- 注入接上即可，**不要**跑 gradle。对照表齐后真机点通、自动拍五图；商店包用户自己打
+- 注入接上即可，**不要**跑 gradle。对照表齐后送审核窗口（[reviewer.md](reviewer.md)）；`REVIEW.md` 通过后才拍五图。商店包用户自己打
 - 用户补齐后：`place_brand.py`（icon 同时当 icon_logo）→ `seal_entry_url.py --gate-url … --entry-url …` → 已有 keystore 只写 `keystore.properties`，没有才 `make_keystore.py`（签名在 `app/`，CN=阿伟，C=CN）
 - 商店包由用户手动 `assembleOtherRelease` + R8，**截图跑完后再告知**，不挡五图。对照表未齐不要拍商店图。顺序只跟 [SKILL.md](SKILL.md) 0–9。
 
