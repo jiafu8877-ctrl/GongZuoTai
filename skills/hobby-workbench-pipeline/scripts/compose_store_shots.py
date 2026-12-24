@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Compose 1080×1920 store shots.
 
+构图锁死（对标商店营销图）：上介绍、中真机框、本品类场景底。
 硬规则：
-- 图上标题/副文禁止出现应用名称
+- 图上标题/副文/角标禁止出现应用名称
 - 裁掉状态栏（时间、电量、信号）和底部横条
-- 背景跟本品类，禁止单调纯色/通用深蓝
+- 背景跟本品类，禁止空底/通用深蓝
 """
 from __future__ import annotations
 
@@ -33,13 +34,6 @@ def font(size: int, index: int = 0) -> ImageFont.FreeTypeFont:
         return ImageFont.truetype(FONT, size=size)
 
 
-def parse_color(s: str) -> tuple[int, int, int]:
-    s = s.strip().lstrip("#")
-    if len(s) == 6:
-        return int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16)
-    raise SystemExit(f"bad color {s}")
-
-
 def lerp(a: tuple[int, int, int], b: tuple[int, int, int], t: float) -> tuple[int, int, int]:
     t = max(0.0, min(1.0, t))
     return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))  # type: ignore[return-value]
@@ -55,12 +49,12 @@ def vgrad(top: tuple[int, int, int], bot: tuple[int, int, int]) -> Image.Image:
     return im
 
 
-def strip_chrome(src: Image.Image, hide_app_header: bool) -> Image.Image:
-    """Cut MIUI status bar + home indicator. Home shot also cuts the app-name header."""
+def strip_chrome(src: Image.Image, crop_top: float) -> Image.Image:
+    """Cut MIUI status bar + home indicator. Optional extra top crop for app-name headers."""
     src = src.convert("RGB")
     w, h = src.size
-    top = int(h * (0.118 if hide_app_header else 0.048))
-    bot = h  # keep tab bar; home indicator is already thin
+    top = int(h * crop_top)
+    bot = h - int(h * 0.016)
     if bot - top < 200:
         return src
     return src.crop((0, top, w, bot))
@@ -77,41 +71,46 @@ def rounded(im: Image.Image, r: int) -> Image.Image:
 
 
 def fit_phone(src: Image.Image, box_w: int, box_h: int) -> Image.Image:
-    """Contain the whole UI so bottom tabs are not sliced off."""
+    """Scale the whole UI into the phone. Do not slice tabs or side labels."""
     sw, sh = src.size
     scale = min(box_w / sw, box_h / sh)
     nw, nh = max(1, int(sw * scale)), max(1, int(sh * scale))
     src = src.resize((nw, nh), Image.Resampling.LANCZOS)
-    canvas = Image.new("RGB", (box_w, box_h), (231, 241, 250))
+    sample = src.getpixel((2, 2))
+    bg = sample[:3] if isinstance(sample, tuple) else (231, 241, 250)
+    canvas = Image.new("RGB", (box_w, box_h), bg)
     canvas.paste(src, ((box_w - nw) // 2, (box_h - nh) // 2))
     return canvas
 
 
 def rainbow_world() -> Image.Image:
-    """雨后世界：青空、两侧虹带、远山、暖地，不是空底。"""
-    sky = vgrad((88, 168, 214), (255, 236, 196))
+    """雨后世界：上半留青空给标题，虹带围着真机框，禁止空底。"""
+    sky = vgrad((118, 186, 226), (255, 238, 204))
     layer = sky.convert("RGBA")
     draw = ImageDraw.Draw(layer, "RGBA")
 
-    # 太阳
-    draw.ellipse((820, 40, 980, 200), fill=(255, 214, 120, 70))
-    draw.ellipse((850, 70, 950, 170), fill=(255, 236, 170, 160))
+    # 太阳偏上右，避开标题正中
+    draw.ellipse((860, 24, 1040, 204), fill=(255, 214, 120, 55))
+    draw.ellipse((890, 54, 1010, 174), fill=(255, 236, 170, 140))
 
-    # 两侧竖虹（装饰框）
-    for i, col in enumerate(RAINBOW):
-        x0 = 18 + i * 9
-        draw.rounded_rectangle((x0, 220, x0 + 8, H - 90), radius=4, fill=col + (200,))
-        x1 = W - 26 - i * 9
-        draw.rounded_rectangle((x1, 220, x1 + 8, H - 90), radius=4, fill=col + (200,))
+    # 淡圈（对应深色应用里的涟漪，改成雨后光晕）
+    for r in (220, 340, 460, 580):
+        draw.ellipse((540 - r, 980 - r, 540 + r, 980 + r), outline=(255, 255, 255, 38), width=3)
 
-    # 大虹：横跨上半，给标题卡让位
-    cx, cy, r0 = W // 2, 430, 520
-    band = 22
+    # 大虹围着手机，不压标题区
+    cx, cy, r0 = W // 2, 980, 620
+    band = 26
     for i, col in enumerate(RAINBOW):
         r = r0 - i * band
-        draw.arc((cx - r, cy - r, cx + r, cy + r), 200, 340, fill=col + (155,), width=band - 3)
+        draw.arc((cx - r, cy - r, cx + r, cy + r), 198, 342, fill=col + (170,), width=band - 4)
 
-    # 远山
+    # 两侧竖虹
+    for i, col in enumerate(RAINBOW):
+        x0 = 10 + i * 8
+        draw.rounded_rectangle((x0, 280, x0 + 7, H - 70), radius=3, fill=col + (170,))
+        x1 = W - 17 - i * 8
+        draw.rounded_rectangle((x1, 280, x1 + 7, H - 70), radius=3, fill=col + (170,))
+
     hill = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     hd = ImageDraw.Draw(hill)
     hd.polygon(
@@ -128,7 +127,6 @@ def rainbow_world() -> Image.Image:
     )
     layer = Image.alpha_composite(layer, hill)
 
-    # 光斑
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
     gd.ellipse((-80, 860, 280, 1280), fill=(255, 255, 255, 35))
@@ -138,30 +136,41 @@ def rainbow_world() -> Image.Image:
     return layer.convert("RGB")
 
 
-def title_card(base: Image.Image, title: str, sub: str) -> Image.Image:
-    """标题做卡片，不要白边描字。禁止应用名。"""
-    card_w, card_h = 920, 168
-    x, y = (W - card_w) // 2, 36
-    card = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(card)
-    d.rounded_rectangle((x, y, x + card_w, y + card_h), radius=28, fill=(255, 251, 247, 230))
-    # 虹色彩条压在卡片顶
-    strip_h = 8
-    for i, col in enumerate(RAINBOW):
-        x0 = x + int(card_w * i / 7)
-        x1 = x + int(card_w * (i + 1) / 7)
-        d.rectangle((x0, y, x1, y + strip_h), fill=col + (255,))
-
+def paint_intro(base: Image.Image, title: str, sub: str) -> Image.Image:
+    """上介绍：大标题 + 副文，浮在场景底上。禁止应用名，禁止白边描字。"""
+    layer = base.convert("RGBA")
+    d = ImageDraw.Draw(layer)
     try:
-        title_f = font(52, 8)
+        title_f = font(58, 8)
     except OSError:
-        title_f = font(52, 1)
-    sub_f = font(26, 0)
+        title_f = font(58, 1)
+    sub_f = font(28, 0)
+
+    # 七色点，代替带应用名的角标
+    dots_y = 48
+    gap = 22
+    total = 7 * gap
+    x0 = (W - total) // 2 + 6
+    for i, col in enumerate(RAINBOW):
+        x = x0 + i * gap
+        d.ellipse((x, dots_y, x + 12, dots_y + 12), fill=col + (255,))
+
     tw = d.textlength(title, font=title_f)
     sw = d.textlength(sub, font=sub_f)
-    d.text(((W - tw) / 2, y + 36), title, fill=(36, 48, 68), font=title_f)
-    d.text(((W - sw) / 2, y + 108), sub, fill=(226, 75, 59), font=sub_f)
-    return Image.alpha_composite(base.convert("RGBA"), card).convert("RGB")
+    tx, ty = (W - tw) / 2, 78
+    sx, sy = (W - sw) / 2, 156
+
+    # 轻阴影，保证压在天空上也能读，不是描边字
+    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shadow)
+    sd.text((tx, ty + 2), title, fill=(36, 64, 92, 50), font=title_f)
+    sd.text((sx, sy + 1), sub, fill=(36, 64, 92, 40), font=sub_f)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(4))
+    layer = Image.alpha_composite(layer, shadow)
+    d = ImageDraw.Draw(layer)
+    d.text((tx, ty), title, fill=(28, 42, 62, 255), font=title_f)
+    d.text((sx, sy), sub, fill=(214, 72, 58, 255), font=sub_f)
+    return layer.convert("RGB")
 
 
 def compose(
@@ -169,39 +178,55 @@ def compose(
     title: str,
     sub: str,
     dest: Path,
-    hide_app_header: bool,
+    crop_top: float,
 ) -> None:
-    canvas = title_card(rainbow_world(), title, sub)
-    pad_x = 88
-    top = 228
-    bot = 56
-    frame_w = W - pad_x * 2
-    frame_h = H - top - bot
-    radius = 48
-    inner_w, inner_h = frame_w - 14, frame_h - 14
-    phone = strip_chrome(Image.open(shot), hide_app_header)
-    phone = fit_phone(phone, inner_w, inner_h)
-    if phone.size != (inner_w, inner_h):
-        phone = phone.resize((inner_w, inner_h), Image.Resampling.LANCZOS)
-    phone = rounded(phone, radius - 6)
+    canvas = paint_intro(rainbow_world(), title, sub)
+
+    # 真机框跟裁过系统栏的画面同比例，避免左右被切
+    bezel = 16
+    raw = strip_chrome(Image.open(shot), crop_top)
+    sw, sh = raw.size
+    max_w, max_h = 760, 1600
+    scale = min(max_w / sw, max_h / sh)
+    inner_w, inner_h = max(1, int(sw * scale)), max(1, int(sh * scale))
+    frame_w, frame_h = inner_w + bezel * 2, inner_h + bezel * 2
+    pad_x = (W - frame_w) // 2
+    top = 232
+    radius = 56
+
+    phone = fit_phone(raw, inner_w, inner_h)
+    phone = rounded(phone, radius - 10)
 
     base = canvas.convert("RGBA")
-    shadow = Image.new("RGBA", (frame_w + 48, frame_h + 48), (0, 0, 0, 0))
+    shadow = Image.new("RGBA", (frame_w + 60, frame_h + 60), (0, 0, 0, 0))
     ImageDraw.Draw(shadow).rounded_rectangle(
-        (18, 22, frame_w + 18, frame_h + 18), radius=radius, fill=(40, 70, 90, 70)
+        (20, 26, frame_w + 20, frame_h + 20), radius=radius, fill=(40, 70, 90, 80)
     )
-    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
-    base.alpha_composite(shadow, (pad_x - 18, top - 8))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(22))
+    base.alpha_composite(shadow, (pad_x - 20, top - 10))
 
     shell = Image.new("RGBA", (frame_w, frame_h), (0, 0, 0, 0))
     ImageDraw.Draw(shell).rounded_rectangle(
         (0, 0, frame_w - 1, frame_h - 1), radius=radius, fill=(255, 251, 247, 255)
     )
+    # 细一圈珊瑚边，贴合本品类主色
+    ImageDraw.Draw(shell).rounded_rectangle(
+        (2, 2, frame_w - 3, frame_h - 3), radius=radius - 2, outline=(226, 90, 70, 70), width=3
+    )
     base.alpha_composite(shell, (pad_x, top))
-    base.alpha_composite(phone, (pad_x + 7, top + 7))
+    base.alpha_composite(phone, (pad_x + bezel, top + bezel))
     dest.parent.mkdir(parents=True, exist_ok=True)
     base.convert("RGB").save(dest, "PNG", optimize=True)
-    print("wrote", dest)
+    print("wrote", dest, dest.stat().st_size)
+
+
+def crop_for(path: Path, index: int) -> float:
+    name = path.name.lower()
+    if index == 1 or "home" in name:
+        return 210 / 1600  # 裁到芯片行上沿，去掉应用名顶栏、保住主虹分段
+    if "mine" in name:
+        return 0.145  # 我的资料卡里有应用名，裁掉称呼行
+    return 0.050
 
 
 def main() -> None:
@@ -222,9 +247,7 @@ def main() -> None:
                 raise SystemExit(f"store shot copy must not include app name: {b!r} in {t!r}/{u!r}")
     out = Path(args.out)
     for i, (s, t, u) in enumerate(zip(args.shot, args.title, args.sub), 1):
-        hide = i == 1 or "home" in Path(s).name.lower()
-        # 我的页顶上也有应用名，同样裁掉状态栏即可；名称在资料卡里，换第五张用记录/对照避免应用名
-        compose(Path(s), t, u, out / f"feature-{i:02d}.png", hide_app_header=hide)
+        compose(Path(s), t, u, out / f"feature-{i:02d}.png", crop_for(Path(s), i))
 
 
 if __name__ == "__main__":
