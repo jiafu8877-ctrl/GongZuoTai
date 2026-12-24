@@ -405,7 +405,12 @@ def scene_rainbow(index: int) -> tuple[Image.Image, dict]:
             overlay.ellipse((x, y, x + r, y + r), fill=(255, 236, 200, rng.randint(90, 180)))
 
     rgb = grain(sky.convert("RGB"), 12, 0.035)
-    ink = {"title": v["title"], "sub": v["sub"], "shadow": (0, 0, 0, 70) if v["dusk"] else (36, 64, 92, 55)}
+    ink = {
+        "title": v["title"],
+        "sub": v["sub"],
+        "shadow": (0, 0, 0, 70) if v["dusk"] else (36, 64, 92, 55),
+        "bar": RAINBOW,
+    }
     return rgb, ink
 
 
@@ -439,7 +444,12 @@ def scene_night(index: int) -> tuple[Image.Image, dict]:
         wd.arc((80, y, W - 80, y + 80), 0, 180, fill=(90, 170, 200, a), width=3)
     sky = Image.alpha_composite(sky, water.filter(ImageFilter.GaussianBlur(2)))
     rgb = grain(sky.convert("RGB"), 10, 0.04)
-    return rgb, {"title": (236, 242, 255), "sub": (140, 200, 220), "shadow": (0, 0, 0, 80)}
+    return rgb, {
+        "title": (236, 242, 255),
+        "sub": (140, 200, 220),
+        "shadow": (0, 0, 0, 80),
+        "bar": [(236, 242, 255), (140, 200, 220), (180, 210, 255), (90, 170, 200)],
+    }
 
 
 def scene_water(index: int) -> tuple[Image.Image, dict]:
@@ -465,6 +475,7 @@ def scene_water(index: int) -> tuple[Image.Image, dict]:
         "title": (255, 246, 232) if dusk else (24, 48, 72),
         "sub": (255, 196, 150) if dusk else (36, 110, 140),
         "shadow": (0, 0, 0, 70),
+        "bar": [(40, 110, 140), (96, 168, 214), (186, 92, 58), (255, 214, 160)],
     }
 
 
@@ -480,7 +491,12 @@ def scene_wood(index: int) -> tuple[Image.Image, dict]:
         d.line((0, y, W, y + off), fill=col, width=2)
     d.ellipse((860, 80, 1040, 260), fill=(255, 186, 90, 40))
     rgb = grain(sky.convert("RGB"), 18, 0.08)
-    return rgb, {"title": (255, 236, 214), "sub": (232, 176, 120), "shadow": (0, 0, 0, 90)}
+    return rgb, {
+        "title": (255, 236, 214),
+        "sub": (232, 176, 120),
+        "shadow": (0, 0, 0, 90),
+        "bar": [(196, 140, 80), (120, 78, 48), (64, 40, 28), (232, 176, 120)],
+    }
 
 
 def scene_pitch(index: int) -> tuple[Image.Image, dict]:
@@ -514,12 +530,13 @@ def scene_pitch(index: int) -> tuple[Image.Image, dict]:
     grass = grass.filter(ImageFilter.GaussianBlur(1))
     sky = Image.alpha_composite(sky, grass)
     rgb = grain(sky.convert("RGB"), 14, 0.05)
+    pitch_bar = [(46, 122, 62), (196, 92, 24), (244, 247, 238), (232, 176, 90)]
     inks = [
-        {"title": (32, 42, 28), "sub": (196, 92, 24), "shadow": (40, 30, 20, 50)},
-        {"title": (24, 40, 28), "sub": (196, 92, 24), "shadow": (20, 40, 20, 50)},
-        {"title": (28, 36, 32), "sub": (180, 80, 28), "shadow": (20, 20, 20, 50)},
-        {"title": (255, 236, 214), "sub": (255, 186, 120), "shadow": (20, 10, 0, 80)},
-        {"title": (236, 244, 220), "sub": (232, 176, 90), "shadow": (0, 0, 0, 90)},
+        {"title": (32, 42, 28), "sub": (196, 92, 24), "shadow": (40, 30, 20, 50), "bar": pitch_bar},
+        {"title": (24, 40, 28), "sub": (196, 92, 24), "shadow": (20, 40, 20, 50), "bar": pitch_bar},
+        {"title": (28, 36, 32), "sub": (180, 80, 28), "shadow": (20, 20, 20, 50), "bar": pitch_bar},
+        {"title": (255, 236, 214), "sub": (255, 186, 120), "shadow": (20, 10, 0, 80), "bar": pitch_bar},
+        {"title": (236, 244, 220), "sub": (232, 176, 90), "shadow": (0, 0, 0, 90), "bar": pitch_bar},
     ]
     return rgb, inks[index - 1]
 
@@ -545,7 +562,12 @@ def scene_paper(index: int) -> tuple[Image.Image, dict]:
     d = ImageDraw.Draw(sky)
     d.rectangle((40, 40, W - 40, H - 40), outline=(180, 160, 130, 50), width=2)
     rgb = grain(sky.convert("RGB"), 16, 0.06)
-    return rgb, {"title": (52, 40, 32), "sub": (168, 86, 58), "shadow": (80, 60, 40, 40)}
+    return rgb, {
+        "title": (52, 40, 32),
+        "sub": (168, 86, 58),
+        "shadow": (80, 60, 40, 40),
+        "bar": [(168, 86, 58), (180, 160, 130), (52, 40, 32), (210, 222, 200)],
+    }
 
 
 def world(motif: str, index: int) -> tuple[Image.Image, dict]:
@@ -591,13 +613,19 @@ def paint_intro(base: Image.Image, title: str, sub: str, ink: dict) -> Image.Ima
         _, last_y, last_total = tracked_text(d, line, y, title_f, ink["title"] + (255,), tracking=2.0)
         box = d.textbbox((0, 0), line, font=title_f)
         glyph_h = max(glyph_h, box[3] - box[1])
-    # 本品类短彩条在字下，不要切到笔画里
+    # 本品主色短条，禁止非彩虹包套七色虹
+    bar_cols = ink.get("bar") or RAINBOW
     bar_w = min(280, int(last_total * 0.42) + 40)
     bx = (W - bar_w) // 2
     by = last_y + glyph_h + 14
-    seg = bar_w / 7
-    for i, col in enumerate(RAINBOW):
-        d.rounded_rectangle((bx + i * seg + 1, by, bx + (i + 1) * seg - 1, by + 6), radius=3, fill=col + (230,))
+    n = max(3, min(len(bar_cols), 5))
+    cols = list(bar_cols[:n])
+    if len(cols) < n:
+        cols = (cols * n)[:n]
+    seg = bar_w / n
+    for i, col in enumerate(cols):
+        rgb = col[:3] if len(col) >= 3 else col
+        d.rounded_rectangle((bx + i * seg + 1, by, bx + (i + 1) * seg - 1, by + 6), radius=3, fill=rgb + (230,))
     d.text(((W - sw) / 2, by + 16), sub, fill=ink["sub"] + (255,), font=sub_f)
     return layer.convert("RGB")
 
@@ -683,7 +711,11 @@ def crop_for(path: Path, index: int) -> float:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--out", required=True)
-    p.add_argument("--motif", default="rainbow")
+    p.add_argument(
+        "--motif",
+        required=True,
+        help="本品类：pitch / wood / rainbow / night / water。禁止漏传落到彩虹。",
+    )
     p.add_argument("--shot", action="append", default=[])
     p.add_argument("--title", action="append", default=[])
     p.add_argument("--sub", action="append", default=[])

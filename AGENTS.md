@@ -7,7 +7,7 @@
 3. 只改用户点名的工程目录。名字像的兄弟文件夹禁止碰。
 4. 生成前 `python3 scripts/sync_ledger.py pull`。每套完毕必须把 `ledger/apps.json` push 回 **main**。
 5. B 面和协议模板在 `skills/hobby-workbench-pipeline/donor/` 与 `legal/`，不要再去某台电脑的 Downloads 里找 YJVehicle。
-6. **商店包不要打。** 审核用 `install_for_qa.py`：有 adb 真机就自己装；没有就开已有模拟器再装。禁止等用户 Studio Run。禁止 `assembleOtherRelease` / `bundle*`。本对话审核通过后**等用户验收**。用户明文验收通过才出五张 1080×1920 商店图、写一句话（≤15 字）和详情介绍。五图跑完后再告诉用户自己 `assembleOtherRelease`。用户没验收不准拍商店图。
+6. **商店包不要打。** 审核用 `install_for_qa.py`：有 adb 真机就自己装；没有就开已有模拟器再装。禁止等用户 Studio Run。禁止 `assembleOtherRelease` / `bundle*`。本对话审核通过后**等用户验收**。用户明文验收通过才出五张 1080×1920 商店图、写一句话（≤15 字）和详情介绍。**每一张背景按当前这包内容风格**，禁止套上一套的天、禁止非彩虹包用七色虹条。五图跑完后再告诉用户自己 `assembleOtherRelease`。用户没验收不准拍商店图。
 7. **对照表有缺必须提醒。** 只认 `DELIVER/INTAKE.md` 一张。每轮把还标「缺」的项贴出来。不准只写文件不说话。
 8. **主顺序只在** `skills/hobby-workbench-pipeline/SKILL.md` 的 00–9。生名先按 [`naming.md`](skills/hobby-workbench-pipeline/naming.md) 定名前名，用户点头才建工程。其它 md 是细则，不要另写一套步骤。
 9. **开发者 + 审核员同一趟。** 审核员从写第一页就跟着，真机跑完还要按 [`craft.md`](skills/hobby-workbench-pipeline/craft.md) 精益求精：UI/按钮/功能/密度还能优化就继续改。交到用户手里必须没 bug、密度极强、使用感很强。主画布必须像真物件。按 [`thicken.md`](skills/hobby-workbench-pipeline/thicken.md) 自己发明本品类加厚。写完立刻按 [`reviewer.md`](skills/hobby-workbench-pipeline/reviewer.md) 真机测。破相、空卡、画布假、一种台面交差不准用「通过（附建议）」放过。禁止请用户另开窗口。未通过不准交给客户。
