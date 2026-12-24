@@ -6,6 +6,18 @@
 ## 0. 工程落地（新建，不是复制）
 
 - 目录：`$HOME/Downloads/<desktop_name>/`（或用户点名的 PROJECT_ROOT），空目录新建。已有目录且用户说改它 → 不要新建、不要碰兄弟文件夹。路径规则见 [portable.md](portable.md)
+- **先检测本机，再脚手架**（用户没指定 SDK/NDK 就用这台电脑 Android Studio 正在用的，不要另下最新包）：
+
+```
+python3 $SKILL_ROOT/scripts/detect_android_env.py --project <PROJECT_ROOT>
+python3 $SKILL_ROOT/scripts/scaffold_a_project.py \
+  --project <PROJECT_ROOT> \
+  --a-namespace <A包名> \
+  --app-name <桌面中文名>
+# 只有用户点名才加： --compile-sdk N --ndk 27.x.x --sdk-dir ...
+```
+
+写出 `DELIVER/ENV.json`。缺 Studio/SDK/完整 NDK 就停，把缺项告诉用户。
 - `applicationId` 必须用 `scripts/make_app_id.py` 生成：`com.{大小写字母随机段}.{you|he|she}keyboard`（例 `com.DfjaksdkFjwidaDwl.youkeyboard`）。中间段每次新的；`keyboard` 不变；`you`/`he`/`she` 三选一。不要问用户填包名。
 - A namespace 另随机小写（非 com.ironpulse）；**versionCode=1**（大版本 1），**versionName=1.0.x**（x 随机 1–9）
 - 用户开工项：[user-intake.md](user-intake.md)。缺 icon/URL/签名也先写完 A+B；对照表未齐不要 seal、不要 keytool、不要 release

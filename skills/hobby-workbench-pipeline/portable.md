@@ -87,13 +87,16 @@ jiafu8877-ctrl/GongZuoTai
 | `seal_entry_url.py` | 无 pycryptodome 则用本机 `JAVA_HOME` / Android Studio JBR / `java_home` 做 AES-128-GCM。都没有则报错停，不要循环 pip |
 | `publish_privacy.py --push` | HTTPS 要用户名则改 `git@github.com:Lantern8688/Lantern8688.github.io.git`。没 Write 权限就停，把协作说明给用户 |
 | `place_brand.py` | 只写入 `--project` 的 mipmap。拷失败不要改 gradle 去指另一台机器的绝对路径 |
+| `detect_android_env.py` / `scaffold_a_project.py` | 读这台电脑已装 Studio/SDK/NDK。用户没指定就不要改版本、不要下载 |
+| `compose_store_shots.py` | 用本机中文字体。没有中文字体就停，不要写死 `/System/Library/Fonts/PingFang.ttc` |
 
 ## 新机器清单（缺了就停，写给用户，不要假装齐）
 
 - git，能 SSH 或 gh 登录 `jiafu8877-ctrl`（台账）和 Pages 仓 Write
 - JDK 或 Android Studio JBR（密封回退、Gradle 给用户自己打）
-- clone 下来的 `skills/hobby-workbench-pipeline/donor` + `legal/`（B 面和协议模板已在仓里）
-- Android SDK（用户自己打包时用；执行方被禁止打包时可以没有）
+- clone 下来的 `skills/hobby-workbench-pipeline/donor` + `legal/`（B 面和协议模板已在仓里）。donor 缺了必须停，禁止去猜 `Downloads/YJVehicle`
+- 本机 Android Studio（用已装最新一份）+ 它正在用的 SDK/NDK。开工先跑 `scripts/detect_android_env.py`
+- Pillow（`python3 -c "from PIL import Image"`）和任意中文字体（Noto / 雅黑 / PingFang）。五图脚本自适配本机字体，禁止写死 PingFang 路径
 
 ## 自检（换 AI 也要过）
 
@@ -108,3 +111,5 @@ jiafu8877-ctrl/GongZuoTai
 - [ ] 五图跑完后才告知用户自行 assembleOtherRelease
 - [ ] 隐私 slug 冲突走了 2/3，没覆盖旧页
 - [ ] 进度只写在 `DELIVER/INTAKE.md` 一张表
+- [ ] 开工先 `detect_android_env.py`；SDK/NDK 用本机 Studio 现成的，用户没点名不要改、不要另下
+- [ ] 五图字体是本机自检出来的，没有写死 PingFang 路径

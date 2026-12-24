@@ -10,12 +10,16 @@
 from __future__ import annotations
 
 import argparse
+import sys
+from functools import lru_cache
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from detect_android_env import cjk_font_candidates  # noqa: E402
+
 W, H = 1080, 1920
-FONT = "/System/Library/Fonts/PingFang.ttc"
 RAINBOW = [
     (226, 61, 40),
     (240, 138, 36),
@@ -27,11 +31,44 @@ RAINBOW = [
 ]
 
 
-def font(size: int, index: int = 0) -> ImageFont.FreeTypeFont:
+@lru_cache(maxsize=1)
+def _font_file() -> Path | None:
+    for p in cjk_font_candidates():
+        try:
+            ImageFont.truetype(str(p), size=16, index=0)
+            return p
+        except OSError:
+            continue
+        except Exception:
+            continue
+    return None
+
+
+def font(size: int, index: int | None = None, *, bold: bool = False) -> ImageFont.FreeTypeFont:
+    """Load a CJK font this computer actually has. Do not hardcode PingFang."""
+    path = _font_file()
+    if path is None:
+        return ImageFont.load_default()
+    # ttc collections: try semibold/medium first when bold, else regular slots.
+    if index is not None:
+        order = [index, 0]
+    elif bold:
+        order = [8, 6, 5, 3, 1, 0]
+    else:
+        order = [2, 0, 4, 1]
+    last_err: Exception | None = None
+    for i in order:
+        try:
+            return ImageFont.truetype(str(path), size=size, index=i)
+        except Exception as e:
+            last_err = e
+            continue
     try:
-        return ImageFont.truetype(FONT, size=size, index=index)
-    except OSError:
-        return ImageFont.truetype(FONT, size=size)
+        return ImageFont.truetype(str(path), size=size)
+    except Exception:
+        if last_err:
+            sys.stderr.write(f"font fallback default: {path} ({last_err})\n")
+        return ImageFont.load_default()
 
 
 def lerp(a: tuple[int, int, int], b: tuple[int, int, int], t: float) -> tuple[int, int, int]:
@@ -140,11 +177,8 @@ def paint_intro(base: Image.Image, title: str, sub: str) -> Image.Image:
     """上介绍：大标题 + 副文，浮在场景底上。禁止应用名，禁止白边描字。"""
     layer = base.convert("RGBA")
     d = ImageDraw.Draw(layer)
-    try:
-        title_f = font(58, 8)
-    except OSError:
-        title_f = font(58, 1)
-    sub_f = font(28, 0)
+    title_f = font(58, bold=True)
+    sub_f = font(28, bold=False)
 
     # 七色点，代替带应用名的角标
     dots_y = 48
@@ -245,6 +279,13 @@ def main() -> None:
         for b in banned:
             if b.lower() in blob.lower():
                 raise SystemExit(f"store shot copy must not include app name: {b!r} in {t!r}/{u!r}")
+    chosen = _font_file()
+    if chosen is None:
+        raise SystemExit(
+            "这台电脑没有可用中文字体，无法合成商店图。"
+            "请安装 Noto Sans CJK、Source Han Sans、微软雅黑或 PingFang。"
+        )
+    print("store-shot font", chosen)
     out = Path(args.out)
     for i, (s, t, u) in enumerate(zip(args.shot, args.title, args.sub), 1):
         compose(Path(s), t, u, out / f"feature-{i:02d}.png", crop_for(Path(s), i))

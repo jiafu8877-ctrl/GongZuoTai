@@ -28,13 +28,25 @@ BUNDLED_DONOR = SKILL_ROOT / "donor"
 LEGAL_DIR = SKILL_ROOT / "legal"
 
 
+def die(msg: str, code: int = 1) -> None:
+    sys.stderr.write(msg.rstrip() + "\n")
+    sys.exit(code)
+
+
 def default_donor() -> Path:
     env = os.environ.get("YJVEHICLE_ROOT")
     if env:
-        return Path(env)
+        p = Path(env)
+        if not (p / "app/src/main/java/com/example/baseadsproject").is_dir():
+            die(f"YJVEHICLE_ROOT 不是可用 donor: {p}")
+        return p
     if (BUNDLED_DONOR / "app/src/main/java/com/example/baseadsproject").is_dir():
         return BUNDLED_DONOR
-    return Path.home() / "Downloads" / "YJVehicle"
+    die(
+        f"仓库 donor 缺失: {BUNDLED_DONOR}\n"
+        "clone GongZuoTai 并确认 skills/hobby-workbench-pipeline/donor 在。不要去猜 Downloads/YJVehicle。"
+    )
+    return BUNDLED_DONOR  # noqa: unreachable — keeps type checkers quiet
 
 
 DEFAULT_DONOR = default_donor()
@@ -64,11 +76,6 @@ LEGAL_RES = [
     "res/drawable/consent_agree.xml",
     "res/drawable/consent_card.xml",
 ]
-
-
-def die(msg: str, code: int = 1) -> None:
-    sys.stderr.write(msg.rstrip() + "\n")
-    sys.exit(code)
 
 
 def copy_file(src: Path, dst: Path) -> None:
@@ -211,13 +218,29 @@ def ensure_gradle_from_donor(project: Path, donor: Path, application_id: str) ->
     # Keep B namespace for R + JNI.
     if 'namespace = "com.example.baseadsproject"' not in kts:
         kts = re.sub(r'namespace\s*=\s*"[^"]+"', 'namespace = "com.example.baseadsproject"', kts, count=1)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from detect_android_env import apply_sdk_ndk_to_gradle, detect, load_project_env, write_env
+
+    env = load_project_env(project)
+    if env is None:
+        env = detect()
+        write_env(project / "DELIVER" / "ENV.json", env)
+    if env.get("missing"):
+        die("本机缺：" + ", ".join(env["missing"]) + "。先装 Android Studio 并用这台电脑现有 SDK/NDK。")
+    kts = apply_sdk_ndk_to_gradle(kts, env)
     (project / "app").mkdir(parents=True, exist_ok=True)
     (project / "app/build.gradle.kts").write_text(kts, encoding="utf-8")
+    sdk_dir = env.get("sdk_dir")
+    if sdk_dir and not (project / "local.properties").is_file():
+        (project / "local.properties").write_text(
+            f"sdk.dir={str(sdk_dir).replace(chr(92), '/')}\n", encoding="utf-8"
+        )
+    print("gradle overlay; compileSdk", env.get("compile_sdk"), "ndk", env.get("ndk_version"))
     # Remove groovy gradle if present so AGP does not see two files.
     groovy = project / "app/build.gradle"
     if groovy.is_file():
         groovy.unlink()
-    print("gradle overlay from YJVehicle; applicationId =", application_id)
+    print("applicationId =", application_id)
 
 
 def rewrite_a_r_imports(project: Path, a_ns: str) -> int:

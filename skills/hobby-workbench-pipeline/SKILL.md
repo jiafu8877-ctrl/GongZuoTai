@@ -129,7 +129,7 @@ Tool {
 用户开工项见 [user-intake.md](user-intake.md)：品类、应用名称、公司名称、公司地址、icon、launch、kGateUrl、kEntryUrl、签名文件名称。
 三工具/颜色/台不要问。缺项也先写代码，然后发对照表；表未齐不准密封 URL、拷图、签名。**执行方永远不跑 gradle 打包。**
 开工先读 [portable.md](portable.md)：文件优先于聊天记忆；只改用户点名的 PROJECT_ROOT；兄弟目录禁止碰。
-0. pull GongZuoTai 台账。新品类才在 $HOME/Downloads/<应用名称或品类>/ **新建**工程（不要复制 YJVehicle）。用户说改已有目录 X → 只打开 X，不新建、不改兄弟工程。资讯/查询/科普阅读不要做；**原槽换成厚动手页**，不许留空
+0. pull GongZuoTai 台账。新品类才在 $HOME/Downloads/<应用名称或品类>/ **新建**工程（不要复制 YJVehicle）。先跑 `detect_android_env.py`：Studio 用这台电脑已装的最新一份；SDK/NDK/compileSdk 用这台 Studio **现成**的（最高已装完整包），用户没点名不要改、不要另下。再 `scaffold_a_project.py` 落 Hub 空壳。用户说改已有目录 X → 只打开 X，不新建、不改兄弟工程。资讯/查询/科普阅读不要做；**原槽换成厚动手页**，不许留空
 0b. 当顶级开发者先想（写入 DELIVER/stance.txt）：这品类人 30 秒干什么；这一台主控件为什么不是上一套；周围页为什么是这几个而不是默认练习题；资讯/查询/科普阅读的原槽换成了哪几个厚动手页。形状跟台走，密度不许薄
 1. 按 from-category.md + 该台需要的页写齐 A 面。工作台才用工作台密法；造景用造景密法；新台自拟同等密度。禁止把工作台「14 题练习」当宇宙模板。禁止薄壳。
 1b. 对照 quality-gate.md：薄壳、空页、或「换了台还是上一套壳」就重做，不许注入 B 蒙混

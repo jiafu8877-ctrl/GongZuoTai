@@ -5,8 +5,9 @@
 
 ```
 1. 每次新建空工程目录 $HOME/Downloads/<桌面名>/（或用户点名的 PROJECT_ROOT）
+1b. `detect_android_env.py` + `scaffold_a_project.py`（本机 Studio 现用 SDK/NDK；用户没点名不要改）
 2. 生成全部 A 面代码（HubActivity + 台 + 画布 + 三工具 + 周围厚页 + 我的产品区）
-3. 再注入 YJVehicle 的 B 面 + 隐私弹窗 + 我的四项
+3. 再注入 YJVehicle 的 B 面 + 隐私弹窗 + 我的四项（gradle 的 compileSdk/ndk 用 ENV.json）
 4. 适配到能编译、能装、能进台
 ```
 

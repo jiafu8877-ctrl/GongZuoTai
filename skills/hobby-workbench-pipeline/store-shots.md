@@ -61,7 +61,7 @@ listing 包名 = INTAKE 冻结的 `applicationId`（当前 gradle）。
 
 1. 确认真机已装冻结包名；没有就请用户 Studio Run，不要等商店包
 2. 同意 → uiautomator 点通五页 → `adb exec-out screencap -p` 落到 `DELIVER/store-screenshots/`
-3. `python3 $SKILL_ROOT/scripts/compose_store_shots.py --out DELIVER --motif <本品类>`（认彩虹用 `rainbow`）。禁止默认深蓝
+3. `python3 $SKILL_ROOT/scripts/compose_store_shots.py --out DELIVER --motif <本品类>`（认彩虹用 `rainbow`）。字体用本机已装中文字体（脚本自检，禁止写死 PingFang）。没有中文字体就停。禁止默认深蓝
 4. 写 `DELIVER/store-listing.txt`：一句话 ≤15 字 + 详细介绍，包名抄冻结 applicationId，把两段原文给用户贴商店
 5. 回执末尾告知用户自行 `assembleOtherRelease`，不等打完
 
