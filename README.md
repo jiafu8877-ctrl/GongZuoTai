@@ -2,7 +2,7 @@
 
 仓库：<https://github.com/jiafu8877-ctrl/GongZuoTai>
 
-流水线权威文件在 [`skills/hobby-workbench-pipeline/`](skills/hobby-workbench-pipeline/)。换电脑、换 AI，都从这份 skill 跑，不要靠某台机器上的聊天记忆。冷启动见 [`skills/hobby-workbench-pipeline/portable.md`](skills/hobby-workbench-pipeline/portable.md) 和根目录 [`AGENTS.md`](AGENTS.md)。
+流水线权威文件在 [`skills/hobby-workbench-pipeline/`](skills/hobby-workbench-pipeline/)。换电脑、换 AI，都从这份 skill 跑，不要靠某台机器上的聊天记忆。生名先 [`naming.md`](skills/hobby-workbench-pipeline/naming.md)，点头才建工程。冷启动见 [`skills/hobby-workbench-pipeline/portable.md`](skills/hobby-workbench-pipeline/portable.md) 和根目录 [`AGENTS.md`](AGENTS.md)。
 
 流水线每生成一套应用，就把**品类 / 几何课 / 底栏 IA** 写进 `ledger/apps.json`。工作台连上这份台账，用来看已经做过什么，下一套不再做成同类型。
 

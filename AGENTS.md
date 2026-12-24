@@ -9,7 +9,7 @@
 5. B 面和协议模板在 `skills/hobby-workbench-pipeline/donor/` 与 `legal/`，不要再去某台电脑的 Downloads 里找 YJVehicle。
 6. **不要打包。** 审核通过后才截图、出五张 1080×1920 商店图、写一句话（≤15 字）和详情介绍。**不要等用户打商店包。** 五图跑完后再告诉用户自己 `assembleOtherRelease`。
 7. **对照表有缺必须提醒。** 只认 `DELIVER/INTAKE.md` 一张。每轮把还标「缺」的项贴出来。不准只写文件不说话。
-8. **主顺序只在** `skills/hobby-workbench-pipeline/SKILL.md` 的 0–9。其它 md 是细则，不要另写一套步骤。
+8. **主顺序只在** `skills/hobby-workbench-pipeline/SKILL.md` 的 00–9。生名先按 [`naming.md`](skills/hobby-workbench-pipeline/naming.md) 定名前名，用户点头才建工程。其它 md 是细则，不要另写一套步骤。
 9. **开发者 + 审核员同一趟。** 写完立刻按 [`reviewer.md`](skills/hobby-workbench-pipeline/reviewer.md) 真机测、写 `DELIVER/REVIEW.md`、返工再测。禁止请用户另开窗口。未通过不准交给客户。
 
 开工咒语（用户可贴）：

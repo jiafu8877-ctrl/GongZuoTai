@@ -1,11 +1,11 @@
 # 生成配方（先新建 A，再注入 B）
 
-每次**新建**工程。A 面按品类台手写完，再注入 YJVehicle 的 B 和法律壳，见 [b-side.md](b-side.md) · [legal-mine.md](legal-mine.md)。  
+每次**新建**工程。生名未确认不准落地，见 [naming.md](naming.md)。名称点头后 A 面按品类台手写完，再注入 YJVehicle 的 B 和法律壳，见 [b-side.md](b-side.md) · [legal-mine.md](legal-mine.md)。  
 禁止把 YJVehicle 整仓当新工程。不要把七包 dinosaur/pottery 源码改名交差。
 
 ## 0. 工程落地（新建，不是复制）
 
-- 目录：`$HOME/Downloads/<desktop_name>/`（或用户点名的 PROJECT_ROOT），空目录新建。已有目录且用户说改它 → 不要新建、不要碰兄弟文件夹。路径规则见 [portable.md](portable.md)
+- 目录：`$HOME/Downloads/<确认的前名>/`（或用户点名的 PROJECT_ROOT），空目录新建。已有目录且用户说改它 → 不要新建、不要碰兄弟文件夹。路径规则见 [portable.md](portable.md)。`--app-name` = 前名，不要用后缀。
 - **先检测本机，再脚手架**（用户没指定 SDK/NDK 就用这台电脑 Android Studio 正在用的，不要另下最新包）：
 
 ```

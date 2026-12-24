@@ -3,15 +3,16 @@ name: hobby-workbench-pipeline
 description: >-
   Batch-generate live-canvas Android tools from the NMCA-class factory.
   Portable: files in GongZuoTai beat chat memory; same gates on any machine
-  or AI. User may give 品类, 应用名称, 公司, 地址, icon, launch, kGateUrl, kEntryUrl,
-  and signing name; missing items get a gap table after code is written.
-  Same run includes an auto reviewer: after the developer writes, it tests,
-  writes DELIVER/REVIEW.md, reworks until pass; only then shots go to the customer.
+  or AI. User may give a raw name (乐鱼体育) or 品类 + 应用名称, plus 公司, 地址, icon,
+  launch, kGateUrl, kEntryUrl, and signing name. Raw names go through naming.md
+  first; code starts only after the user confirms the front name. Missing intake
+  items get a gap table after code is written.
+  Same run includes namer + developer + auto reviewer in one chat.
   Do not ask the user to open a second window.
   Station follows the category unless named. New Android project each run;
   write A-side first, then inject YJVehicle B-side + court_sheet consent
   + Mine legal four. Never clone YJVehicle as the app. Not thin shells.
-  Use for 品类, 指定台, 批量生成, 工作流, 活画布工厂, 纳总下最新的工作流, 换商店.
+  Use for 品类, 生名, 起名, 指定台, 批量生成, 工作流, 活画布工厂, 纳总下最新的工作流, 换商店.
 disable-model-invocation: true
 ---
 
@@ -19,10 +20,10 @@ disable-model-invocation: true
 
 **权威副本**：`jiafu8877-ctrl/GongZuoTai` → `skills/hobby-workbench-pipeline/`。换电脑、换 AI、新开对话，都从这份文件跑，禁止靠聊天记忆。冷启动、路径发现、工程锁见 [portable.md](portable.md)。
 
-**开工第一句**：你同时是开发者和审核员，从第一句就带着两个角色，不要让用户另开窗口。写的时候按 [developer-stance.md](developer-stance.md) 当顶级开发者；写完立刻按 [reviewer.md](reviewer.md) 测，不通过就返工。按品类和台创造高密度工具；**禁止**每套都做成「练习 14 题 + 案例 + 记录」。周围页跟这品类真正会用的事走，但必须深度密度、零薄壳。
+**开工第一句**：你同时是起名、开发者、审核员，不要让用户另开窗口。用户给生名（乐鱼体育）先按 [naming.md](naming.md) 取前名+后缀+品类方案，**点头之前不准建工程、不准写 A**。名称定了再按 [developer-stance.md](developer-stance.md) 写；写完立刻按 [reviewer.md](reviewer.md) 测，不通过就返工。按品类和台创造高密度工具；**禁止**每套都做成「练习 14 题 + 案例 + 记录」。周围页跟这品类真正会用的事走，但必须深度密度、零薄壳。
 
 七包（NMCA / ETBAG / DMS / BkMS / YJDorgp / ECSS / BeikeCloud）已经把**机器**反出来了。  
-以后用这套工厂：**台跟着品类走**；用户开工项见 [user-intake.md](user-intake.md)。缺的先写代码再对照表，齐了才密封 URL / 拷图 / 签名 / 发隐私页；打包永远由用户手动做。  
+以后用这套工厂：**台跟着品类走**；用户开工项见 [user-intake.md](user-intake.md)。生名先 [naming.md](naming.md)，点头才写代码。名称定了之后缺公司/图/URL 先写再对照表，齐了才密封 URL / 拷图 / 签名 / 发隐私页；打包永远由用户手动做。  
 **对照表有缺 = 每轮必须提醒。** 把整张表贴出来，写清还要用户补什么。不准只放进 `DELIVER/INTAKE.md` 却不在对话里说。见 [user-intake.md](user-intake.md)「缺了必须提醒」。  
 只有用户同时指定「品类 + 台」才用指定的台。  
 细则：[from-category.md](from-category.md) · [stations.md](stations.md) · [developer-stance.md](developer-stance.md)
@@ -42,7 +43,7 @@ disable-model-invocation: true
 **禁止薄壳**：[quality-gate.md](quality-gate.md)（密度要厚、看起来认真做；风格跟品类走，禁止套七包深色实验台）  
 台切换：[stations.md](stations.md)（工作台/造景台锁死，另 5 个新台可切）  
 B 面 + 法律壳：[b-side.md](b-side.md) · [legal-mine.md](legal-mine.md)（从 YJVehicle 接入）  
-开工表：[user-intake.md](user-intake.md) · [batch-spec.yaml](batch-spec.yaml) · [input-template.md](input-template.md) · [category-bank.md](category-bank.md)  
+开工表：[user-intake.md](user-intake.md) · [naming.md](naming.md) · [batch-spec.yaml](batch-spec.yaml) · [input-template.md](input-template.md) · [category-bank.md](category-bank.md)  
 可移植冷启动：[portable.md](portable.md)  
 编码：[generate-recipe.md](generate-recipe.md) · [improve-backlog.md](improve-backlog.md)  
 闭环 / 功能密度 / 开发者自测：[closed-loops.md](closed-loops.md)（**不等用户挑**；上一套的断环是下一套地板）  
@@ -123,13 +124,14 @@ Tool {
 
 ## 一批怎么跑（唯一主顺序）
 
-**主轴只在下面 0–9。** 其它 md 是细则，禁止另写一套步骤跟这里打架。对照表只承认工程里的 `DELIVER/INTAKE.md` 一张。
+**主轴只在下面 00–9。** 其它 md 是细则，禁止另写一套步骤跟这里打架。对照表只承认工程里的 `DELIVER/INTAKE.md` 一张。
 
 ```
 用户开工项见 [user-intake.md](user-intake.md)：品类、应用名称、公司名称、公司地址、icon、launch、kGateUrl、kEntryUrl、签名文件名称。
-三工具/颜色/台不要问。缺项也先写代码，然后发对照表；表未齐不准密封 URL、拷图、签名。**执行方永远不跑 gradle 打包。**
+给的是生名而不是已定「应用名称+品类」→ 先 00 起名。三工具/颜色/台不要问。名称确认后缺公司/图/URL 才先写代码再对照表；表未齐不准密封 URL、拷图、签名。**执行方永远不跑 gradle 打包。**
 开工先读 [portable.md](portable.md)：文件优先于聊天记忆；只改用户点名的 PROJECT_ROOT；兄弟目录禁止碰。
-0. pull GongZuoTai 台账。新品类才在 $HOME/Downloads/<应用名称或品类>/ **新建**工程（不要复制 YJVehicle）。先跑 `detect_android_env.py`：Studio 用这台电脑已装的最新一份；SDK/NDK/compileSdk 用这台 Studio **现成**的（最高已装完整包），用户没点名不要改、不要另下。再 `scaffold_a_project.py` 落 Hub 空壳。用户说改已有目录 X → 只打开 X，不新建、不改兄弟工程。资讯/查询/科普阅读不要做；**原槽换成厚动手页**，不许留空
+00. **起名闸（硬）**。生名按 [naming.md](naming.md) 出主推+备选（前名含前半每个字、可换序、不直白不牵强；后缀=后半+应用提示；附品类/台/30秒/主控件）。用户没点「用哪条」：禁止新建、禁止脚手架、禁止写 A。不满意按他这句再取。已同时写死应用名称和品类 → 跳过 00。换店/改已有目录不走 00。
+0. pull GongZuoTai 台账。新品类才在 $HOME/Downloads/<确认的前名>/ **新建**工程（不要复制 YJVehicle）。先跑 `detect_android_env.py`：Studio 用这台电脑已装的最新一份；SDK/NDK/compileSdk 用这台 Studio **现成**的（最高已装完整包），用户没点名不要改、不要另下。再 `scaffold_a_project.py` 落 Hub 空壳。用户说改已有目录 X → 只打开 X，不新建、不改兄弟工程。资讯/查询/科普阅读不要做；**原槽换成厚动手页**，不许留空
 0b. 当顶级开发者先想（写入 DELIVER/stance.txt）：这品类人 30 秒干什么；这一台主控件为什么不是上一套；周围页为什么是这几个而不是默认练习题；资讯/查询/科普阅读的原槽换成了哪几个厚动手页。形状跟台走，密度不许薄
 1. 按 from-category.md + 该台需要的页写齐 A 面。工作台才用工作台密法；造景用造景密法；新台自拟同等密度。禁止把工作台「14 题练习」当宇宙模板。禁止薄壳。
 1b. 对照 quality-gate.md：薄壳、空页、或「换了台还是上一套壳」就重做，不许注入 B 蒙混

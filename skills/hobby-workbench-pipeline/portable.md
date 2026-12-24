@@ -6,7 +6,7 @@
 
 ## 开工咒语（用户可贴给任何 AI）
 
-本对话从第一句起就同时有开发者和审核员。写完自动测，不要让用户另开窗口。
+本对话从第一句起就同时有起名、开发者、审核员。生名先起名，点头了才写，写完自动测。不要让用户另开窗口。
 
 ```
 按 GongZuoTai 仓库 skills/hobby-workbench-pipeline 跑。
@@ -25,7 +25,7 @@
 | 用户**本句**点名的绝对路径 / 文件夹名 | 名字像的兄弟目录 |
 | 工程内 `DELIVER/INTAKE.md`、`DELIVER/REVIEW.md` | 执行方口头对照、开发者自批通过 |
 
-禁止凭记忆改工程。第一件事永远是：读 `SKILL.md` → 读本页 → `sync_ledger.py pull`。
+禁止凭记忆改工程。第一件事永远是：读 `SKILL.md` → 读本页。用户给的是生名 → 读 [naming.md](naming.md)，名称点头之后才 `sync_ledger.py pull`。已经写死应用名称+品类才直接 pull。
 
 ## 权威副本
 
@@ -65,7 +65,8 @@ jiafu8877-ctrl/GongZuoTai
 
 | 用户怎么说 | 做什么 | 台账 |
 |------------|--------|------|
-| 新品类 / 新做一套 | `$HOME/Downloads/<名>` **新建**（不要复制 YJVehicle 当本体） | **append** 新品类 |
+| 生名（乐鱼体育） | 先 [naming.md](naming.md)，点头后才 `$HOME/Downloads/<前名>/` **新建** | 点头后 **append** 确认品类 |
+| 已定应用名称+品类 / 新做一套 | `$HOME/Downloads/<名>` **新建**（不要复制 YJVehicle 当本体） | **append** 新品类 |
 | 「我要做小米」（或换店） | **当前已点名工程**只改名称/公司/URL/icon/launch/签名。禁止重做 A | **改同一条**，禁止再插相同品类 |
 | 「用新工作流改 X」且 X 目录已在 | 只打开 X，按市场闸加厚 A；不新建、不改兄弟目录 | 品类已占 → **不 append**，只更新 `note` |
 
@@ -113,3 +114,5 @@ jiafu8877-ctrl/GongZuoTai
 - [ ] 进度只写在 `DELIVER/INTAKE.md` 一张表
 - [ ] 开工先 `detect_android_env.py`；SDK/NDK 用本机 Studio 现成的，用户没点名不要改、不要另下
 - [ ] 五图字体是本机自检出来的，没有写死 PingFang 路径
+- [ ] 生名先按 naming.md 取名并等用户点头，没点头没建工程
+- [ ] 前名含生名前半每个字；后缀有后半+应用提示；品类能做活画布，不是资讯/百科
