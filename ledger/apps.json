@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25T04:20:00+08:00",
+  "updated_at": "2026-12-25T04:35:00+08:00",
   "source": "canvas-factory-ledger",
   "forbidden_geometry": [
     "scale_compare",
@@ -202,7 +202,7 @@
       "generated_at": "2026-12-25",
       "submit_week": "2026-W02",
       "application_id": "com.CurbvfGfrSlocIZiB.hekeyboard",
-      "note": "工程 /Users/mac/Downloads/游九宫。走线台九格球场。隐私 https://Lantern8688.github.io/yjg.html 签名 app/youjiu.keystore。踩坑：空消息卡标通过、一种球场等开口、球场画成玩具九宫格=失败。工作流：craft.md 精益求精；商店五图必须等用户验收通过才拍；每一张背景必须跟当前这包内容风格（走位=球场/草/线/门，禁止非彩虹包套七色虹条）。第一包完成并 push 后必须问要不要提其他平台；要则复制成 游九宫2，只删 2 的签名，隐私 yjg2.html。install_for_qa 禁止先卸载（小米 USB 会 USER_RESTRICTED）。本包球场：草纹/禁区/点球/球门、五人黄线弧、篮球木纹三分、排球网柱。五图 1080x1920 pitch 五时辰+本包真机（本套未重出）。一句话：九格球场走位工具。商店包用户 assembleOtherRelease。"
+      "note": "第一包 /Users/mac/Downloads/游九宫 桌面游九宫 签名 youjiu 隐私 yjg.html。小米包 /Users/mac/Downloads/游九宫2 桌面 DASK 公司湖北讷茂房地产经纪有限公司 签名 app/jiuyou.keystore 隐私 https://Lantern8688.github.io/yjg2.html（不覆盖 yjg.html）。包名同 com.CurbvfGfrSlocIZiB.hekeyboard，不给新包名则沿用。A 面未重做。真机换店复测通过，五图等用户验收。同包换签名必须先卸第一包再装 2。商店包用户自打 游九宫2 assembleOtherRelease。"
     }
   ]
 }
