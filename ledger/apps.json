@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25T19:22:00+08:00",
+  "updated_at": "2026-12-26T00:33:00+08:00",
   "source": "canvas-factory-ledger",
   "forbidden_geometry": [
     "scale_compare",
@@ -202,7 +202,7 @@
       "generated_at": "2026-12-25",
       "submit_week": "2026-W02",
       "application_id": "com.CurbvfGfrSlocIZiB.hekeyboard",
-      "note": "第一包 /Users/mac/Downloads/游九宫 桌面游九宫 签名 youjiu 隐私 yjg.html。小米包 /Users/mac/Downloads/游九宫2 桌面 DASK 公司湖北讷茂房地产经纪有限公司 签名 app/jiuyou.keystore 隐私 https://Lantern8688.github.io/yjg2.html（不覆盖 yjg.html）。包名同 com.CurbvfGfrSlocIZiB.hekeyboard，不给新包名则沿用。A 面未重做。真机换店复测通过。同一套应用做过图不再拍（换包名也不拍），五图沿用第一包。同包换签名必须先卸第一包再装 2。商店包用户自打 游九宫2 assembleOtherRelease。"
+      "note": "第一包 /Users/mac/Downloads/游九宫 桌面游九宫 签名 youjiu 隐私 yjg.html（勿改）。小米包 /Users/mac/Downloads/游九宫2 桌面 DASK 公司湖北讷茂房地产经纪有限公司 签名 app/jiuyou.keystore 隐私 https://Lantern8688.github.io/yjg2.html（不覆盖 yjg.html）。包名同 com.CurbvfGfrSlocIZiB.hekeyboard。2026-12-26 按小米新工作流加厚 2：底栏 走位/图样/练习/记录/我的（对照改看图选练习），走马灯正反一直滑、转环挪格、工具条上下甩、双击换场。versionName 1.0.3。协议/隐私按练习重填，yjg2.html commit fe7beb7。真机 FE7T4LFAUOYPG6PV 审核通过。五图沿用第一包不再拍。同包换签名须先卸第一包再装 2。商店包用户自打 游九宫2 assembleOtherRelease。"
     }
   ]
 }

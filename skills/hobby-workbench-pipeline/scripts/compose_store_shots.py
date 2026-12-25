@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Compose 1080×1920 store shots as category posters, not color+text slides.
+"""Compose 1080×1920 store shots as 铁道模型-style posters.
 
-构图：本品类插画场景 + 上方功能介绍 + 中间真机框。
+排版壳锁死：顶 Chip + 大标题/副文 + 中间真机框。
+背景跟应用内容主题走：应用里在干什么，外面就画什么世界。
+比分/走位 → 球场；配比 → 虹；铁道 → 工程纸。禁止套上一包的底。
 硬规则：
-- 禁止纯色/双色渐变当背景再丢几个字
-- 禁止两侧竖条、顶上圆点、白卡片挡场景、白边描字
-- 五张必须换时辰/天气/光，不许同一张底换截图
-- 图上禁止应用名称；裁掉状态栏和底部横条
+- 五张同一构图，换标题、副文和框里的真机页
+- 禁止纯色底加几个字、两侧竖条、白卡片挡场景、白边描字
+- 海报标题区禁止应用名称；Chip 写品类/台名
 - 字体用本机中文字体，禁止写死 PingFang
 """
 from __future__ import annotations
@@ -235,8 +236,35 @@ def wrap_title(text: str, max_w: int, start: int = 54) -> tuple[list[str], Image
 
 
 def resolve_motif(name: str) -> str:
-    n = (name or "rainbow").strip().lower()
-    if any(k in n for k in ("rainbow", "虹", "chroma", "彩")):
+    n = (name or "").strip().lower()
+    if not n:
+        raise SystemExit("--motif 必须从本包应用内容抽，禁止空着落到彩虹")
+    # 先认内容主题：比分/体育就是运动场，不要先落到虹
+    if any(
+        k in n
+        for k in (
+            "pitch",
+            "court",
+            "grass",
+            "比分",
+            "计分",
+            "得分",
+            "走位",
+            "体育",
+            "运动",
+            "球场",
+            "球门",
+            "篮球",
+            "足球",
+            "乒乓",
+            "网球",
+            "羽毛球",
+            "排球",
+            "跑道",
+        )
+    ) or ( "球" in n and "虹" not in n):
+        return "pitch"
+    if any(k in n for k in ("rainbow", "虹", "chroma", "彩", "配比", "blend")):
         return "rainbow"
     if any(k in n for k in ("night", "dark", "星", "夜", "月")):
         return "night"
@@ -244,9 +272,15 @@ def resolve_motif(name: str) -> str:
         return "water"
     if any(k in n for k in ("wood", "木", "榫", "craft", "桌")):
         return "wood"
-    if any(k in n for k in ("pitch", "court", "grass", "球", "场", "走位", "体育", "宫")):
-        return "pitch"
-    return "paper"
+    if any(k in n for k in ("rail", "铁道", "铁轨", "轨距", "高架", "工程纸")):
+        return "rail"
+    if any(k in n for k in ("paper", "纸", "笔记", "手帐")):
+        return "paper"
+    raise SystemExit(
+        f"--motif {name!r} 对不上本包内容主题。"
+        "从 INTAKE 品类/画布/对象抄（比分→pitch，虹→rainbow，铁道→rail）。"
+        "新品类先补 scene，禁止拿纸纹或海军菱格凑。"
+    )
 
 
 # --- scenes -----------------------------------------------------------------
@@ -267,7 +301,7 @@ def scene_rainbow(index: int) -> tuple[Image.Image, dict]:
             "rain": False,
             "double": False,
             "dusk": False,
-            "arc": (W // 2, 1020, 680, 30, 190, 196, 346),
+            "arc": (W // 2, 920, 680, 30, 190, 196, 346),
         },
         {  # 2 云开
             "sky": [(0.0, (96, 168, 214)), (0.3, (186, 216, 232)), (0.55, (255, 236, 210)), (1.0, (246, 232, 196))],
@@ -281,7 +315,7 @@ def scene_rainbow(index: int) -> tuple[Image.Image, dict]:
             "rain": False,
             "double": False,
             "dusk": False,
-            "arc": (420, 1080, 580, 24, 150, 210, 350),
+            "arc": (420, 980, 580, 24, 150, 210, 350),
         },
         {  # 3 双虹薄阴
             "sky": [(0.0, (118, 164, 196)), (0.28, (176, 200, 214)), (0.52, (232, 214, 186)), (1.0, (236, 226, 200))],
@@ -295,7 +329,7 @@ def scene_rainbow(index: int) -> tuple[Image.Image, dict]:
             "rain": True,
             "double": True,
             "dusk": False,
-            "arc": (W // 2 + 40, 1040, 600, 26, 150, 200, 338),
+            "arc": (W // 2 + 40, 940, 600, 26, 150, 200, 338),
         },
         {  # 4 金晖
             "sky": [(0.0, (92, 140, 196)), (0.26, (255, 176, 110)), (0.5, (255, 214, 150)), (1.0, (255, 228, 176))],
@@ -309,7 +343,7 @@ def scene_rainbow(index: int) -> tuple[Image.Image, dict]:
             "rain": False,
             "double": False,
             "dusk": False,
-            "arc": (700, 1120, 560, 24, 140, 188, 332),
+            "arc": (700, 1020, 560, 24, 140, 188, 332),
         },
         {  # 5 黄昏
             "sky": [(0.0, (32, 40, 78)), (0.28, (86, 58, 120)), (0.5, (196, 92, 86)), (1.0, (48, 44, 58))],
@@ -323,7 +357,7 @@ def scene_rainbow(index: int) -> tuple[Image.Image, dict]:
             "rain": False,
             "double": False,
             "dusk": True,
-            "arc": (W // 2 - 30, 1080, 620, 22, 90, 200, 340),
+            "arc": (W // 2 - 30, 980, 620, 22, 90, 200, 340),
         },
     )
     v = variants[max(0, min(4, index - 1))]
@@ -462,13 +496,16 @@ def scene_water(index: int) -> tuple[Image.Image, dict]:
     ]
     sky = vgrad(skies[index - 1]).convert("RGBA")
     d = ImageDraw.Draw(sky)
+    for i in range(5):
+        y = 90 + i * 32
+        d.arc((-80, y, W + 80, y + 70), 0, 180, fill=(255, 255, 255, 22), width=2)
     for i in range(22):
         y = 980 + i * 42
         a = 28 + (i % 5) * 6
         d.arc((-80, y, W + 80, y + 90), 0, 180, fill=(255, 255, 255, a), width=3)
-    boat = [(140, 1680), (280, 1648), (420, 1680), (390, 1710), (170, 1710)]
+    boat = [(140, 1810), (280, 1778), (420, 1810), (390, 1840), (170, 1840)]
     d.polygon(boat, fill=(186, 92, 58, 210))
-    d.polygon([(280, 1648), (286, 1500), (298, 1648)], fill=(236, 220, 196, 220))
+    d.polygon([(280, 1778), (286, 1640), (298, 1778)], fill=(236, 220, 196, 220))
     rgb = grain(sky.convert("RGB"), 11, 0.03)
     dusk = index == 5
     return rgb, {
@@ -518,15 +555,15 @@ def scene_pitch(index: int) -> tuple[Image.Image, dict]:
             d.polygon([(x, 420), (x + 18, 420), (x + 10, 900)], fill=(240, 230, 180, 28))
     grass = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     gd = ImageDraw.Draw(grass)
-    y0 = 780
+    y0 = 1680
     gd.polygon([( -40, H), (W + 40, H), (W - 80, y0), (120, y0)], fill=(46, 122, 62, 235))
     for i in range(8):
         yy = y0 + i * 140
         col = (56, 140, 72, 80) if i % 2 == 0 else (36, 100, 52, 70)
         gd.rectangle((0, yy, W, yy + 140), fill=col)
-    gd.ellipse((W // 2 - 90, 1180, W // 2 + 90, 1360), outline=(244, 247, 238, 160), width=4)
-    gd.line((80, 980, W - 80, 980), fill=(244, 247, 238, 140), width=3)
-    gd.rectangle((W // 2 - 160, 860, W // 2 + 160, 980), outline=(244, 247, 238, 150), width=3)
+    gd.ellipse((W // 2 - 90, 1760, W // 2 + 90, 1900), outline=(244, 247, 238, 160), width=4)
+    gd.line((80, 1720, W - 80, 1720), fill=(244, 247, 238, 140), width=3)
+    gd.rectangle((W // 2 - 160, 1688, W // 2 + 160, 1760), outline=(244, 247, 238, 150), width=3)
     grass = grass.filter(ImageFilter.GaussianBlur(1))
     sky = Image.alpha_composite(sky, grass)
     rgb = grain(sky.convert("RGB"), 14, 0.05)
@@ -570,63 +607,107 @@ def scene_paper(index: int) -> tuple[Image.Image, dict]:
     }
 
 
+def scene_poster(motif: str, index: int) -> tuple[Image.Image, dict]:
+    """只给铁道/工程品类：深蓝工程纸菱格。禁止套到虹/球/木。"""
+    kind = resolve_motif(motif)
+    tints = {
+        "rail": ((10, 36, 82), (6, 18, 44), (56, 150, 220)),
+        "rainbow": ((10, 36, 82), (6, 18, 44), (56, 150, 220)),
+        "pitch": ((8, 40, 32), (4, 18, 16), (90, 176, 86)),
+        "wood": ((42, 28, 18), (18, 12, 8), (210, 150, 88)),
+        "night": ((10, 18, 48), (4, 8, 22), (120, 170, 220)),
+        "water": ((8, 36, 64), (4, 16, 32), (80, 180, 210)),
+        "paper": ((24, 32, 48), (10, 14, 24), (180, 196, 214)),
+    }
+    top, bot, accent = tints.get(kind, tints["rail"])
+    shift = (index - 3) * 3
+    top = tuple(max(0, min(255, c + shift)) for c in top)
+    bot = tuple(max(0, min(255, c + shift // 2)) for c in bot)
+    sky = vgrad([(0.0, top), (1.0, bot)]).convert("RGBA")
+    grid = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grid)
+    step = 56
+    a = 28
+    for x in range(-H, W + H, step):
+        gd.line((x, 0, x + H, H), fill=(255, 255, 255, a), width=1)
+        gd.line((x, H, x + H, 0), fill=(255, 255, 255, a), width=1)
+    sky = Image.alpha_composite(sky, grid)
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse((180, 520, 900, 1680), fill=accent + (28,))
+    sky = Image.alpha_composite(sky, glow.filter(ImageFilter.GaussianBlur(48)))
+    rgb = grain(sky.convert("RGB"), 10, 0.03)
+    return rgb, {
+        "title": (255, 255, 255),
+        "sub": (186, 210, 230),
+        "chip": (236, 244, 255),
+        "accent": accent,
+        "shadow": (0, 0, 0, 90),
+        "bar": [accent],
+    }
+
+
+def with_poster_ink(ink: dict) -> dict:
+    out = dict(ink)
+    t = out["title"]
+    lum = 0.299 * t[0] + 0.587 * t[1] + 0.114 * t[2]
+    bars = out.get("bar") or [t]
+    out.setdefault("accent", tuple(bars[0][:3]))
+    out.setdefault("chip", (236, 244, 255) if lum > 160 else t)
+    out["_light_bg"] = lum < 160
+    return out
+
+
 def world(motif: str, index: int) -> tuple[Image.Image, dict]:
     kind = resolve_motif(motif)
     if kind == "rainbow":
-        return scene_rainbow(index)
-    if kind == "night":
-        return scene_night(index)
-    if kind == "water":
-        return scene_water(index)
-    if kind == "wood":
-        return scene_wood(index)
-    if kind == "pitch":
-        return scene_pitch(index)
-    return scene_paper(index)
+        im, ink = scene_rainbow(index)
+    elif kind == "night":
+        im, ink = scene_night(index)
+    elif kind == "water":
+        im, ink = scene_water(index)
+    elif kind == "wood":
+        im, ink = scene_wood(index)
+    elif kind == "pitch":
+        im, ink = scene_pitch(index)
+    elif kind == "rail":
+        im, ink = scene_poster(motif, index)
+    else:
+        im, ink = scene_paper(index)
+    return im, with_poster_ink(ink)
 
 
-def paint_intro(base: Image.Image, title: str, sub: str, ink: dict) -> Image.Image:
+def paint_intro(base: Image.Image, title: str, sub: str, ink: dict, chip: str) -> Image.Image:
     layer = base.convert("RGBA")
-    title_lines, title_f = wrap_title(title, max_w=920, start=54)
+    title_lines, title_f = wrap_title(title, max_w=960, start=56)
     sub_f = font(26, bold=False)
-    probe = ImageDraw.Draw(layer)
-    line_h = int(title_f.size * 1.18)
-    top = 56
+    chip_f = font(22, bold=True)
+    dtmp = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    line_h = int(title_f.size * 1.12)
+
     shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(shadow)
-    dtmp = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    title_top = 118
     for i, line in enumerate(title_lines):
-        y = top + i * line_h
-        tracked_text(sd, line, y + 2, title_f, ink["shadow"], tracking=2.0)
+        tracked_text(sd, line, title_top + i * line_h + 2, title_f, ink["shadow"], tracking=1.2)
     sw = dtmp.textlength(sub, font=sub_f)
-    sy = top + len(title_lines) * line_h + 10
+    sy = title_top + len(title_lines) * line_h + 8
     sd.text(((W - sw) / 2, sy + 1), sub, fill=ink["shadow"], font=sub_f)
-    shadow = shadow.filter(ImageFilter.GaussianBlur(4))
-    layer = Image.alpha_composite(layer, shadow)
+    layer = Image.alpha_composite(layer, shadow.filter(ImageFilter.GaussianBlur(4)))
 
     d = ImageDraw.Draw(layer)
-    last_total = 0.0
-    last_y = top
-    glyph_h = title_f.size
+    if chip:
+        cw = dtmp.textlength(chip, font=chip_f) + 52
+        ch = 44
+        cx0 = (W - cw) / 2
+        cy0 = 46
+        pill = (20, 24, 32, 38) if ink.get("_light_bg") else (255, 255, 255, 28)
+        d.rounded_rectangle((cx0, cy0, cx0 + cw, cy0 + ch), radius=22, fill=pill)
+        d.ellipse((cx0 + 10, cy0 + 10, cx0 + 34, cy0 + 34), fill=ink["accent"] + (230,))
+        d.text((cx0 + 42, cy0 + 8), chip, fill=ink["chip"] + (255,), font=chip_f)
+
     for i, line in enumerate(title_lines):
-        y = top + i * line_h
-        _, last_y, last_total = tracked_text(d, line, y, title_f, ink["title"] + (255,), tracking=2.0)
-        box = d.textbbox((0, 0), line, font=title_f)
-        glyph_h = max(glyph_h, box[3] - box[1])
-    # 本品主色短条，禁止非彩虹包套七色虹
-    bar_cols = ink.get("bar") or RAINBOW
-    bar_w = min(280, int(last_total * 0.42) + 40)
-    bx = (W - bar_w) // 2
-    by = last_y + glyph_h + 14
-    n = max(3, min(len(bar_cols), 5))
-    cols = list(bar_cols[:n])
-    if len(cols) < n:
-        cols = (cols * n)[:n]
-    seg = bar_w / n
-    for i, col in enumerate(cols):
-        rgb = col[:3] if len(col) >= 3 else col
-        d.rounded_rectangle((bx + i * seg + 1, by, bx + (i + 1) * seg - 1, by + 6), radius=3, fill=rgb + (230,))
-    d.text(((W - sw) / 2, by + 16), sub, fill=ink["sub"] + (255,), font=sub_f)
+        tracked_text(d, line, title_top + i * line_h, title_f, ink["title"] + (255,), tracking=1.2)
+    d.text(((W - sw) / 2, sy), sub, fill=ink["sub"] + (255,), font=sub_f)
     return layer.convert("RGB")
 
 
@@ -660,38 +741,46 @@ def fit_phone(src: Image.Image, box_w: int, box_h: int) -> Image.Image:
     return canvas
 
 
-def compose(shot: Path, title: str, sub: str, dest: Path, crop_top: float, motif: str, index: int) -> None:
+def compose(
+    shot: Path,
+    title: str,
+    sub: str,
+    dest: Path,
+    crop_top: float,
+    motif: str,
+    index: int,
+    chip: str,
+) -> None:
     canvas, ink = world(motif, index)
-    canvas = paint_intro(canvas, title, sub, ink)
+    canvas = paint_intro(canvas, title, sub, ink, chip)
 
-    bezel = 18
+    bezel = 14
     raw = strip_chrome(Image.open(shot), crop_top)
     sw, sh = raw.size
-    max_w, max_h = 740, 1540
+    max_w, max_h = 720, 1480
     scale = min(max_w / sw, max_h / sh)
     inner_w, inner_h = max(1, int(sw * scale)), max(1, int(sh * scale))
     frame_w, frame_h = inner_w + bezel * 2, inner_h + bezel * 2
     pad_x = (W - frame_w) // 2
-    top = 248
-    radius = 58
+    top = 268
+    radius = 52
 
-    phone = rounded(fit_phone(raw, inner_w, inner_h), radius - 12)
+    phone = rounded(fit_phone(raw, inner_w, inner_h), radius - 10)
     base = canvas.convert("RGBA")
 
     shadow = Image.new("RGBA", (frame_w + 80, frame_h + 80), (0, 0, 0, 0))
     ImageDraw.Draw(shadow).rounded_rectangle(
-        (24, 36, frame_w + 24, frame_h + 28), radius=radius, fill=(30, 40, 50, 90)
+        (24, 36, frame_w + 24, frame_h + 28), radius=radius, fill=(0, 0, 0, 110)
     )
-    shadow = shadow.filter(ImageFilter.GaussianBlur(26))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(22))
     base.alpha_composite(shadow, (pad_x - 24, top - 12))
 
-    shell = Image.new("RGBA", (frame_w, frame_h), (0, 0, 0, 0))
+    shell = Image.new("RGBA", (frame_w + 16, frame_h), (0, 0, 0, 0))
     sd = ImageDraw.Draw(shell)
-    sd.rounded_rectangle((0, 0, frame_w - 1, frame_h - 1), radius=radius, fill=(248, 246, 242, 255))
-    sd.rounded_rectangle((3, 3, frame_w - 4, frame_h - 4), radius=radius - 3, outline=(40, 40, 40, 30), width=2)
-    # 听筒，让框像真机而不是圆角卡片
-    cx = frame_w // 2
-    sd.rounded_rectangle((cx - 34, 11, cx + 34, 19), radius=4, fill=(40, 40, 40, 45))
+    sd.rounded_rectangle((0, 0, frame_w - 1, frame_h - 1), radius=radius, fill=(18, 22, 28, 255))
+    # 侧键，像真机不是白卡片
+    sd.rounded_rectangle((frame_w - 4, 220, frame_w + 8, 300), radius=3, fill=(18, 22, 28, 255))
+    sd.rounded_rectangle((frame_w - 4, 330, frame_w + 8, 430), radius=3, fill=(18, 22, 28, 255))
     base.alpha_composite(shell, (pad_x, top))
     base.alpha_composite(phone, (pad_x + bezel, top + bezel))
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -700,12 +789,8 @@ def compose(shot: Path, title: str, sub: str, dest: Path, crop_top: float, motif
 
 
 def crop_for(path: Path, index: int) -> float:
-    name = path.name.lower()
-    if index == 1 or "home" in name:
-        return 210 / 1600
-    if "mine" in name:
-        return 0.145
-    return 0.050
+    # 真机框里保留界面；只裁掉底部小横条。海报标题区另外禁止写应用名。
+    return 0.0
 
 
 def main() -> None:
@@ -714,20 +799,39 @@ def main() -> None:
     p.add_argument(
         "--motif",
         required=True,
-        help="本品类：pitch / wood / rainbow / night / water。禁止漏传落到彩虹。",
+        help="本包内容主题：比分/pitch、虹/rainbow、木/wood、铁道/rail。从 INTAKE 抄，禁止漏传。",
     )
     p.add_argument("--shot", action="append", default=[])
     p.add_argument("--title", action="append", default=[])
     p.add_argument("--sub", action="append", default=[])
+    p.add_argument("--chip", default="", help="顶栏 Chip，品类/台名，禁止商店应用名")
     args = p.parse_args()
+    if not args.chip:
+        raw = args.motif
+        if "比分" in raw:
+            args.chip = "比分台"
+        elif "计分" in raw:
+            args.chip = "计分台"
+        elif "走位" in raw:
+            args.chip = "走位台"
+        else:
+            args.chip = {
+                "rainbow": "配比台",
+                "pitch": "球场台",
+                "wood": "木作台",
+                "night": "夜空台",
+                "water": "水面台",
+                "rail": "铁道台",
+                "paper": "工作台",
+            }[resolve_motif(args.motif)]
     if not (len(args.shot) == len(args.title) == len(args.sub)):
         raise SystemExit("--shot / --title / --sub must be same count")
     banned = ("认彩虹", "CAST", "cast")
     for t, u in zip(args.title, args.sub):
-        blob = t + u
+        blob = t + u + (args.chip or "")
         for b in banned:
             if b.lower() in blob.lower():
-                raise SystemExit(f"store shot copy must not include app name: {b!r} in {t!r}/{u!r}")
+                raise SystemExit(f"store shot copy must not include app name: {b!r} in {t!r}/{u!r}/{args.chip!r}")
     chosen = _font_file()
     if chosen is None:
         raise SystemExit(
@@ -738,7 +842,16 @@ def main() -> None:
     print("store-shot motif", resolve_motif(args.motif), "from", args.motif)
     out = Path(args.out)
     for i, (s, t, u) in enumerate(zip(args.shot, args.title, args.sub), 1):
-        compose(Path(s), t, u, out / f"feature-{i:02d}.png", crop_for(Path(s), i), args.motif, i)
+        compose(
+            Path(s),
+            t,
+            u,
+            out / f"feature-{i:02d}.png",
+            crop_for(Path(s), i),
+            args.motif,
+            i,
+            args.chip,
+        )
 
 
 if __name__ == "__main__":

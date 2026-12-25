@@ -22,7 +22,7 @@ python3 $SKILL_ROOT/scripts/scaffold_a_project.py \
 - A namespace 另随机小写（非 com.ironpulse）；**versionCode=1**（大版本 1），**versionName=1.0.x**（x 随机 1–9）
 - 用户开工项：[user-intake.md](user-intake.md)。缺 icon/URL/签名也先写完 A+B；对照表未齐不要 seal、不要 keytool、不要 release
 - 协议邮箱电话：`python3 scripts/make_contact.py --json`
-- 写齐 A 面：`HubActivity`（必须叫这个名）+ 台 + 画布 + 三工具 + **该平台周围页** + 我的产品区。数量和版式按该平台「规模/版式」（[xiaomi.md](xiaomi.md) / [vivo.md](vivo.md)）：工作面 ≥10、主台面 ≥6 控件、首页 ≥4 区。**小米**：配方/练习/记录（14 题可以用）。**vivo**：两条/对照/记下，不要练习 14 题。禁止复印观星页树。
+- 写齐 A 面：`HubActivity`（必须叫这个名）+ 台 + 画布 + 三工具 + **该平台周围页** + 我的产品区。数量和版式按该平台「规模/版式」（[xiaomi.md](xiaomi.md) / [vivo.md](vivo.md)）：工作面 ≥10、主台面 ≥6 控件、首页 ≥4 区。**小米**：配方/练习/记录（14 题可以用）。**vivo**：第二台面/对照/记下，栏名客户能懂，不要练习 14 题。禁止复印观星页树。
 - **不允许薄壳**（[quality-gate.md](quality-gate.md)）：密度非常高，像认真做的独立工具。壳的形状跟**平台 + 台**走：小米用 [page-tree.md](page-tree.md) A / [xiaomi.md](xiaomi.md)；vivo 用 [vivo.md](vivo.md)；造景用造景 page-tree。禁止把另一平台页树套过来。
 - **页树按平台**。小米不要拆配方/练习。vivo 不加资讯/知识查询/科普阅读，原槽换成厚动手页，见 [category-bank.md](category-bank.md)。两套：**列表只能当辅，首页必须是台面**；店详**只写能动手完成的事**。
 - **多品类思维**：每套按本品类重想主界面。只换色换名、或认错台做成另一套壳 = 没做完。
@@ -53,7 +53,7 @@ python3 $SKILL_ROOT/scripts/inject_yjvehicle_b.py \
 - 工作台容器：Chip × 3、画布卡、四格、滑条组、对比/保存/复制/重置
 - 对比页：左右 `Illustration` + 结果对照 + 参数对照 + 换参照
 - 案例库 / 配方：小米用（Chip 过滤 + 收藏 + 详情套用）。vivo 不要做成样张图册
-- 周围页：跟平台+品类走。小米工作台可以用 14 题。vivo 走两条/对照/记下。必须厚、必须能回灌主控件
+- 周围页：跟平台+品类走。小米工作台可以用 14 题。vivo 走第二台面/对照/记下，栏名客户能懂。必须厚、必须能回灌主控件
 - 记录：Realm（或等价本地库）一条 = toolId + values[] + note + time
 - 我的：分组卡片。头像区用应用 icon + 昵称 + 收藏/记录/练习计数；**消息常驻**（未读红点数字，仿真机 `#FF3B30`）；YJVehicle 四项；本机（清缓存不清消息、版本）。禁止设置行堆叠
 - 首页标题左边放应用图标（`getApplicationInfo().icon`，即用户给的 icon）

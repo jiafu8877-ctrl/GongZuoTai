@@ -27,6 +27,10 @@ python3 <skill>/scripts/publish_privacy.py \
   --push
 ```
 
+## 开工就要说（不要等到推页失败）
+
+发隐私页之前，第一轮回复就要告诉用户：页会发到 `https://Lantern8688.github.io/`，仓是 `Lantern8688/Lantern8688.github.io`，需要哪个 GitHub 账号能写这个仓。用户说「用我之前给的那个账号」就用那个号，不要改成别的号。细则也写在 [user-intake.md](user-intake.md)「开工先说准备」。
+
 ## 用户需要配合（只这一件）
 
 本机 git 用户是 `jiafu8877-ctrl`，Pages 仓在 **Lantern8688** 名下，没有写权限就 push 不上去。

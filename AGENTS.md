@@ -7,10 +7,10 @@
 3. 只改用户点名的工程目录。名字像的兄弟文件夹禁止碰。
 4. 生成前 `python3 scripts/sync_ledger.py pull`。每套完毕必须把 `ledger/apps.json` push 回 **main**。
 5. B 面和协议模板在 `skills/hobby-workbench-pipeline/donor/` 与 `legal/`，不要再去某台电脑的 Downloads 里找 YJVehicle。
-6. **商店包不要打。** 审核用 `install_for_qa.py`：有 adb 真机就自己装；没有就开已有模拟器再装。禁止等用户 Studio Run。禁止 `assembleOtherRelease` / `bundle*`。本对话审核通过后**等用户验收**。用户明文验收通过才出五张 1080×1920 商店图、写一句话（≤15 字）和详情介绍。**每一张背景按当前这包内容风格**，禁止套上一套的天、禁止非彩虹包用七色虹条。五图跑完后再告诉用户自己 `assembleOtherRelease`。用户没验收不准拍商店图。
+6. **商店包不要打。** 审核用 `install_for_qa.py`：有 adb 真机就自己装；没有就开已有模拟器再装。禁止等用户 Studio Run。禁止 `assembleOtherRelease` / `bundle*`。本对话审核通过后**等用户验收**。用户明文验收通过才出五张 1080×1920 商店图（铁道模型排版壳：顶 Chip + 大标题/副文 + 中间真机框）、写一句话（≤15 字）和详情介绍。**背景必须切合当前这包品类内容**（应用里有关什么就画什么：比分→球场，配比→虹，铁道才用菱格），禁止套上一套的天、禁止非彩虹包用七色虹条。五图跑完后再告诉用户自己 `assembleOtherRelease`。用户没验收不准拍商店图。
 7. **对照表有缺必须提醒。** 只认 `DELIVER/INTAKE.md` 一张。每轮把还标「缺」的项贴出来。不准只写文件不说话。
-8. **先认平台再跑 00–10。** 用户说做小米还是 vivo；没说先问。小米走 [`xiaomi.md`](skills/hobby-workbench-pipeline/xiaomi.md)（页树 + 条款 36 + 规模/版式）。vivo 走 [`vivo.md`](skills/hobby-workbench-pipeline/vivo.md)（页树 + 市场闸 + 规模/版式）。分流见 [`platforms.md`](skills/hobby-workbench-pipeline/platforms.md)。功能数已经写在对应工作流里，不要另跑一套。禁止复印观星内容。主顺序只在 [`SKILL.md`](skills/hobby-workbench-pipeline/SKILL.md) 的 00–10。生名先按 [`naming.md`](skills/hobby-workbench-pipeline/naming.md) 定名前名，用户点头才建工程。其它 md 是细则，不要另写一套步骤。不准把 vivo 闸套到小米包上，也不准把小米页树套到 vivo 包上。
-9. **开发者 + 审核员同一趟。** 审核员从写第一页就跟着，真机跑完还要精益求精：UI/按钮/功能/密度还能优化就继续改。交到用户手里必须没 bug、密度极强、使用感很强。**审核尺子跟平台**：小米条款 36 + 配方/练习；vivo 资讯闸 + 真物件。按 [`thicken.md`](skills/hobby-workbench-pipeline/thicken.md) 自己发明本品类加厚。写完立刻按 [`reviewer.md`](skills/hobby-workbench-pipeline/reviewer.md) 真机测。破相、空卡、一种台面交差不准用「通过（附建议）」放过。禁止请用户另开窗口。未通过不准交给客户。
+8. **开工先说准备，再认平台跑 00–10。** 第一轮就要告诉用户：平台、名称、公司、图、两个 URL、签名，以及 GitHub 台账和隐私页要用哪个账号、要不要加协作者或 PAT。细则见 [`user-intake.md`](skills/hobby-workbench-pipeline/user-intake.md)。用户说做小米还是 vivo；没说先问。小米走 [`xiaomi.md`](skills/hobby-workbench-pipeline/xiaomi.md)（页树 + 条款 36 + 规模/版式）。vivo 走 [`vivo.md`](skills/hobby-workbench-pipeline/vivo.md)（页树 + 市场闸 + 规模/版式）。分流见 [`platforms.md`](skills/hobby-workbench-pipeline/platforms.md)。功能数已经写在对应工作流里，不要另跑一套。禁止复印观星内容。主顺序只在 [`SKILL.md`](skills/hobby-workbench-pipeline/SKILL.md) 的 00–10。生名先按 [`naming.md`](skills/hobby-workbench-pipeline/naming.md) 定名前名，用户点头才建工程。其它 md 是细则，不要另写一套步骤。不准把 vivo 闸套到小米包上，也不准把小米页树套到 vivo 包上。
+9. **开发者 + 审核员同一趟。** 审核员从写第一页就跟着，真机跑完还要精益求精：UI/按钮/功能/密度还能优化就继续改。交到用户手里必须没 bug、密度极强、使用感很强。**审核尺子跟平台**：小米条款 36 + 配方/练习；vivo 资讯闸 + 真物件。按 [`thicken.md`](skills/hobby-workbench-pipeline/thicken.md) 自己发明本品类加厚。写完立刻按 [`reviewer.md`](skills/hobby-workbench-pipeline/reviewer.md) 真机测。**手指滑走马灯一下停一页**；栏名客户能懂，禁止照抄「两条」；现实体验要逼真、主画布够大；交互调参按实际情况加模拟，模拟能全屏并在里面切人称/天气/场景/关键参数。破相、空卡、一种台面交差不准用「通过（附建议）」放过。禁止请用户另开窗口。未通过不准交给客户。
 10. **同步后必问提其他平台。** 第一包完成并 push 后问用户要不要提。要 → 按 [`store-clone.md`](skills/hobby-workbench-pipeline/store-clone.md) 复制成 `xxxx2`，只删 2 里签名；只要包名（不给=第一包）、公司、地址、应用名、两个 URL、签名名、icon、launch。隐私 `xxxx.html` → `xxxx2.html`。不要动第一包，不要重做 A。**同一套应用做过图就不要再做五图**（复制的 xxxx2、只换身份也不拍；换包名同样不拍）。
 
 开工咒语（用户可贴）：
@@ -19,6 +19,7 @@
 按 GongZuoTai 仓库 skills/hobby-workbench-pipeline 跑。
 先读 SKILL.md、portable.md、platforms.md。
 先问做小米还是 vivo，再走对应工作流。
+开工先把要准备的事说清楚（公司、图、URL、签名、GitHub 台账和隐私页账号）。
 文件优先于任何聊天记忆。
 只改我点名的工程目录。
 ```

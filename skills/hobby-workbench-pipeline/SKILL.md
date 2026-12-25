@@ -20,7 +20,7 @@ disable-model-invocation: true
 
 **权威副本**：`jiafu8877-ctrl/GongZuoTai` → `skills/hobby-workbench-pipeline/`。换电脑、换 AI、新开对话，都从这份文件跑，禁止靠聊天记忆。冷启动、路径发现、工程锁见 [portable.md](portable.md)。
 
-**开工第一句**：先认平台。用户说做**小米**还是 **vivo** → 读 [platforms.md](platforms.md) 再进对应文件（[xiaomi.md](xiaomi.md) / [vivo.md](vivo.md)）。没说就先问一句，不准建工程、不准写 A。两套各自独立，不准混闸。  
+**开工第一句**：先把 [user-intake.md](user-intake.md)「开工先说准备」整份清单贴给用户（平台、名称、公司、图、两个 URL、签名、GitHub 台账、GitHub 隐私页账号）。**GitHub 账号和协作者/PAT 必须提前说**，不准写完代码、推页失败才补。然后再认平台。用户说做**小米**还是 **vivo** → 读 [platforms.md](platforms.md) 再进对应文件（[xiaomi.md](xiaomi.md) / [vivo.md](vivo.md)）。没说就先问一句，不准建工程、不准写 A。两套各自独立，不准混闸。  
 然后你同时是起名、开发者、审核员，不要让用户另开窗口。**审核员从写第一页就跟着**，真机跑完还要精益求精：UI / 按钮 / 功能 / 密度还能优化就切回开发者继续改。交到用户手里必须没 bug、密度极强、使用感很强。**画布按平台**：vivo 必须像真物件（[craft.md](craft.md)）；小米按 [xiaomi.md](xiaomi.md) 专属台面能拖、有肉眼结果，不要用 vivo 真物件/立体闸把虹条判假。用户给生名（乐鱼体育）先按 [naming.md](naming.md) 取前名+后缀+品类方案，**点头之前不准建工程、不准写 A**。名称定了再按 [developer-stance.md](developer-stance.md) 和 [thicken.md](thicken.md) 写：本品类能想到的加厚**自己发明**，不要等用户开口。破相/薄密度不准用「附建议」放过。工作流用到用户不用操心。
 
 七包（NMCA / ETBAG / DMS / BkMS / YJDorgp / ECSS / BeikeCloud）已经把**机器**反出来了。  
@@ -32,7 +32,7 @@ disable-model-invocation: true
 **换商店**：第一包完成并同步后**必须问**要不要提其他平台。用户说要 → 按 [store-clone.md](store-clone.md) 把 `xxxx` 整份复制成 `xxxx2`，只在 2 里删第一包签名，A 面不改。用户点名已有的 `xxxx2` 才按 [store-port.md](store-port.md) 在那一目录换身份。包名不给就沿用第一包；隐私第一包 `xxxx.html` → 第二包 `xxxx2.html`。禁止重做 A。
 
 **市场闸按平台，不准混。写 A、审核、细则都先看 INTAKE 平台，禁止把另一套套过来：**  
-- **vivo** → [vivo.md](vivo.md) + [category-bank.md](category-bank.md)：不要资讯/知识查询/科普阅读；原槽换成两条/对照这类动手页。偷换三处（使用说明/知识角；Chip+列表+长文；简介了解知识）vivo 硬拦。主画布真物件；配比类立体可转。  
+- **vivo** → [vivo.md](vivo.md) + [category-bank.md](category-bank.md)：不要资讯/知识查询/科普阅读；原槽换成第二台面/对照这类动手页，**栏名客户能懂，禁止每套都叫「两条」**。偷换三处（使用说明/知识角；Chip+列表+长文；简介了解知识）vivo 硬拦。主画布真物件、够大；配比类立体可转。现实体验要逼真；交互调参按实际情况加可全屏的模拟。  
 - **小米** → [xiaomi.md](xiaomi.md)：彩虹配比台验收页树（配比/配方/练习/记录）+ 条款 36。配方墙和看图选参数要保留、要厚。**不要**用 vivo 闸去拆。首页仍必须是台面不是目录壳。店详写能动手完成的事，不要写成百科。
 
 **批量复用的是机器，不是品类。** 禁止再做恐龙 / 陶艺 / 露营 / 光学 / 咖啡 / 轨道 / 水族，禁止再做「换个兴趣、同一套五栏滑条墙」。  
@@ -52,8 +52,8 @@ B 面 + 法律壳：[b-side.md](b-side.md) · [legal-mine.md](legal-mine.md)（�
 可移植冷启动：[portable.md](portable.md)  
 编码：[generate-recipe.md](generate-recipe.md) · [improve-backlog.md](improve-backlog.md)  
 闭环 / 功能密度 / 开发者自测：[closed-loops.md](closed-loops.md)（**不等用户挑**；上一套的断环是下一套地板）  
-**扩散加厚（每套自己发明）**：[thicken.md](thicken.md)。用户不是产品经理。会换几种对象、用三天会缺什么、卡片截给审核员看不破相——写 A 前写进 stance。禁止只给点名的那一套打补丁。  
-**精益求精**：审核员觉得 UI/按钮/功能/密度还能优化就必须返工。vivo 另按 [craft.md](craft.md) 主画布像真物件。交到用户手里：没 bug、密度极强、使用感很强。  
+**扩散加厚（每套自己发明）**：[thicken.md](thicken.md)。用户不是产品经理。会换几种对象、用三天会缺什么、卡片截给审核员看不破相、本品类要哪几种排版手势（正反一直滑 + 按品类发明用得上的，配比才转环，走位不要转圈）、现实体验要不要逼真活物、调参后要不要加模拟——写 A 前写进 stance。禁止只给点名的那一套打补丁。用户点过的注意项见 thicken.md 末节，下一套当地板。  
+**精益求精**：审核员觉得 UI/按钮/功能/密度还能优化就必须返工。**布局要对齐好看**：字切边、叠在图上、一行不齐、露出半截字 = 返工。vivo 另按 [craft.md](craft.md) 主画布像真物件。交到用户手里：没 bug、密度极强、使用感很强。  
 **审核员（同一趟自动跑）**：[reviewer.md](reviewer.md)。开工就带着这个角色，写每一页时就在场，跑完还要做精益求精闸。开发者写完立刻切审核员真机测，不通过就同一对话返工再测。**禁止请用户另开窗口。** `DELIVER/REVIEW.md` 结论「通过」之后，**等用户明文验收通过**再出商店五图。用户没点头不准拍。
 
 **GitHub 工作台（固定仓库）**：<https://github.com/jiafu8877-ctrl/GongZuoTai>  
@@ -139,8 +139,8 @@ Tool {
 开工先读 [portable.md](portable.md)：文件优先于聊天记忆；只改用户点名的 PROJECT_ROOT；兄弟目录禁止碰。
 00. **起名闸（硬）**。生名按 [naming.md](naming.md) 出主推+备选（前名含前半每个字、可换序、不直白不牵强；后缀=后半+应用提示；附品类/台/30秒/主控件）。用户没点「用哪条」：禁止新建、禁止脚手架、禁止写 A。不满意按他这句再取。已同时写死应用名称和品类 → 跳过 00。换店/改已有目录不走 00。
 0. pull GongZuoTai 台账。新品类才在 $HOME/Downloads/<确认的前名>/ **新建**工程（不要复制 YJVehicle）。先跑 `detect_android_env.py`：Studio 用这台电脑已装的最新一份；SDK/NDK/compileSdk 用这台 Studio **现成**的（最高已装完整包），用户没点名不要改、不要另下。再 `scaffold_a_project.py` 落 Hub 空壳。用户说改已有目录 X → 只打开 X，不新建、不改兄弟工程。**A 面按平台**：小米保留配方/练习并做厚（[xiaomi.md](xiaomi.md)）；vivo 资讯/查询/科普不要做，原槽换成厚动手页（[vivo.md](vivo.md)）。不许留空，也不许把另一套页树套过来
-0b. 当顶级开发者先想（写入 DELIVER/stance.txt）：这品类人 30 秒干什么；这一台主控件为什么不是上一套；周围页为什么是这几个。**按该平台「规模」表**写清工作面 ≥10、主台面 ≥6 控件、首页 ≥4 区分别落在哪。**小米**写清配方墙/看图选参数/记录怎么回灌台面。**vivo**写清资讯/查询/科普的原槽换成了哪几个厚动手页。再按 [thicken.md](thicken.md) 写五句——会换几种对象、用三天会缺什么、卡片给审核员看、Chip 会不会滚走、上一套破相当地板。答案必须是本品类的，禁止抄「四种球场」当宇宙模板。形状跟台走，密度不许薄。审核员这一步已经在场，空卡/一种台面就要拦
-1. 按 from-category.md + **该平台**页树 **和该平台规模/版式** 写齐 A 面。小米：配比/配方/练习/记录（[xiaomi.md](xiaomi.md)）。vivo：配比/两条/对照/记下（[vivo.md](vivo.md)），禁止配方图册和看图课。造景用造景密法。禁止薄壳。禁止把另一平台的底栏抄过来。
+0b. 当顶级开发者先想（写入 DELIVER/stance.txt）：这品类人 30 秒干什么；这一台主控件为什么不是上一套；周围页为什么是这几个。**按该平台「规模」表**写清工作面 ≥10、主台面 ≥6 控件、首页 ≥4 区分别落在哪。**小米**写清配方墙/看图选参数/记录怎么回灌台面。**vivo**写清资讯/查询/科普的原槽换成了哪几个厚动手页，栏名客户能懂。再按 [thicken.md](thicken.md) 写八句——会换几种对象、用三天会缺什么、卡片给审核员看、Chip 会不会滚走、上一套破相当地板、本品类要哪几种排版手势（正反一直滑 + 自创 ≥2 种，不要只会左右滑）、现实体验要不要逼真活物和够大的主画布、调参后要不要加可全屏的模拟。答案必须是本品类的，禁止抄「四种球场」当宇宙模板。形状跟台走，密度不许薄。审核员这一步已经在场，空卡/一种台面就要拦
+1. 按 from-category.md + **该平台**页树 **和该平台规模/版式** 写齐 A 面。小米：配比/配方/练习/记录（[xiaomi.md](xiaomi.md)）。vivo：配比/第二台面/对照/记下（[vivo.md](vivo.md)），栏名客户能懂，禁止配方图册和看图课。造景用造景密法。禁止薄壳。禁止把另一平台的底栏抄过来。
 1b. 对照 quality-gate.md：薄壳、空页、或「换了台还是上一套壳」就重做，不许注入 B 蒙混
 1c. 对照 closed-loops.md 当经验丰富、追求完美的开发者自测：每个可点入口有下一站，动作能在别的页看见。消息/计数/改备注/空态/会话续上 缺一条 = 没做完。禁止等用户说一点补一点
 2. inject_yjvehicle_b.py 注入 B + Consent + 我的四项，接上能编过；**不要**跑 `./gradlew`
@@ -150,7 +150,7 @@ Tool {
 4. 把 user-intake 对照表写入 `DELIVER/INTAKE.md` **并贴进回复**。表里还有「缺」：每一轮都重贴整表，点名还要用户补哪几项；禁止只写文件不提醒、禁止假装齐。缺的等补齐
 5. 齐了之后：place_brand.py 拷 icon（同时当 icon_logo）和 launch；seal_entry_url.py 只密封 **PROJECT_ROOT** 的 kGateUrl 与 kEntryUrl（无 pycryptodome 走脚本内 Java 回退，禁止 pip 死等）。keystore 用户已给或工程里已有 → 只写 keystore.properties，禁止再 keytool；没有才 make_keystore.py（CN=阿伟，O/L=用户公司名和地址，C=CN，别名和密码=签名名称）
 5b. 审核之前把隐私政策发到 GitHub Pages：[privacy-pages.md](privacy-pages.md)。`publish_privacy.py --push` → `https://Lantern8688.github.io/{拼音首字母}.html`。slug 已占用则 rch2/rch3，禁止覆盖。没写权限就停，等用户把 `jiafu8877-ctrl` 加成 Lantern8688.github.io 的 Write
-5c. **审核闸（硬）**：对照表齐后**本对话立刻**按 [reviewer.md](reviewer.md) 切成审核员测（尺子跟平台：小米 [xiaomi.md](xiaomi.md) + ANTI-36；vivo [vivo.md](vivo.md) + P0-7）。先 `python3 $SKILL_ROOT/scripts/install_for_qa.py --project PROJECT_ROOT`：adb 已连真机就装真机；没有真机就启动本机已有 AVD。禁止请用户 Studio Run、禁止另开窗口。写入 `DELIVER/REVIEW.md`。P0/P1、使用感弱、以及审核员觉得 UI/按钮/功能/密度还能优化 → 结论「返工」，同一趟切回开发者改产物，标「待复测」再测。不准「能用就过」。vivo 另加：画布假、立体不能转或不跟配比走 = 返工。小米不要用真物件闸把能拖的虹条判假。直到审核员愿意自己留在手机上。没有写完实测证据不准标通过。INTAKE「审核」不是通过 → **不准出商店图、不准向客户说做完**
+5c. **审核闸（硬）**：对照表齐后**本对话立刻**按 [reviewer.md](reviewer.md) 切成审核员测（尺子跟平台：小米 [xiaomi.md](xiaomi.md) + ANTI-36；vivo [vivo.md](vivo.md) + P0-7）。先 `python3 $SKILL_ROOT/scripts/install_for_qa.py --project PROJECT_ROOT`：adb 已连真机就装真机；没有真机就启动本机已有 AVD。禁止请用户 Studio Run、禁止另开窗口。写入 `DELIVER/REVIEW.md`。**走马灯必须手指滑，一下停一整页**；只点 ‹ › 不算测过。P0/P1、使用感弱、以及审核员觉得 UI/按钮/功能/密度还能优化 → 结论「返工」，同一趟切回开发者改产物，标「待复测」再测。不准「能用就过」。vivo 另加：画布假、立体不能转或不跟配比走、栏名叫「两条」、主画布太小、现实体验不逼真、该有的模拟不能全屏或全屏里切不了条件 = 返工。小米不要用真物件闸把能拖的虹条判假。直到审核员愿意自己留在手机上。没有写完实测证据不准标通过。INTAKE「审核」不是通过 → **不准出商店图、不准向客户说做完**
 6. 审核结论「通过」之后：**冻结** gradle `applicationId` 写入 INTAKE。INTAKE「五图」写成 **等用户验收**。回复里写清：本对话审核过了，请你验收；**验收通过再出商店图**。这一步禁止拍五图、禁止写 listing 交差。
 7. **用户明文验收通过**（「验收通过」「可以出商店图」「过了」）之后：按 [store-shots.md](store-shots.md) 出五张 1080×1920 + `store-listing.txt`。执行方禁止 `assembleOtherRelease` / `assembleGoogleRelease` / `bundle*`。五图出完后告诉用户商店包请他自己打 `assembleOtherRelease`（R8）。**不等他打完。** 用户没验收就出五图 = 工作流失败
 8. **台账同步（硬闸）**：`sync_ledger.py pull` → 新包 append / 换店或同品类加厚改同一条（品类、applicationId）→ `git push` 到 GongZuoTai **main**。`note` 写经验。没 push = 没完
@@ -192,7 +192,7 @@ N 的建议：一次 **3～4 套**。不要一次 7 套同构五栏——那就�
 
 ```
 台面.记下 ──► 记下页（载回/钉住/删除）
-两条.拷/取中间/用其中一条 ──► 首页台面
+第二台面.拷/取中间/用其中一套 ──► 首页台面
 对照.差多少 ──► 能用这条载回
 记下.载回 ──► Chip+主控件恢复
 我的.记录数 = 记下 Tab 条数
@@ -216,7 +216,7 @@ N 的建议：一次 **3～4 套**。不要一次 7 套同构五栏——那就�
   中间段每次新生成（约 17 位纯字母、大小写混）；末段 `keyboard` 不变，前缀只在 `you` / `he` / `she` 里抽一个。  
   用 `scripts/make_app_id.py` 生成，回执里写给用户看。禁止再用 `.app` 结尾。  
 - A namespace 仍是小写随机 Java 包（给 Hub/Consent 用），**不是**商店包名。上架包由**用户手动** `assembleOtherRelease` + R8 + `mapping.txt`；执行方不打
-- 商店五图 = **本包真机** 1080×1920；图上禁止应用名称、禁止状态栏电量/信号。**每一张背景按当前这包内容风格**（走位用球场/草/线/门，不要虹、不要上一套的天）。五张换光，物件仍是本品。禁止纯色底加几个字。见 [store-shots.md](store-shots.md)
+- 商店五图 = **本包真机** 1080×1920，铁道模型**排版壳**（顶 Chip + 大标题/副文 + 中间真机框）。**背景跟应用内容主题走**：应用里在干什么，外面就画什么（比分→球场，配比→虹，铁道→菱格）。图上标题区禁止应用名称。框里可留状态栏。不要套上一套的天、不要非彩虹包用七色虹条。禁止纯色底加几个字。见 [store-shots.md](store-shots.md)
 
 ## 交付回执（从 INTAKE 抄，不另建勾选）
 
