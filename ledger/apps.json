@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25T19:05:00+08:00",
+  "updated_at": "2026-12-25T19:22:00+08:00",
   "source": "canvas-factory-ledger",
   "forbidden_geometry": [
     "scale_compare",
@@ -180,7 +180,7 @@
       "generated_at": "2026-12-24",
       "submit_week": "2026-W01",
       "application_id": "com.VYElBSeacbBpUstpU.shekeyboard",
-      "note": "品类彩虹已占。CAST 原包 /Users/mac/Downloads/彩虹配比台 勿改。彩虹配比台2=/Users/mac/Downloads/彩虹配比台2 桌面认彩虹 郑州曹琼 隐私 rch2.html 签名 caihong。2026-12-25 工具面返工只改 2：商店仍报资讯/查询/科普，因为虹样/对缝仍是翻卡片看。已改底栏 配比/叠色/校尺/记下/我的。配比=拖缝+锁段+滑条+反转对半；叠色=上下两条活条平均/对消/套回；校尺=自己拨数字当尺。删图册/样张课/14题文案。versionName 1.0.5。真机通过等验收。旧五图不能交。工程包名 youkeyboard ≠ 已打 APK shekeyboard，对照表仍待用户确认。工作流已写死：翻卡片看即使没长文也算资讯/查询/科普，原槽必须换成第二台面/校尺，不能换成样张图册。"
+      "note": "品类彩虹已占。CAST 原包 /Users/mac/Downloads/彩虹配比台 勿改。彩虹配比台2=/Users/mac/Downloads/彩虹配比台2 桌面认彩虹 郑州曹琼 隐私 rch2.html 签名 caihong。2026-12-25 只改 2。1.0.9 按品类写回 blend：拖缝改配比，弯虹/横条/扇面/竖条，拆份计算器，底栏 配比/两条/对照/记下/我的。禁止借计分用掉。禁止临摹课/教学句/换样子。versionName 1.0.9 等验收。旧五图不能交。工程包名 youkeyboard ≠ 已打 APK shekeyboard，对照表仍待用户确认。"
     },
     {
       "id": "2026-w52-youjiu",
