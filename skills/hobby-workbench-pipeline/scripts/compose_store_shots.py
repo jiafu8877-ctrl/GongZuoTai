@@ -239,6 +239,9 @@ def resolve_motif(name: str) -> str:
     n = (name or "").strip().lower()
     if not n:
         raise SystemExit("--motif 必须从本包应用内容抽，禁止空着落到彩虹")
+    # 记竿/钓鱼先于「体育→球场」，避免生名里带体育落到球场
+    if any(k in n for k in ("fish", "钓", "鱼", "竿", "铅坠", "浮漂", "记竿", "配铅")):
+        return "fish"
     # 先认内容主题：比分/体育就是运动场，不要先落到虹
     if any(
         k in n
@@ -278,7 +281,7 @@ def resolve_motif(name: str) -> str:
         return "paper"
     raise SystemExit(
         f"--motif {name!r} 对不上本包内容主题。"
-        "从 INTAKE 品类/画布/对象抄（比分→pitch，虹→rainbow，铁道→rail）。"
+        "从 INTAKE 品类/画布/对象抄（比分→pitch，虹→rainbow，铁道→rail，记竿→fish）。"
         "新品类先补 scene，禁止拿纸纹或海军菱格凑。"
     )
 
@@ -516,6 +519,164 @@ def scene_water(index: int) -> tuple[Image.Image, dict]:
     }
 
 
+def _fish_shape(d: ImageDraw.ImageDraw, x: int, y: int, s: float, fill, face: int = 1) -> None:
+    body = [
+        (x, y),
+        (x + int(38 * s) * face, y - int(14 * s)),
+        (x + int(78 * s) * face, y),
+        (x + int(38 * s) * face, y + int(14 * s)),
+    ]
+    d.polygon(body, fill=fill)
+    tail = [
+        (x, y),
+        (x - int(22 * s) * face, y - int(16 * s)),
+        (x - int(22 * s) * face, y + int(16 * s)),
+    ]
+    d.polygon(tail, fill=fill)
+    d.ellipse(
+        (x + int(58 * s) * face - 4, y - 4, x + int(58 * s) * face + 4, y + 4),
+        fill=(20, 32, 40, 180),
+    )
+
+
+def scene_fish(index: int) -> tuple[Image.Image, dict]:
+    """Five fishing waters: stream dawn, lake noon, seawall overcast, dock dusk, rainy night."""
+    variants = (
+        {  # 1 溪流晨
+            "sky": [(0.0, (255, 186, 120)), (0.38, (255, 220, 176)), (1.0, (46, 118, 128))],
+            "water": (36, 108, 118, 230),
+            "bank": (92, 118, 72, 230),
+            "reed": (58, 96, 54, 220),
+            "title": (28, 48, 42),
+            "sub": (36, 110, 96),
+            "sun": (860, 70, 980, 190, (255, 214, 130, 90)),
+            "rain": False,
+            "dock": False,
+            "wall": False,
+        },
+        {  # 2 湖湾午
+            "sky": [(0.0, (92, 168, 214)), (0.4, (176, 214, 232)), (1.0, (32, 96, 128))],
+            "water": (28, 92, 124, 230),
+            "bank": (70, 112, 78, 220),
+            "reed": (48, 92, 58, 220),
+            "title": (22, 44, 64),
+            "sub": (28, 96, 128),
+            "sun": (120, 80, 230, 190, (255, 236, 180, 70)),
+            "rain": False,
+            "dock": False,
+            "wall": False,
+        },
+        {  # 3 海堤阴
+            "sky": [(0.0, (132, 150, 164)), (0.42, (168, 180, 186)), (1.0, (28, 72, 92))],
+            "water": (24, 70, 90, 235),
+            "bank": (96, 104, 108, 230),
+            "reed": (70, 86, 78, 200),
+            "title": (28, 40, 48),
+            "sub": (36, 88, 108),
+            "sun": None,
+            "rain": False,
+            "dock": False,
+            "wall": True,
+        },
+        {  # 4 码头昏
+            "sky": [(0.0, (255, 120, 64)), (0.36, (214, 92, 78)), (1.0, (22, 48, 72))],
+            "water": (18, 52, 78, 235),
+            "bank": (72, 58, 48, 230),
+            "reed": (64, 72, 52, 200),
+            "title": (255, 236, 214),
+            "sub": (255, 186, 120),
+            "sun": (800, 90, 960, 250, (255, 160, 80, 80)),
+            "rain": False,
+            "dock": True,
+            "wall": False,
+        },
+        {  # 5 夜雨码头
+            "sky": [(0.0, (18, 28, 52)), (0.4, (28, 42, 72)), (1.0, (10, 28, 42))],
+            "water": (12, 32, 48, 240),
+            "bank": (36, 40, 48, 230),
+            "reed": (32, 48, 44, 200),
+            "title": (236, 244, 255),
+            "sub": (140, 200, 220),
+            "sun": (860, 60, 940, 140, (230, 230, 210, 50)),
+            "rain": True,
+            "dock": True,
+            "wall": False,
+        },
+    )
+    v = variants[index - 1]
+    sky = vgrad(v["sky"]).convert("RGBA")
+    d = ImageDraw.Draw(sky)
+    if v["sun"]:
+        x0, y0, x1, y1, col = v["sun"]
+        d.ellipse((x0, y0, x1, y1), fill=col)
+
+    water_y = 980
+    water = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    wd = ImageDraw.Draw(water)
+    wd.rectangle((0, water_y, W, H), fill=v["water"])
+    for i in range(18):
+        y = water_y + 24 + i * 48
+        a = 22 + (i % 5) * 8
+        wd.arc((-60, y, W + 60, y + 70), 0, 180, fill=(255, 255, 255, a), width=3)
+    sky = Image.alpha_composite(sky, water)
+
+    shore = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shore)
+    if v["wall"]:
+        sd.polygon([(-20, H), (220, H), (180, 860), (-20, 900)], fill=v["bank"])
+        sd.rectangle((0, 860, 168, 980), fill=(120, 126, 130, 230))
+        for x in range(8, 160, 28):
+            sd.rectangle((x, 872, x + 16, 968), outline=(90, 96, 100, 180), width=2)
+    else:
+        sd.polygon([(-20, H), (260, H), (200, 900), (-20, 940)], fill=v["bank"])
+    if v["dock"]:
+        sd.rectangle((0, 900, 210, 948), fill=(92, 68, 48, 235))
+        for x in (18, 78, 138, 188):
+            sd.rectangle((x, 948, x + 16, 1180), fill=(72, 52, 36, 230))
+        sd.ellipse((168, 868, 198, 898), fill=(255, 214, 120, 160 if index == 5 else 90))
+    for i, x in enumerate((40, 78, 118, 980, 1020, 1054)):
+        h = 160 + (i % 3) * 36
+        sd.line((x, water_y + 40, x + 8, water_y + 40 - h), fill=v["reed"], width=5)
+        sd.polygon(
+            [(x + 8, water_y + 40 - h), (x + 28, water_y + 10 - h), (x + 4, water_y + 20 - h)],
+            fill=v["reed"],
+        )
+    sky = Image.alpha_composite(sky, shore)
+
+    gear = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(gear)
+    # 左侧真竿 + 线 + 漂，框外仍能看出在钓鱼
+    gd.line((48, 1860, 210, 1180), fill=(92, 62, 36, 240), width=10)
+    gd.line((210, 1180, 268, 1040), fill=(70, 48, 28, 240), width=6)
+    gd.line((268, 1040, 430, 1128), fill=(230, 236, 240, 200), width=2)
+    gd.ellipse((418, 1114, 446, 1154), fill=(214, 64, 52, 240))
+    gd.rectangle((426, 1104, 438, 1118), fill=(236, 236, 232, 240))
+    gd.ellipse((424, 1188, 440, 1204), fill=(48, 52, 58, 230))
+    gd.line((432, 1154, 432, 1188), fill=(220, 226, 230, 180), width=2)
+    _fish_shape(gd, 860, 1280, 1.15, (186, 206, 120, 210), face=-1)
+    _fish_shape(gd, 980, 1460, 0.9, (120, 168, 176, 200), face=-1)
+    _fish_shape(gd, 760, 1620, 1.0, (214, 168, 72, 200), face=1)
+    sky = Image.alpha_composite(sky, gear)
+
+    if v["rain"]:
+        rain = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        rd = ImageDraw.Draw(rain)
+        rng = random.Random(11 + index)
+        for _ in range(90):
+            x = rng.randint(0, W)
+            y = rng.randint(80, H - 40)
+            rd.line((x, y, x - 8, y + 28), fill=(210, 226, 240, 90), width=2)
+        sky = Image.alpha_composite(sky, rain)
+
+    rgb = grain(sky.convert("RGB"), 12, 0.04)
+    return rgb, {
+        "title": v["title"],
+        "sub": v["sub"],
+        "shadow": (0, 0, 0, 70),
+        "bar": [(40, 110, 140), (96, 168, 214), (214, 64, 52), (186, 206, 120)],
+    }
+
+
 def scene_wood(index: int) -> tuple[Image.Image, dict]:
     tops = [(92, 58, 36), (110, 70, 42), (78, 50, 32), (120, 78, 48), (64, 40, 28)]
     bots = [(48, 30, 18), (56, 34, 20), (40, 26, 16), (64, 40, 22), (32, 20, 12)]
@@ -617,6 +778,7 @@ def scene_poster(motif: str, index: int) -> tuple[Image.Image, dict]:
         "wood": ((42, 28, 18), (18, 12, 8), (210, 150, 88)),
         "night": ((10, 18, 48), (4, 8, 22), (120, 170, 220)),
         "water": ((8, 36, 64), (4, 16, 32), (80, 180, 210)),
+        "fish": ((8, 36, 64), (4, 16, 32), (80, 180, 210)),
         "paper": ((24, 32, 48), (10, 14, 24), (180, 196, 214)),
     }
     top, bot, accent = tints.get(kind, tints["rail"])
@@ -665,6 +827,8 @@ def world(motif: str, index: int) -> tuple[Image.Image, dict]:
         im, ink = scene_night(index)
     elif kind == "water":
         im, ink = scene_water(index)
+    elif kind == "fish":
+        im, ink = scene_fish(index)
     elif kind == "wood":
         im, ink = scene_wood(index)
     elif kind == "pitch":
@@ -821,6 +985,7 @@ def main() -> None:
                 "wood": "木作台",
                 "night": "夜空台",
                 "water": "水面台",
+                "fish": "记竿台",
                 "rail": "铁道台",
                 "paper": "工作台",
             }[resolve_motif(args.motif)]
