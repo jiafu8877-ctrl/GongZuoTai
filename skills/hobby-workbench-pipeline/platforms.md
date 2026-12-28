@@ -27,6 +27,7 @@
 选平台
   ├─ 小米 → 读 xiaomi.md（页树 + 条款36 + 规模/版式）→ SKILL 00–10
   └─ vivo → 读 vivo.md（页树 + 市场闸 + 规模/版式）→ SKILL 00–10
+       出名前先在 https://h5.appstore.vivo.com.cn/ 搜前名和换序，撞了不准给选
 ```
 
 提其他平台（第一包已验收并 push）：

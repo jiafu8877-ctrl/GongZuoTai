@@ -124,6 +124,7 @@ jiafu8877-ctrl/GongZuoTai
 - [ ] 开工先 `detect_android_env.py`；SDK/NDK 用本机 Studio 现成的，用户没点名不要改、不要另下
 - [ ] 五图字体是本机自检出来的，没有写死 PingFang 路径
 - [ ] 生名先按 naming.md 取名并等用户点头，没点头没建工程
+- [ ] vivo 出名前已在 h5.appstore.vivo.com.cn 搜过前名和换序；同名或只是换序的没有交给用户选
 - [ ] 开工已认平台；小米走 xiaomi.md，vivo 走 vivo.md；没混闸
 - [ ] A 面按该平台 xiaomi.md / vivo.md 的规模表勾完（工作面≥10、主台面≥6 控件、首页≥4 区）；没有复印观星页树/夜空皮
 - [ ] 前名含生名前半每个字；后缀有后半+应用提示；品类能做活画布。vivo 不是资讯/百科；小米配方/练习还在
