@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-29T02:12:41+08:00",
+  "updated_at": "2026-12-29T21:41:08+08:00",
   "source": "canvas-factory-ledger",
   "forbidden_geometry": [
     "scale_compare",
@@ -246,7 +246,7 @@
       "generated_at": "2026-12-29",
       "submit_week": "2026-W04",
       "application_id": "com.FRkwibgpgkQHkneFO.shekeyboard",
-      "note": "小米新包 /Users/mac/Downloads/斗点球 桌面AHMS（生名斗球体育，原前名斗点球，用户点名改AHMS） 公司湖北讷茂房地产经纪有限公司 地址湖北省武汉市汉阳区江城大道368号和昌都汇华府二期办公楼20层12号 签名 app/douqiu.keystore 隐私 https://Lantern8688.github.io/ahms.html（commit bef8d8b）。骨架六项：4档底栏（五轮/对位/回放/我的）首页在第2档；洋葱皮双层球门套准主台面+4场地无限走马灯；周围动手页五轮排阵推演+全屏动态实踢演练（3人称/4天气/4场地/单场配置与结果写入回放）+回放双场透明叠层对比；主手势直拖双层+无限滑页+双击切层；回看时间轴+叠层差；皮暖白战术纸青红套印+court_sheet。无配方墙无练习题。versionName 1.0.4。真机 FE7T4LFAUOYPG6PV 两轮审核通过，用户 2026-12-29 验收通过。五图 feature-01..05 球场背景 Chip点球对位台。经验：720x1600 联动双卡/实踢HUD/回放五轮卡须单行防甩字；我的三格计数门TextView须显式Gravity.CENTER；五轮存回放须填deadZoneCm/flightMs；拍五图前须先把首页滚回顶部并肉眼查五张图。商店包用户自打 assembleOtherRelease，同账号勿与彩虹/游九宫/乐记鱼同周连交。"
+      "note": "第一包 /Users/mac/Downloads/斗点球 桌面AHMS（生名斗球体育，原前名斗点球，用户点名改AHMS） 公司湖北讷茂房地产经纪有限公司 地址湖北省武汉市汉阳区江城大道368号和昌都汇华府二期办公楼20层12号 签名 app/douqiu.keystore 隐私 https://Lantern8688.github.io/ahms.html（commit bef8d8b） 五图 feature-01..05（勿改）。换店第二包 /Users/mac/Downloads/斗点球2 桌面斗点球 公司同上 包名沿用 com.FRkwibgpgkQHkneFO.shekeyboard 新签名 app/dianqiu.keystore 隐私 https://Lantern8688.github.io/ahms2.html（commit ca57d8a，不覆盖 ahms.html） 新金牛足球 icon/launch、kEntryUrl 已换 s3pack-d3c9bae1635edac3753040fc2e281bff；真机 FE7T4LFAUOYPG6PV 换店复测通过；按用户要求因名称不同为斗点球2重拍五图 feature-01..05（球场背景 Chip点球对位台）。骨架六项：4档底栏（五轮/对位/回放/我的）首页在第2档；洋葱皮双层球门套准+4场地无限走马灯；五轮排阵推演+全屏动态实踢+回放双场透明叠层对比；主手势直拖双层+无限滑页+双击切层；回看时间轴+叠层差；皮暖白战术纸青红套印+court_sheet。无配方墙无练习题。versionName 1.0.4。商店包用户自打 assembleOtherRelease，同账号勿与彩虹/游九宫/乐记鱼同周连交。"
     }
   ]
 }
