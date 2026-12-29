@@ -93,7 +93,7 @@ versionName    1.0.7    versionCode 1
 
 用户补齐后：拷图 → 密封两个 URL（只改本工程）→ 签名（已有文件就用，没有才 keytool）→ **发布隐私政策** → `install_for_qa.py` 自己装（有真机装真机，没有用模拟器）→ **本对话自动审核**（[reviewer.md](reviewer.md)）。禁止 `assembleOtherRelease` / `bundle*`。禁止请用户 Studio Run 或另开审核窗口。  
 本对话审核通过后 **等用户验收**。用户明文验收通过才按 [store-shots.md](store-shots.md) 出五图。五图出完后告诉用户商店包请他自己打，**不等打包、不把打包当闸**。用户没验收不准拍商店图。  
-五图之后、问验收完毕之前，按 [psd-docs.md](psd-docs.md) 贴 PSD 填写表。用户按 `xx，xx，xx` 给齐三行后，出资质图存到下载，再问验收完毕。
+五图之后、问验收完毕之前，按 [psd-docs.md](psd-docs.md) 只贴当前平台的 PSD 填写表。vivo 只填 vivo 三张，小米只填小米三张。用户按 `xx，xx，xx` 给齐这一边的三行后，出资质图存到下载，再问验收完毕。
 
 对照表还要勾进度（缺了同样每轮提醒）。**只此一张**，不要另写交付回执跟它对打：
 

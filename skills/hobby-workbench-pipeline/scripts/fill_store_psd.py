@@ -319,7 +319,7 @@ class ToolSession:
 
 def print_form(platform: str, payload: list[dict[str, Any]]) -> None:
     print(f"平台：{platform}")
-    print("五图已经出完。下面按每个 PSD 的填写项列出表单。")
+    print("五图已经出完。下面只列当前平台这三张 PSD 的填写项，另一边的不要填。")
     print("每一项前面是这一格填什么。填的格式跟工具一样：xx，xx，xx")
     print("软著的软件名称、简称、著作权人、登记号只填内容本身。标签和中间空格按模板原样保留，不要删。")
     print()

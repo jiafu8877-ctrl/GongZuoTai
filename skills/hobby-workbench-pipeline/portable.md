@@ -116,7 +116,7 @@ jiafu8877-ctrl/GongZuoTai
 - [ ] 现成签名没被重新 keytool
 - [ ] 没有跑 assembleOtherRelease / bundle*；审核截图用 install_for_qa.py 自装
 - [ ] 对照表齐后已自动审核（没让用户另开窗口）；REVIEW.md 通过后等用户验收，验收通过才出五图
-- [ ] 五图之后已贴 PSD 填写表；用户给齐三行后资质图已存到下载；看过图才问验收完毕
+- [ ] 五图之后只贴了当前平台的 PSD 填写表；用户给齐这一边三行后资质图已存到下载；看过图才问验收完毕
 - [ ] 没有实测证据就标 REVIEW 通过
 - [ ] listing 包名 = 冻结 applicationId
 - [ ] 五图和资质图都跑完、台账 push 后问了要不要提其他平台；说要才复制 xxxx2 并删 2 的签名

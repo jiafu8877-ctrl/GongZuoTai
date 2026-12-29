@@ -123,6 +123,6 @@ listing 包名 = INTAKE 冻结的 `applicationId`（当前 gradle）。
 3. `python3 $SKILL_ROOT/scripts/compose_store_shots.py --out DELIVER --motif <本包内容主题> --chip <品类台名>`（从 INTAKE 抄：比分/`pitch`、木/`wood`、虹/`rainbow`、铁道/`rail`；Chip 例如「比分台」，禁止商店应用名）。字体用本机已装中文字体（脚本自检，禁止写死 PingFang）。没有中文字体就停。合成后必须肉眼看：背景跟应用内容一致（比分包能看出球场，不是虹、不是菱格）、五张同一海报壳、标题/副文/框里页不同、Chip 不是应用名、没有七色虹条当装饰栏、没有白卡片挡底、字没有压到手机框
 4. 写 `DELIVER/store-listing.txt`：一句话 ≤15 字 + 详细介绍，包名抄冻结 applicationId，把两段原文给用户贴商店
 5. 回执末尾告知用户自行 `assembleOtherRelease`，不等打完
-6. 立刻按 [psd-docs.md](psd-docs.md) 跑 `fill_store_psd.py --form`，把三张模板的填写表贴给用户。用户给齐三行后再出图存到下载。这一步做完才问验收完毕
+6. 立刻按 [psd-docs.md](psd-docs.md) 和 INTAKE 平台跑 `fill_store_psd.py --platform <vivo|xiaomi> --form`。vivo 只贴 vivo 三张表，小米只贴小米三张表。用户给齐这一边的三行后再出图存到下载。这一步做完才问验收完毕
 
 脚本在 [scripts/compose_store_shots.py](scripts/compose_store_shots.py)。
