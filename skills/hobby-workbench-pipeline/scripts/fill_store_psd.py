@@ -33,9 +33,9 @@ PLATFORM_TEMPLATES = {
 # Human prompts keyed by (template name, card index starting at 1).
 # Live card titles still come from the tool; these only explain what to type.
 PROMPTS: dict[tuple[str, int], str] = {
-    ("软著-通用模版", 1): "软著证书上的软件名称。这一格是整行替换，要把「软  件 名  称：」和软件名一起填，中间空格跟证书原行一致。",
-    ("软著-通用模版", 2): "软著证书上的简称。整行替换，格式保持方括号，例如 [简称：某某]。",
-    ("软著-通用模版", 3): "软著证书上的著作权人。整行替换，要把「著  作 权  人：」和公司全称一起填。",
+    ("软著-通用模版", 1): "软著证书上的软件名称。只填名称本身，例如 测试测试软件。前面的「软  件 名  称：」和中间空格由工作流按模板原样保留。",
+    ("软著-通用模版", 2): "软著证书上的简称。只填简称内容，例如 测试。方括号和「简称：」由工作流按模板原样保留。",
+    ("软著-通用模版", 3): "软著证书上的著作权人。只填公司全称，例如 测试科技发展有限公司。前面的「著  作 权  人：」和中间空格由工作流按模板原样保留。",
     ("软著-通用模版", 4): "软著证书上的开发完成日期。只填日期本身，例如 2022年03月31日。",
     ("软著-通用模版", 5): "软著证书上的首次发表日期。只填日期本身。",
     ("软著-通用模版", 6): "软著证书右下角的登记日期。只填日期本身。",
@@ -116,6 +116,60 @@ def prompt_for(template_name: str, index: int, title: str, current: str) -> str:
     return f"工具卡片「{title}」。按当前模板这一格的写法填写。当前值：{current}"
 
 
+def _colon_prefix(current: str) -> str | None:
+    idx = current.find("：")
+    if idx < 0:
+        idx = current.find(":")
+    if idx < 0:
+        return None
+    end = idx + 1
+    while end < len(current) and current[end] == " ":
+        end += 1
+    return current[:end]
+
+
+def wrap_ruanzhu_value(index: int, current: str, user_value: str) -> str:
+    """Keep 软著 label text and inner spaces; user only supplies the content."""
+    raw = user_value
+    if raw == "":
+        return raw
+    if index == 1:
+        prefix = _colon_prefix(current) or "软  件 名  称： "
+        if raw.startswith(prefix) or raw.startswith("软") and "称" in raw[:12]:
+            return raw
+        return prefix + raw
+    if index == 2:
+        if raw.startswith("[") and raw.endswith("]"):
+            return raw
+        prefix = "[简称："
+        suffix = "]"
+        if current.startswith("[") and "：" in current and current.endswith("]"):
+            colon = current.find("：")
+            prefix = current[: colon + 1]
+            suffix = "]"
+        return prefix + raw + suffix
+    if index == 3:
+        prefix = _colon_prefix(current) or "著  作 权  人： "
+        if raw.startswith(prefix) or (raw.startswith("著") and "人" in raw[:12]):
+            return raw
+        return prefix + raw
+    return raw
+
+
+def wrap_ruanzhu_line(cards: list[dict[str, Any]], comma_line: str) -> str:
+    from core.template_library import parse_comma_bulk_values
+
+    values = parse_comma_bulk_values(comma_line)
+    wrapped = []
+    for i, value in enumerate(values):
+        card = cards[i] if i < len(cards) else None
+        if card is None:
+            wrapped.append(value)
+            continue
+        wrapped.append(wrap_ruanzhu_value(card["n"], card["current"], value))
+    return "，".join(wrapped)
+
+
 class ToolSession:
     def __init__(self, tool_root: Path, work: Path):
         os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -193,6 +247,12 @@ class ToolSession:
         from core.template_library import parse_comma_bulk_values
 
         dlg = self.open_template(template_name)
+        if template_name == "软著-通用模版":
+            cards = []
+            for i, gw in enumerate(dlg.group_widgets, start=1):
+                first = gw["targets"][0]
+                cards.append({"n": i, "current": first.extracted_value or ""})
+            comma_line = wrap_ruanzhu_line(cards, comma_line)
         values = parse_comma_bulk_values(comma_line)
         if len(values) != len(dlg.group_widgets):
             titles = "，".join(gw["title"] for gw in dlg.group_widgets)
@@ -256,7 +316,8 @@ def print_form(platform: str, payload: list[dict[str, Any]]) -> None:
     print(f"平台：{platform}")
     print("五图已经出完。下面按每个 PSD 的填写项列出表单。")
     print("每一项前面是这一格填什么。填的格式跟工具一样：xx，xx，xx")
-    print("整行替换的格子要把标签一起填进去，不要只填公司名或软件名。")
+    print("软著的软件名称、简称、著作权人只填内容本身。标签和中间空格按模板原样保留，不要删。")
+    print("软著登记号仍要把「登   记   号：」和登记号一起填。")
     print()
     for block in payload:
         print(f"## {block['template']}  →  存成 {block['save_as']}")
