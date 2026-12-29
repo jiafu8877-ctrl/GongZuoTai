@@ -17,7 +17,7 @@
 只改我点名的工程目录。
 ```
 
-审核员细则：[reviewer.md](reviewer.md)。`REVIEW.md` 未通过不准交给客户。通过之后 **等用户验收** 才出商店五图。禁止请用户去开审核窗口。
+审核员细则：[reviewer.md](reviewer.md)。`REVIEW.md` 未通过不准交给客户。通过之后 **等用户验收** 才出商店五图。五图之后按 [psd-docs.md](psd-docs.md) 出资质图，图交给用户看过才问验收完毕。禁止请用户去开审核窗口。
 
 ## 文件优先（硬）
 
@@ -80,7 +80,7 @@ jiafu8877-ctrl/GongZuoTai
 ## 已有产物不覆盖（硬）
 
 - **keystore 已在工程里**，或用户给了 `.keystore` 路径 / 说「签名已经有了」→ 禁止 `keytool -genkey`。拷进 `app/`（若还在外面），写 `keystore.properties`。别名和密码默认 = 文件名去掉 `.keystore`，用户另说则用用户的。
-- **商店包禁止** `assembleOtherRelease` / `assembleGoogleRelease` / `bundle*`。审核由执行方自己装 debug：`python3 $SKILL_ROOT/scripts/install_for_qa.py --project PROJECT_ROOT`。adb 已连真机 → 装真机；没有真机 → 启动本机已有 AVD。禁止请用户 Android Studio Run。商店五图等用户验收通过再拍；拍完再告诉用户商店包自己打。
+- **商店包禁止** `assembleOtherRelease` / `assembleGoogleRelease` / `bundle*`。审核由执行方自己装 debug：`python3 $SKILL_ROOT/scripts/install_for_qa.py --project PROJECT_ROOT`。adb 已连真机 → 装真机；没有真机 → 启动本机已有 AVD。禁止请用户 Android Studio Run。商店五图等用户验收通过再拍；拍完再告诉用户商店包自己打。五图之后按 [psd-docs.md](psd-docs.md) 出资质图，存到下载。
 - **对照表只有一张。** 只认 `DELIVER/INTAKE.md`。有缺必须每轮贴整表。`ANTI-36-GATE.md` / 交付回执不是第二套进度。
 - **装包只动声明过的包名。** 真机已有同包或签名冲突：先写出要 `uninstall` 的 package，再卸再装。点页用 uiautomator bounds，禁止猜 Y。
 - 隐私页拼音已占用（HTTP 非 404）→ `rch2.html` / `rch3.html`。禁止覆盖别人的 `rch.html`。
@@ -97,6 +97,7 @@ jiafu8877-ctrl/GongZuoTai
 | `place_brand.py` | 只写入 `--project` 的 mipmap。拷失败不要改 gradle 去指另一台机器的绝对路径 |
 | `detect_android_env.py` / `scaffold_a_project.py` | 读这台电脑已装 Studio/SDK/NDK。用户没指定就不要改版本、不要下载 |
 | `compose_store_shots.py` | 用本机中文字体。没有中文字体就停，不要写死 `/System/Library/Fonts/PingFang.ttc` |
+| `fill_store_psd.py` | 找 `$HOME/Downloads/doc_psd_replacer` 或 `DOC_PSD_REPLACER`。工具不在就停，不要另找软件 |
 | `clone_for_other_store.py` | 第一包完成后复制成 xxxx2 并删 2 的签名。禁止改第一包 |
 
 ## 新机器清单（缺了就停，写给用户，不要假装齐）
@@ -115,9 +116,10 @@ jiafu8877-ctrl/GongZuoTai
 - [ ] 现成签名没被重新 keytool
 - [ ] 没有跑 assembleOtherRelease / bundle*；审核截图用 install_for_qa.py 自装
 - [ ] 对照表齐后已自动审核（没让用户另开窗口）；REVIEW.md 通过后等用户验收，验收通过才出五图
+- [ ] 五图之后已贴 PSD 填写表；用户给齐三行后资质图已存到下载；看过图才问验收完毕
 - [ ] 没有实测证据就标 REVIEW 通过
 - [ ] listing 包名 = 冻结 applicationId
-- [ ] 五图跑完、台账 push 后问了要不要提其他平台；说要才复制 xxxx2 并删 2 的签名
+- [ ] 五图和资质图都跑完、台账 push 后问了要不要提其他平台；说要才复制 xxxx2 并删 2 的签名
 - [ ] 五图跑完后才告知用户自行 assembleOtherRelease
 - [ ] 隐私 slug 冲突走了 2/3，没覆盖旧页
 - [ ] 进度只写在 `DELIVER/INTAKE.md` 一张表

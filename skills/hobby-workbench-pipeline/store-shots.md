@@ -23,7 +23,7 @@ listing 包名 = INTAKE 冻结的 `applicationId`（当前 gradle）。
 2. 没装：执行方自己跑 `install_for_qa.py`（有真机装真机，没有用模拟器）。不要把 `assembleOtherRelease` 当成截图前置闸，禁止请用户 Studio Run
 3. 真机已有**同包名但不是本工程**（旧 CAST / 签名冲突）：先告诉用户「要卸的就是这个包：…」，再 `adb uninstall <这个包名>`，请他 Run 重装。禁止静默乱卸、禁止卸兄弟应用
 
-五图跑完后，再按 [user-intake.md](user-intake.md)「截图跑完后」告诉用户商店包自己打。
+五图跑完后，再按 [user-intake.md](user-intake.md)「截图跑完后」告诉用户商店包自己打。同一轮按 [psd-docs.md](psd-docs.md) 贴 PSD 填写表，等用户给齐再出资质图。资质图没出，不准问验收完毕。
 
 ## 点五页（硬）
 
@@ -123,5 +123,6 @@ listing 包名 = INTAKE 冻结的 `applicationId`（当前 gradle）。
 3. `python3 $SKILL_ROOT/scripts/compose_store_shots.py --out DELIVER --motif <本包内容主题> --chip <品类台名>`（从 INTAKE 抄：比分/`pitch`、木/`wood`、虹/`rainbow`、铁道/`rail`；Chip 例如「比分台」，禁止商店应用名）。字体用本机已装中文字体（脚本自检，禁止写死 PingFang）。没有中文字体就停。合成后必须肉眼看：背景跟应用内容一致（比分包能看出球场，不是虹、不是菱格）、五张同一海报壳、标题/副文/框里页不同、Chip 不是应用名、没有七色虹条当装饰栏、没有白卡片挡底、字没有压到手机框
 4. 写 `DELIVER/store-listing.txt`：一句话 ≤15 字 + 详细介绍，包名抄冻结 applicationId，把两段原文给用户贴商店
 5. 回执末尾告知用户自行 `assembleOtherRelease`，不等打完
+6. 立刻按 [psd-docs.md](psd-docs.md) 跑 `fill_store_psd.py --form`，把三张模板的填写表贴给用户。用户给齐三行后再出图存到下载。这一步做完才问验收完毕
 
 脚本在 [scripts/compose_store_shots.py](scripts/compose_store_shots.py)。

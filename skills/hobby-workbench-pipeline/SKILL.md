@@ -54,7 +54,7 @@ B 面 + 法律壳：[b-side.md](b-side.md) · [legal-mine.md](legal-mine.md)（�
 闭环 / 功能密度 / 开发者自测：[closed-loops.md](closed-loops.md)（**不等用户挑**；上一套的断环是下一套地板）  
 **扩散加厚（每套自己发明）**：[thicken.md](thicken.md)。用户不是产品经理。会换几种对象、用三天会缺什么、卡片截给审核员看不破相、本品类要哪几种排版手势（正反一直滑 + 按品类发明用得上的，配比才转环，走位不要转圈）、现实体验要不要逼真活物、调参后要不要加模拟、首页要不要上下滑手势教程、模拟入口要不要横幅、模拟完事要不要记下当场配置和结果——写 A 前写进 stance。禁止只给点名的那一套打补丁。用户点过的注意项见 thicken.md 末节，下一套当地板。  
 **精益求精**：审核员觉得 UI/按钮/功能/密度还能优化就必须返工。**布局要对齐好看**：字切边、叠在图上、一行不齐、露出半截字 = 返工。每次真机逐屏检查文字整齐度：同一列表后加行跟上面齐，换行不甩标点，底栏不裁字。vivo 另按 [craft.md](craft.md) 主画布像真物件。交到用户手里：没 bug、密度极强、使用感很强。  
-**审核员（同一趟自动跑）**：[reviewer.md](reviewer.md)。开工就带着这个角色，写每一页时就在场，跑完还要做精益求精闸。开发者写完立刻切审核员真机测，不通过就同一对话返工再测。**禁止请用户另开窗口。** `DELIVER/REVIEW.md` 结论「通过」之后，**等用户明文验收通过**再出商店五图。用户没点头不准拍。
+**审核员（同一趟自动跑）**：[reviewer.md](reviewer.md)。开工就带着这个角色，写每一页时就在场，跑完还要做精益求精闸。开发者写完立刻切审核员真机测，不通过就同一对话返工再测。**禁止请用户另开窗口。** `DELIVER/REVIEW.md` 结论「通过」之后，**等用户明文验收通过**再出商店五图。用户没点头不准拍。五图之后按 [psd-docs.md](psd-docs.md) 出资质图，看过图才问验收完毕。
 
 **GitHub 工作台（固定仓库）**：<https://github.com/jiafu8877-ctrl/GongZuoTai>  
 本地根目录 = [portable.md](portable.md) 的 `FACTORY_ROOT`（有 `ledger/apps.json` 的 clone，禁止写死某台机器的 `/Users/某用户/...`）。  
@@ -153,7 +153,8 @@ Tool {
 5c. **审核闸（硬）**：对照表齐后**本对话立刻**按 [reviewer.md](reviewer.md) 切成审核员测（尺子跟平台：小米 [xiaomi.md](xiaomi.md) + ANTI-36；vivo [vivo.md](vivo.md) + P0-7）。先 `python3 $SKILL_ROOT/scripts/install_for_qa.py --project PROJECT_ROOT`：adb 已连真机就装真机；没有真机就启动本机已有 AVD。禁止请用户 Studio Run、禁止另开窗口。写入 `DELIVER/REVIEW.md`。**走马灯必须手指滑，一下停一整页**；只点 ‹ › 不算测过。P0/P1、使用感弱、以及审核员觉得 UI/按钮/功能/密度还能优化 → 结论「返工」，同一趟切回开发者改产物，标「待复测」再测。不准「能用就过」。vivo 另加：画布假、立体不能转或不跟配比走、栏名叫「两条」、主画布太小、现实体验不逼真、该有的模拟不能全屏或全屏里切不了条件 = 返工。小米不要用真物件闸把能拖的虹条判假。直到审核员愿意自己留在手机上。没有写完实测证据不准标通过。INTAKE「审核」不是通过 → **不准出商店图、不准向客户说做完**
 6. 审核结论「通过」之后：**冻结** gradle `applicationId` 写入 INTAKE。INTAKE「五图」写成 **等用户验收**。回复里写清：本对话审核过了，请你验收；**验收通过再出商店图**。这一步禁止拍五图、禁止写 listing 交差。
 7. **用户明文验收通过**（「验收通过」「可以出商店图」「过了」）之后：按 [store-shots.md](store-shots.md) 出五张 1080×1920 + `store-listing.txt`。执行方禁止 `assembleOtherRelease` / `assembleGoogleRelease` / `bundle*`。五图出完后告诉用户商店包请他自己打 `assembleOtherRelease`（R8）。**不等他打完。** 用户没验收就出五图 = 工作流失败
-8. **台账同步（硬闸）**：`sync_ledger.py pull` → 新包 append / 换店或同品类加厚改同一条（品类、applicationId）→ `git push` 到 GongZuoTai **main**。`note` 写经验。没 push = 没完
+7b. **五图之后、验收完毕之前（硬闸）**：按 [psd-docs.md](psd-docs.md) 用 `doc_psd_replacer` 的「我的PSD模版」出资质图。先跑 `fill_store_psd.py --platform <vivo|xiaomi> --form`，把每个 PSD 的填写表贴给用户：每一项前面写清这一格填什么，格式跟工具一样 `xx，xx，xx`。用户给齐三行后再替换，用工具同一套「存当前图」存到下载。vivo：`软著vivo` / `vivo授权书` / `承诺函vivo`。小米：`软著小米` / `小米授权书` / `承诺函小米`。图交给用户看过之后，才问验收完毕。用户没填表、图没出，不准问验收完毕，不准进台账收工
+8. **台账同步（硬闸）**：资质图已出、用户看过之后：`sync_ledger.py pull` → 新包 append / 换店或同品类加厚改同一条（品类、applicationId）→ `git push` 到 GongZuoTai **main**。`note` 写经验。没 push = 没完
 9. 工作台能看到新品类；submit_week 错开
 10. **提其他平台（硬闸）**：第 8 步 push 完，同一条回复必须问：要不要提其他平台？用户说不要才收工。用户说要 → 按 [store-clone.md](store-clone.md) 复制 `xxxx` → `xxxx2`，只删 2 里的签名，第一包禁止动。立刻贴 2 的对照表，只要：包名（不给=第一包）、公司名称、公司地址、应用名称、kGateUrl、kEntryUrl、签名文件名称、icon、launch（icon_logo=icon）。隐私 `xxxx.html` → `xxxx2.html`。齐了只改 2 的身份，走 5–8（审核、等验收、台账改同一条）。**同一套应用（A 面没改）→ 禁止再拍五图。** 换包名也不拍。禁止重做 A、禁止用第一包 keystore 交差
 
@@ -228,7 +229,7 @@ IA / geometry / 三工具 / 画布隐喻
 邮箱 / 电话
 kGateUrl / kEntryUrl：已密封 | 缺
 签名：app/<name>.keystore | 缺
-隐私公开页 / 冻结包名 / 审核（REVIEW.md 通过） / 五图（等用户验收 | 已出） / 一句话 / 介绍（商店包用户自打，不挡流程）
+隐私公开页 / 冻结包名 / 审核（REVIEW.md 通过） / 五图（等用户验收 | 已出） / 一句话 / 介绍 / 资质图（等用户填 PSD | 已出）（商店包用户自打，不挡流程）
 条款36门（小米）：已勾 | 缺     市场闸（vivo）：已过 | 缺
 submit_week
 ```

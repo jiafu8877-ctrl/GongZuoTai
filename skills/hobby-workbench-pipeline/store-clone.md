@@ -72,7 +72,7 @@ python3 $SKILL_ROOT/scripts/publish_privacy.py \
 5. 2 里新签名（已有文件优先，没有才 keytool；CN=阿伟）
 6. 发 `xxxx2.html`
 7. `install_for_qa.py --project xxxx2`；换店复测 Consent / 我的 / 名称 / 包名。A 面功能不重做
-8. `REVIEW.md` 通过 → **等用户验收**。xxxx2 是同一套应用 → **不要再出五图**。验收后告诉用户商店包自己打
+8. `REVIEW.md` 通过 → **等用户验收**。xxxx2 是同一套应用 → **不要再出五图**。验收后告诉用户商店包自己打。五图沿用之后，仍按 [psd-docs.md](psd-docs.md) 用 **2 的平台** 重出资质图，再问验收完毕
 9. 台账 **改同一条**（禁止再 append 同品类）：`note` 写清第一包路径、2 路径、两份签名、两个隐私 URL、五图是否沿用。push main
 
 ## 禁止

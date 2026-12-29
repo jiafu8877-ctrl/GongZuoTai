@@ -35,7 +35,7 @@
 
 ## 打包
 
-执行方永远不 assemble。身份改完、隐私页发完：`applicationId` 不给新的就保持第一包并写入 INTAKE 冻结值。先过 [reviewer.md](reviewer.md)（换店可只复测 Consent/我的/名称是否对上）。`REVIEW.md` 通过后 **等用户验收**。A 面没改 → 五图沿用第一包，验收后告诉用户商店包自己打。禁止为换店重拍。
+执行方永远不 assemble。身份改完、隐私页发完：`applicationId` 不给新的就保持第一包并写入 INTAKE 冻结值。先过 [reviewer.md](reviewer.md)（换店可只复测 Consent/我的/名称是否对上）。`REVIEW.md` 通过后 **等用户验收**。A 面没改 → 五图沿用第一包，验收后告诉用户商店包自己打。禁止为换店重拍。资质图按 [psd-docs.md](psd-docs.md) 用本包平台模板重出，再问验收完毕。
 
 ## 台账
 
