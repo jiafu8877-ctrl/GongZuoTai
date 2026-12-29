@@ -39,7 +39,7 @@ PROMPTS: dict[tuple[str, int], str] = {
     ("软著-通用模版", 4): "软著证书上的开发完成日期。只填日期本身，例如 2022年03月31日。",
     ("软著-通用模版", 5): "软著证书上的首次发表日期。只填日期本身。",
     ("软著-通用模版", 6): "软著证书右下角的登记日期。只填日期本身。",
-    ("软著-通用模版", 7): "软著证书上的登记号。整行替换，要把「登   记   号：」和登记号一起填。",
+    ("软著-通用模版", 7): "软著证书上的登记号。只填登记号本身，例如 2019SR0429798。前面的「登   记   号：」和中间空格由工作流按模板原样保留。",
     ("2023_5_17VIVO授权书模板", 1): "vivo 授权书上的授权方公司全称。正文、授权方签字盖章、授权方印章会一起改。",
     ("2023_5_17VIVO授权书模板", 2): "vivo 授权书上的被授权方公司全称。正文、被授权方盖章、被授权方印章会一起改。",
     ("2023_5_17VIVO授权书模板", 3): "vivo 授权书里的应用名称。",
@@ -151,6 +151,11 @@ def wrap_ruanzhu_value(index: int, current: str, user_value: str) -> str:
     if index == 3:
         prefix = _colon_prefix(current) or "著  作 权  人： "
         if raw.startswith(prefix) or (raw.startswith("著") and "人" in raw[:12]):
+            return raw
+        return prefix + raw
+    if index == 7:
+        prefix = _colon_prefix(current) or "登   记   号： "
+        if raw.startswith(prefix) or (raw.startswith("登") and "号" in raw[:12]):
             return raw
         return prefix + raw
     return raw
@@ -316,8 +321,7 @@ def print_form(platform: str, payload: list[dict[str, Any]]) -> None:
     print(f"平台：{platform}")
     print("五图已经出完。下面按每个 PSD 的填写项列出表单。")
     print("每一项前面是这一格填什么。填的格式跟工具一样：xx，xx，xx")
-    print("软著的软件名称、简称、著作权人只填内容本身。标签和中间空格按模板原样保留，不要删。")
-    print("软著登记号仍要把「登   记   号：」和登记号一起填。")
+    print("软著的软件名称、简称、著作权人、登记号只填内容本身。标签和中间空格按模板原样保留，不要删。")
     print()
     for block in payload:
         print(f"## {block['template']}  →  存成 {block['save_as']}")
