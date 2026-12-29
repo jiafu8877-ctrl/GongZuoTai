@@ -220,9 +220,14 @@ class ToolSession:
         ]
         if not items:
             raise SystemExit(f"「{template_name}」替换项是空的。")
+        # GUI「自动推荐」在有 Photoshop 时走原生引擎。脚本为了不弹窗会设 offscreen，
+        # 工具因此会跳过 Photoshop、掉进缺 aggdraw 的内置引擎。这里显式走 Photoshop。
+        from core.psd_handler import _find_photoshop_app
+
+        engine = "photoshop" if _find_photoshop_app() else (self.win.combo_engine.currentData() or "auto")
         req = ReplaceRequest(
             items=items,
-            render_engine=self.win.combo_engine.currentData() or "auto",
+            render_engine=engine,
             image_format=self.win.combo_format.currentData() or "png",
         )
         resp = self.mgr.apply_incremental_replace(self.win.session_id, req)
