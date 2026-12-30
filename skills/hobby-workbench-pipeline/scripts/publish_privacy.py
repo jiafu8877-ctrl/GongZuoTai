@@ -143,7 +143,9 @@ def pick_slug(abbrev: str) -> str:
 
 
 def git(cwd: str, *args: str) -> None:
-    subprocess.check_call(["git", *args], cwd=cwd)
+    env = dict(os.environ)
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    subprocess.check_call(["git", *args], cwd=cwd, env=env)
 
 
 def main() -> None:
