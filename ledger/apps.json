@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-29T21:41:08+08:00",
+  "updated_at": "2026-12-31T01:48:00+08:00",
   "source": "canvas-factory-ledger",
   "forbidden_geometry": [
     "scale_compare",
@@ -247,6 +247,28 @@
       "submit_week": "2026-W04",
       "application_id": "com.FRkwibgpgkQHkneFO.shekeyboard",
       "note": "第一包 /Users/mac/Downloads/斗点球 桌面AHMS（生名斗球体育，原前名斗点球，用户点名改AHMS） 公司湖北讷茂房地产经纪有限公司 地址湖北省武汉市汉阳区江城大道368号和昌都汇华府二期办公楼20层12号 签名 app/douqiu.keystore 隐私 https://Lantern8688.github.io/ahms.html（commit bef8d8b） 五图 feature-01..05（勿改）。换店第二包 /Users/mac/Downloads/斗点球2 桌面斗点球 公司同上 包名沿用 com.FRkwibgpgkQHkneFO.shekeyboard 新签名 app/dianqiu.keystore 隐私 https://Lantern8688.github.io/ahms2.html（commit ca57d8a，不覆盖 ahms.html） 新金牛足球 icon/launch、kEntryUrl 已换 s3pack-d3c9bae1635edac3753040fc2e281bff；真机 FE7T4LFAUOYPG6PV 换店复测通过；按用户要求因名称不同为斗点球2重拍五图 feature-01..05（球场背景 Chip点球对位台）。骨架六项：4档底栏（五轮/对位/回放/我的）首页在第2档；洋葱皮双层球门套准+4场地无限走马灯；五轮排阵推演+全屏动态实踢+回放双场透明叠层对比；主手势直拖双层+无限滑页+双击切层；回看时间轴+叠层差；皮暖白战术纸青红套印+court_sheet。无配方墙无练习题。versionName 1.0.4。商店包用户自打 assembleOtherRelease，同账号勿与彩虹/游九宫/乐记鱼同周连交。"
+    },
+    {
+      "id": "2026-w53-coms",
+      "batch_id": "2026-w53",
+      "slot": "E",
+      "desktop_name": "COMS",
+      "home_title": "COMS",
+      "category": "顶部灵动岛悬浮提醒",
+      "geometry_class": "floating_pill_island",
+      "ia": "utility_5",
+      "tools": [
+        "10场景悬浮引擎与前台保活",
+        "折叠态手势沙盒与律动",
+        "几何材质弹性调校与JSON方案"
+      ],
+      "accent": "极光绿",
+      "theme": "暗夜极光绿（内置深海蓝/星云紫/晨雾白4主题切换）",
+      "status": "shipping",
+      "generated_at": "2026-12-31",
+      "submit_week": "2026-W05",
+      "application_id": "com.XJXJIMunGnXZIANUZ.shekeyboard",
+      "note": "小米第一包 /Users/mac/Downloads/COMS（原名 ASKD，验收前更名 COMS） 平台小米 零广告离线实用工具流首包。公司宜都市孢椰商贸行（个人独资） 地址湖北省宜昌市宜都市陆城街道园林大道23号1-5,1-6附B111702号（平台内经营者） 签名 app/lingdong.keystore A-namespace com.lumina73.pillbar versionName 1.0.4 隐私 https://Lantern8688.github.io/coms.html（commit 81dbf76）。底座 BootGuard+SettingsStore+DataHub+DesignTokens；5档底栏（主页/场景/手势/调校/我的）；真实 ForegroundService+START_STICKY 悬浮岛与杀后台双态自恢复、IslandNotificationService 通知接管、AppRuleStore 应用隐私屏蔽、TimerEngine 实时倒计时秒表推送胶囊、横竖屏挖孔校准、安全模式与本机事件日志、4套深浅主题实时切换、常驻消息中心。踩坑与固化经验：1) 系统悬浮态须区分 overlayMode 隐藏预览提示字；2) 必须用 ForegroundService + onResume 校验防杀后台假开启；3) 紧凑态胶囊标题须 TextUtils.ellipsize 避让右侧律动条；4) kGateUrl/kEntryUrl 延后至出完五图后密封，密封后若要真机验证须重装 debug 包。已出 5 张 Bento 科技海报 feature-01..05（无应用名、裁状态栏、过广告法词闸）与小米三张资质图（软著小米/小米授权书/承诺函小米，登记号 2021SR1576029）。真机 FE7T4LFAUOYPG6PV 全量与 B 面分流实测通过，用户 2026-12-31 验收完毕。商店包用户自打 assembleOtherRelease，同账号勿与彩虹/游九宫/乐记鱼/斗点球同周连交。"
     }
   ]
 }
