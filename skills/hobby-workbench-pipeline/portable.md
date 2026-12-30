@@ -96,7 +96,7 @@ jiafu8877-ctrl/GongZuoTai
 | `publish_privacy.py --push` | HTTPS 要用户名则改 `git@github.com:Lantern8688/Lantern8688.github.io.git`。没 Write 权限就停，把协作说明给用户 |
 | `place_brand.py` | 只写入 `--project` 的 mipmap。拷失败不要改 gradle 去指另一台机器的绝对路径 |
 | `detect_android_env.py` / `scaffold_a_project.py` | 读这台电脑已装 Studio/SDK/NDK。用户没指定就不要改版本、不要下载 |
-| `compose_store_shots.py` | 用本机中文字体。没有中文字体就停，不要写死 `/System/Library/Fonts/PingFang.ttc` |
+| `compose_store_shots.py` | 用本机中文字体（小米默认 `--style bento --bento-spec`，vivo 沿用 `--style classic`）。没有中文字体就停，不要写死 `/System/Library/Fonts/PingFang.ttc` |
 | `fill_store_psd.py` | 找 `$HOME/Downloads/doc_psd_replacer` 或 `DOC_PSD_REPLACER`。工具不在就停，不要另找软件 |
 | `clone_for_other_store.py` | 第一包完成后复制成 xxxx2 并删 2 的签名。禁止改第一包 |
 
@@ -127,17 +127,12 @@ jiafu8877-ctrl/GongZuoTai
 - [ ] 五图字体是本机自检出来的，没有写死 PingFang 路径
 - [ ] 生名先按 naming.md 取名并等用户点头，没点头没建工程
 - [ ] vivo 出名前已在 h5.appstore.vivo.com.cn 搜过前名和换序；同名或只是换序的没有交给用户选
-- [ ] 开工已认平台；小米走 xiaomi.md，vivo 走 vivo.md；没混闸
-- [ ] A 面按该平台 xiaomi.md / vivo.md 的规模表勾完（工作面≥10、主台面≥6 控件、首页≥4 区）；没有复印观星页树/夜空皮
-- [ ] 前名含生名前半每个字；后缀有后半+应用提示；品类能做活画布。vivo 不是资讯/百科；小米已写骨架卡，周围页是动手页，且至少三件彼此不同的动手事
+- [ ] 开工已认平台；小米走 xiaomi.md（高密度离线实用工具流 · 零广告 + `scaffold_a_project.py --platform xiaomi` + `--style bento` 五图），vivo 走 vivo.md；没混闸
+- [ ] A 面按该平台 xiaomi.md / vivo.md 的规模表勾完（工作面≥10、主操作区≥6 控件、首页≥4 区）；没有复印观星页树/夜空皮；小米零广告代码、零 `com.template.*`、无权限可预览
+- [ ] 前名含生名前半每个字；后缀有后半+应用提示。vivo 不是资讯/百科；小米已写骨架卡，周围页是实用动手页，且至少三件彼此不同的实用功能
 - [ ] 没有使用说明/知识角/每日贴士凑密度。小米没有案例墙、练习题、看图课
-- [ ] 首页是台面不是 Chip+列表+详情长文
+- [ ] 首页是主操作台面不是 Chip+列表+详情长文
 - [ ] 店详只写能动手完成的事，没有「帮助你了解××知识」
-- [ ] 走马灯真机手指滑过，一下停一整页；没有只点 ‹ › 就写过
+- [ ] （vivo 必过；小米含走马灯/模拟品类才适用）走马灯真机手指滑过一下停一整页；首页主画布够大且现实体验逼真；交互调参按实际情况加可全屏模拟（单独横幅入口、完事记下配置和结果）；首页有上下滑换层时带半透明手势教程
 - [ ] vivo 第二栏名客户能懂，没有照抄「两条」
-- [ ] 首页主画布够大；现实体验有本品类活物和可辨场景
-- [ ] 交互调参按实际情况加了模拟；模拟能全屏，全屏里能切人称/天气/场景/关键参数
-- [ ] 首页第一次进去有小半透明上下滑手势教程，滑过一次收掉
-- [ ] 模拟入口是单独横幅（预览 + 干什么 + 当前条件），不是只给一个按钮
-- [ ] 模拟完事记下了当场场景配置和结果状态，回看页能看见
 - [ ] 真机逐屏检查过文字整齐度：同一列表左缘/行高/字号齐，换行不甩标点，底栏不裁字

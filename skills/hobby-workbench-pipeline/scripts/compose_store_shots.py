@@ -961,15 +961,82 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--out", required=True)
     p.add_argument(
+        "--style",
+        choices=["classic", "bento"],
+        default="classic",
+        help="classic=铁道模型排版壳（vivo）；bento=小米 5 屏暗色微光 Bento 科技海报（需 --bento-spec 或 --shot/--title/--sub）。",
+    )
+    p.add_argument(
+        "--bento-spec",
+        default="",
+        help="bento 模式 JSON 配置文件路径（含 accent / chip / app_name / 5 张 slides 及 cards）。",
+    )
+    p.add_argument(
+        "--accent",
+        default="#7B5CFF",
+        help="bento 模式主色十六进制（如 #7B5CFF 或 #16A34A），不传 --bento-spec 时生效。",
+    )
+    p.add_argument(
+        "--app-name",
+        default="",
+        help="本包商店应用名，仅用于海报违禁自检（禁止印进标题区）。",
+    )
+    p.add_argument(
         "--motif",
-        required=True,
-        help="本包内容主题：比分/pitch、虹/rainbow、木/wood、铁道/rail。从 INTAKE 抄，禁止漏传。",
+        default="",
+        help="classic 模式本包内容主题：比分/pitch、虹/rainbow、木/wood、铁道/rail。从 INTAKE 抄，classic 模式必填。",
     )
     p.add_argument("--shot", action="append", default=[])
     p.add_argument("--title", action="append", default=[])
     p.add_argument("--sub", action="append", default=[])
     p.add_argument("--chip", default="", help="顶栏 Chip，品类/台名，禁止商店应用名")
     args = p.parse_args()
+
+    chosen = _font_file()
+    if chosen is None:
+        raise SystemExit(
+            "这台电脑没有可用中文字体，无法合成商店图。"
+            "请安装 Noto Sans CJK、Source Han Sans、微软雅黑或 PingFang。"
+        )
+    print("store-shot font", chosen)
+    out = Path(args.out)
+
+    if args.style == "bento":
+        from bento_poster import render_bento_slide, render_from_spec
+
+        banned = ["认彩虹", "CAST", "cast"]
+        if args.app_name:
+            banned.append(args.app_name)
+        if args.bento_spec:
+            render_from_spec(Path(args.bento_spec), out, font, banned_names=banned)
+            return
+        if not (len(args.shot) == len(args.title) == len(args.sub)) or not args.shot:
+            raise SystemExit("bento 模式请传 --bento-spec <json> 或成套的 --shot / --title / --sub")
+        chip = args.chip or "实用工具"
+        for i, (s, t, u) in enumerate(zip(args.shot, args.title, args.sub), 1):
+            slide = {
+                "shot": s,
+                "title": t,
+                "sub": u,
+                "chip": chip,
+                "module": f"核心功能 · 0{i}",
+                "kicker": u,
+                "badge": chip,
+                "cards": [],
+            }
+            render_bento_slide(
+                slide,
+                index=i,
+                dest=out / f"feature-{i:02d}.png",
+                font_fn=font,
+                default_accent=args.accent,
+                default_chip=chip,
+                banned_names=banned,
+            )
+        return
+
+    if not args.motif:
+        raise SystemExit("classic 模式必须传 --motif（从本包应用内容抽，禁止空着落到彩虹）")
     if not args.chip:
         raw = args.motif
         if "比分" in raw:
@@ -991,21 +1058,15 @@ def main() -> None:
             }[resolve_motif(args.motif)]
     if not (len(args.shot) == len(args.title) == len(args.sub)):
         raise SystemExit("--shot / --title / --sub must be same count")
-    banned = ("认彩虹", "CAST", "cast")
+    banned = ["认彩虹", "CAST", "cast"]
+    if args.app_name:
+        banned.append(args.app_name)
     for t, u in zip(args.title, args.sub):
         blob = t + u + (args.chip or "")
         for b in banned:
             if b.lower() in blob.lower():
                 raise SystemExit(f"store shot copy must not include app name: {b!r} in {t!r}/{u!r}/{args.chip!r}")
-    chosen = _font_file()
-    if chosen is None:
-        raise SystemExit(
-            "这台电脑没有可用中文字体，无法合成商店图。"
-            "请安装 Noto Sans CJK、Source Han Sans、微软雅黑或 PingFang。"
-        )
-    print("store-shot font", chosen)
     print("store-shot motif", resolve_motif(args.motif), "from", args.motif)
-    out = Path(args.out)
     for i, (s, t, u) in enumerate(zip(args.shot, args.title, args.sub), 1):
         compose(
             Path(s),

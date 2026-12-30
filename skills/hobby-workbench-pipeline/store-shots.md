@@ -49,7 +49,57 @@ listing 包名 = INTAKE 冻结的 `applicationId`（当前 gradle）。
 
 `--motif` 从 `DELIVER/INTAKE.md` 的品类 + 画布 + 对象抄，例如比分包传 `比分` 或 `pitch`。禁止漏传、禁止凭记忆写 rainbow。
 
-## 规格（锁死 · 铁道模型海报壳）
+## 规格（按平台分两套海报壳）
+
+### A. 小米专用：`--style bento` 5 屏暗色微光 Bento 科技海报（小米默认）
+
+面向小米离线实用工具包，**任意品类通用**（无需为新品类在脚本里硬画风景插画），直接通过 `--style bento --bento-spec DELIVER/bento-shots.json` 合成 5 张 **1080×1920** PNG：
+
+- **深色微光径向渐变底**：自动绑定当前 App 主色（如 `#7B5CFF` / `#16A34A` / `#2563EB`，单屏可覆盖主色）+ 同心雷达圆弧 + 四角星光。
+- **固定高转化版式**：
+  - 顶左：几何工具徽标 + 2~6 字品类/模块短词（**严禁印应用名称**，换店改名可 100% 沿用）
+  - 顶右：大号两位编号 `01`~`05` + `中文模块 · ENGLISH`
+  - 主标题区：次标题短条 + **两行四字双色主标题**（上行主题高亮色、下行纯白，如 `多轨剪辑\n变速随心` / `快捷手势\n轻触即达`）+ 一行副文
+  - 真机样机：**交替倾角**（`01/02/04` 右倾、`03` 左倾、`05` 居中）+ **默认自动裁净顶部 Android 状态栏**（消除批量连号时间戳）
+  - 周围留白：从真机页面真实抽取 2~4 张 **Bento 悬浮微缩卡片**（支持 `grid` / `pills` / `slider` / `toggle` / `metric` / `swatches`）+ 左下角 4~6 字卖点胶囊
+- **强制自动护栏**：脚本内置广告法违禁词拦截（如「一键」「最」「第一」「极致」「100%」「完美」等，禁止写成「一键启用/一键导出」）以及 `--app-name` 禁用检查。
+
+`DELIVER/bento-shots.json` 示例：
+
+```json
+{
+  "app_name": "本包商店应用名（仅用于违禁自检，不画进图）",
+  "chip": "多轨剪辑台",
+  "accent": "#7B5CFF",
+  "crop_status": true,
+  "slides": [
+    {
+      "shot": "DELIVER/store-screenshots/shot-01.png",
+      "module": "剪辑台 · TIMELINE",
+      "kicker": "多轨时间轴 · 拖动片段移动 / 裁剪",
+      "title": "多轨剪辑\n变速随心",
+      "sub": "自由调节倍速与画面变换，实时预览成片",
+      "badge": "多轨剪辑变速",
+      "cards": [
+        {"type": "grid", "items": ["剪辑", "配音", "字幕", "特效", "贴纸", "滤镜"], "active": 0},
+        {"type": "pills", "items": ["0.5x", "1.0x", "1.5x", "2.0x"], "active": 1},
+        {"type": "slider", "title": "速度微调", "value": "1.25x", "ratio": 0.62}
+      ]
+    }
+  ]
+}
+```
+
+执行命令：
+
+```bash
+python3 $SKILL_ROOT/scripts/compose_store_shots.py \
+  --style bento \
+  --bento-spec DELIVER/bento-shots.json \
+  --out DELIVER
+```
+
+### B. vivo 专用：`--style classic` 铁道模型海报壳（默认，vivo 沿用）
 
 五张是**同一套海报系列**（排版壳锁死），背景必须是**这包应用内容的场面**。构图锁死：
 
@@ -120,7 +170,9 @@ listing 包名 = INTAKE 冻结的 `applicationId`（当前 gradle）。
 
 1. 确认真机或模拟器已装冻结包名；没有就 `install_for_qa.py`，不要等商店包
 2. 同意 → uiautomator 点通五页 → `adb exec-out screencap -p` 落到 `DELIVER/store-screenshots/`
-3. `python3 $SKILL_ROOT/scripts/compose_store_shots.py --out DELIVER --motif <本包内容主题> --chip <品类台名>`（从 INTAKE 抄：比分/`pitch`、木/`wood`、虹/`rainbow`、铁道/`rail`；Chip 例如「比分台」，禁止商店应用名）。字体用本机已装中文字体（脚本自检，禁止写死 PingFang）。没有中文字体就停。合成后必须肉眼看：背景跟应用内容一致（比分包能看出球场，不是虹、不是菱格）、五张同一海报壳、标题/副文/框里页不同、Chip 不是应用名、没有七色虹条当装饰栏、没有白卡片挡底、字没有压到手机框
+3. 合成五张 1080×1920 PNG：
+   - **小米（默认 Bento 科技海报）**：先按本包 5 张真机截图与页面真实控件文案写出 `DELIVER/bento-shots.json`，执行 `python3 $SKILL_ROOT/scripts/compose_store_shots.py --style bento --bento-spec DELIVER/bento-shots.json --out DELIVER`。脚本自动校验无应用名、无广告法违禁词（含「一键」）、默认裁净顶部状态栏；合成后肉眼核对 5 张构图倾角、Bento 卡片可读性与文字无遮挡。
+   - **vivo（铁道模型海报壳）**：执行 `python3 $SKILL_ROOT/scripts/compose_store_shots.py --out DELIVER --motif <本包内容主题> --chip <品类台名>`（从 INTAKE 抄：比分/`pitch`、木/`wood`、虹/`rainbow`、铁道/`rail`；Chip 例如「比分台」，禁止商店应用名）。字体用本机已装中文字体（脚本自检，禁止写死 PingFang）。没有中文字体就停。合成后必须肉眼看：背景跟应用内容一致（比分包能看出球场，不是虹、不是菱格）、五张同一海报壳、标题/副文/框里页不同、Chip 不是应用名、没有七色虹条当装饰栏、没有白卡片挡底、字没有压到手机框
 4. 写 `DELIVER/store-listing.txt`：一句话 ≤15 字 + 详细介绍，包名抄冻结 applicationId，把两段原文给用户贴商店
 5. 回执末尾告知用户自行 `assembleOtherRelease`，不等打完
 6. 立刻按 [psd-docs.md](psd-docs.md) 和 INTAKE 平台跑 `fill_store_psd.py --platform <vivo|xiaomi> --form`。vivo 只贴 vivo 三张表，小米只贴小米三张表。用户给齐这一边的三行后再出图存到下载。这一步做完才问验收完毕
