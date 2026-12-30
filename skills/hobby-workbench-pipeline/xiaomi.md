@@ -69,9 +69,12 @@
 
 ---
 
-## 三、骨架卡（每次生成都要换，硬闸）
+## 三、开工先选 App Spec + 骨架卡（每次生成都要换，硬闸）
 
-名称点头、台账 pull 完、写 A 之前，先写 `DELIVER/skeleton.txt`。六项缺一项不准写 A。不问用户选骨架。
+**开工出 3 份 Spec 给用户选（[xiaomi-spec-bank.md](xiaomi-spec-bank.md)）**：  
+只要用户说「做小米」且未自带完整 App Spec，开工前先 `sync_ledger.py pull`，读台账与 [xiaomi-spec-bank.md](xiaomi-spec-bank.md)，按该文件 6 条硬尺子（对标 Lumi 4000 / 荐片密度、零广告、深浅色与底栏错开、避开台账已占品类）一次性出 **3 份完整小米 App Spec** 供用户点选。用户点头选定（若给了生名同时确认前名）之后，才进入下面骨架卡与建工程。
+
+名称与 Spec 点头、台账 pull 完、写 A 之前，先写 `DELIVER/skeleton.txt`。六项缺一项不准写 A。不问用户选骨架。
 
 | 项 | 写什么 | 用来错开什么 |
 |----|--------|----------------|

@@ -33,7 +33,7 @@ disable-model-invocation: true
 
 **市场闸按平台，不准混。写 A、审核、细则都先看 INTAKE 平台，禁止把另一套套过来：**  
 - **vivo** → [vivo.md](vivo.md) + [category-bank.md](category-bank.md)：不要资讯/知识查询/科普阅读；原槽换成第二台面/对照这类动手页，**栏名客户能懂，禁止每套都叫「两条」**。偷换三处（使用说明/知识角；Chip+列表+长文；简介了解知识）vivo 硬拦。主画布真物件、够大；配比类立体可转。现实体验要逼真；交互调参按实际情况加可全屏的模拟。  
-- **小米** → [xiaomi.md](xiaomi.md)：**高密度离线实用工具流（零广告版）**。先写骨架卡 + 3 件不同实用事，支持真实离线实用工具（不再强绑活画布/走马灯/上下滑教程/活物模拟横幅），标配 `scaffold_a_project.py --platform xiaomi`（`BootGuard` + `SettingsStore` + `DataHub` + `DesignTokens`）、无权限本地实时预览、深浅双视觉体系错开、单文件 ≤400 行、零广告代码与零 `com.template.*` 固定包名、Bento 5 屏科技海报。不要套 vivo 页树，不要做配方墙/练习题。店详只写能动手完成的事，不要写成百科。
+- **小米** → [xiaomi.md](xiaomi.md) + [xiaomi-spec-bank.md](xiaomi-spec-bank.md)：**高密度离线实用工具流（零广告版）**。开工未给完整任务书时，先查台账出 **3 份对标标杆密度的小米 App Spec** 让用户点选，点头后再写骨架卡 + 3 件不同实用事；标配 `scaffold_a_project.py --platform xiaomi`（`BootGuard` + `SettingsStore` + `DataHub` + `DesignTokens`）、无权限本地实时预览、深浅双视觉体系错开、单文件 ≤400 行、零广告代码与零 `com.template.*` 固定包名、Bento 5 屏科技海报。不要套 vivo 页树，不要做配方墙/练习题。店详只写能动手完成的事，不要写成百科。
 
 **批量复用的是机器，不是品类。** 禁止再做恐龙 / 陶艺 / 露营 / 光学 / 咖啡 / 轨道 / 水族，禁止再做「换个兴趣、同一套五栏滑条墙」。  
 **生成的应用不允许是薄壳。** 色块画布、emoji 底栏、无缩略图案例库、练习三行按钮、我的纯 TextView 堆叠、首页联动做成设置行（三行字+›）= 没做完，不许交差。首页联动必须带本品类缩略图、差多少、进度点。
